@@ -46,6 +46,93 @@ Lens provides a `lens` Twig global with methods for accessing AI-generated metad
 {% endif %}
 ```
 
+## Analysis Record Properties
+
+The analysis record returned by `lens.getAnalysis()` has the following properties. Fields with an `*Ai` suffix store the original AI value and are used internally for revert-to-AI — use the base field name (without `Ai`) in your templates.
+
+### Text
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `altText` | `string\|null` | AI-generated alt text (may be user-edited) |
+| `suggestedTitle` | `string\|null` | AI-suggested title |
+| `longDescription` | `string\|null` | Detailed image description |
+| `extractedText` | `string\|null` | Text extracted from the image via OCR (Pro) |
+
+### People Detection
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `containsPeople` | `bool` | Whether people were detected |
+| `faceCount` | `int` | Number of faces detected (0-6+) |
+| `containsPeopleConfidence` | `float\|null` | Confidence score (0.0-1.0) |
+
+### Safety
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `nsfwScore` | `float\|null` | NSFW score (0.0-1.0) |
+| `isFlaggedNsfw` | `bool` | Whether the image is flagged as NSFW |
+| `nsfwConfidence` | `float\|null` | Confidence score |
+| `nsfwCategories` | `array\|null` | Breakdown of NSFW categories |
+
+### Watermarks
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `hasWatermark` | `bool` | Whether a watermark was detected |
+| `watermarkType` | `string\|null` | Type: `text`, `logo`, `stock`, or `copyright` |
+| `watermarkDetails` | `array\|null` | Additional watermark details |
+| `watermarkConfidence` | `float\|null` | Confidence score |
+
+### Brands
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `containsBrandLogo` | `bool` | Whether a brand logo was detected |
+| `detectedBrands` | `array\|null` | List of detected brand names |
+| `containsBrandLogoConfidence` | `float\|null` | Confidence score |
+
+### Quality
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `sharpnessScore` | `float\|null` | Sharpness score (0.0-1.0) |
+| `exposureScore` | `float\|null` | Exposure score (0.0-1.0) |
+| `noiseScore` | `float\|null` | Noise score (0.0-1.0) |
+| `overallQualityScore` | `float\|null` | Overall quality score (0.0-1.0) |
+| `jpegQuality` | `int\|null` | JPEG compression quality (0-100) |
+| `colorProfile` | `string\|null` | Color profile name (e.g. sRGB) |
+
+### Focal Point
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `focalPointX` | `float\|null` | Focal point X coordinate (0.0-1.0) |
+| `focalPointY` | `float\|null` | Focal point Y coordinate (0.0-1.0) |
+| `focalPointConfidence` | `float\|null` | Confidence score |
+
+### Confidence Scores
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `altTextConfidence` | `float\|null` | Confidence for alt text generation |
+| `titleConfidence` | `float\|null` | Confidence for title suggestion |
+| `longDescriptionConfidence` | `float\|null` | Confidence for long description |
+
+### Metadata
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `status` | `string` | Analysis status (see Status Helpers below) |
+| `provider` | `string\|null` | AI provider used (`openai`, `gemini`, `claude`) |
+| `providerModel` | `string\|null` | Specific model used |
+| `inputTokens` | `int\|null` | Input tokens consumed |
+| `outputTokens` | `int\|null` | Output tokens consumed |
+| `actualCost` | `float\|null` | Cost in USD for this analysis |
+| `processedAt` | `DateTime\|null` | When the analysis completed |
+| `perceptualHash` | `string\|null` | Perceptual hash for duplicate detection |
+
 ## Twig Global Methods
 
 ### Analysis Data

@@ -25,16 +25,15 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 |---------|---------|-------------|
 | `aiProvider` | `openai` | AI provider: `openai`, `gemini`, or `claude` |
 | `openaiApiKey` | | OpenAI API key (supports `$ENV_VAR` syntax) |
-| `openaiModel` | `gpt-5-mini` | Model: `gpt-5.2`, `gpt-5-mini`, `gpt-5-nano` |
+| `openaiModel` | `gpt-5-mini` | OpenAI model: GPT-5.2 (`gpt-5.2`), GPT-5-mini (`gpt-5-mini`), GPT-5-nano (`gpt-5-nano`) |
 | `geminiApiKey` | | Google Gemini API key |
-| `geminiModel` | `gemini-2.5-flash` | Model: `gemini-2.5-flash`, `gemini-2.5-flash-lite`, `gemini-2.5-pro` |
+| `geminiModel` | `gemini-2.5-flash` | Gemini model: 2.5 Flash (`gemini-2.5-flash`), 2.5 Flash Lite (`gemini-2.5-flash-lite`), 2.5 Pro (`gemini-2.5-pro`) |
 | `claudeApiKey` | | Anthropic Claude API key |
-| `claudeModel` | `claude-sonnet-4-5-20250929` | Model: `claude-sonnet-4-5-*`, `claude-opus-4-5-*`, `claude-haiku-4-5-*` |
+| `claudeModel` | `claude-sonnet-4-5-20250929` | Claude model: Sonnet 4.5 (`claude-sonnet-4-5-*`), Opus 4.5 (`claude-opus-4-5-*`), Haiku 4.5 (`claude-haiku-4-5-*`) |
 | `autoProcessOnUpload` | `true` | Analyze assets automatically when uploaded or replaced |
-| `requireReviewBeforeApply` | `true` | Require manual approval before applying AI suggestions |
+| `requireReviewBeforeApply` | `true` | Require approval in the Review Queue before applying AI suggestions (Pro only — ignored in Lite) |
 | `enabledVolumes` | `['*']` | Volume UIDs to process, or `['*']` for all |
-| `enableSemanticSearch` | `false` | Replace native search in asset selector modals with Lens AI search |
-| `logRetentionDays` | `30` | Days to retain log entries |
+| `enableSemanticSearch` | `false` | Enable Semantic Asset Search — replaces native search in asset selector modals with Lens AI search (Pro only) |
 
 ## Volume Configuration
 
@@ -47,7 +46,11 @@ By default, Lens processes images in all volumes (`['*']`). To limit processing 
 ],
 ```
 
-You can find volume UIDs in **Settings** &rarr; **Filesystems & Volumes** or in your `project.yaml`.
+You can find volume UIDs in **Settings** &rarr; **Assets** or in your `project.yaml`.
+
+## Semantic Asset Search
+
+When `enableSemanticSearch` is enabled (Pro only), Lens replaces the native search in asset selector modals — the modal that opens when you pick an asset from a relation field. Instead of searching by filename, users can search by AI-generated metadata: tags, descriptions, detected content, and more. This makes it significantly easier to find the right image when editing entries.
 
 ## Environment Variables
 
@@ -64,3 +67,8 @@ Then reference them in your config:
 ```php
 'openaiApiKey' => '$OPENAI_API_KEY',
 ```
+
+## Related
+
+- [Getting Started](Getting-Started) — Installation and first-time setup
+- [Editions](Editions) — Lite vs Pro feature comparison

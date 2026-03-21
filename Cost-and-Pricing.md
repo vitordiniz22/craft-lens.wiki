@@ -4,7 +4,7 @@ Lens uses your own AI provider API keys. You pay the AI provider directly for ea
 
 ## Typical Costs Per Image
 
-Estimates vary by image complexity and resolution:
+Estimates vary by image complexity and resolution. Check your provider's pricing page for current rates.
 
 | Provider | Model | Approximate Cost |
 |----------|-------|------------------|
@@ -25,10 +25,15 @@ Lens tracks input and output tokens for every analysis. You can see:
 - **Per-asset cost** in the analysis panel header (provider, model, and cost)
 - **Total spend** on the dashboard
 - **Average cost per asset** on the dashboard
-- **Cost projection** before starting bulk processing
+- **Cost projection** before starting bulk processing (Pro only)
 
 ## Cost Optimization Tips
 
 - Start with a cheaper model (GPT-5-mini, Gemini 2.5 Flash) to test results before committing to a more expensive one
 - Multisite translations are generated in a single AI request, so additional languages don't multiply costs
 - Use `requireReviewBeforeApply` to review results before they're applied, avoiding re-analysis
+
+## Related
+
+- [Configuration](Configuration) — Set up your AI provider and API key
+- [Editions](Editions) — Lite vs Pro feature comparison

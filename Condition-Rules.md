@@ -50,3 +50,8 @@ In the Lite edition, Lens adds 10 pre-built asset sources to the asset index sid
 - Has Brand Logo
 
 These are visible in the asset index under the Lens section. In the Pro edition, the Asset Browser replaces these with a more powerful search and filter interface.
+
+## Related
+
+- [Asset Query Extensions](Asset-Query-Extensions) — Programmatic filtering in Twig queries
+- [Editions](Editions) — Which rules are available per edition

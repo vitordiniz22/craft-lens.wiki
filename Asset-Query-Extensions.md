@@ -83,7 +83,7 @@ Lens extends Craft's asset queries with AI-powered filtering. All methods are ch
 | `lensWatermarkTypes()` | `?array` | Filter by multiple watermark types |
 | `lensContainsBrandLogo()` | `?bool` | Filter by brand/logo presence |
 | `lensDetectedBrand()` | `?string` | Filter by a specific detected brand name |
-| `lensStockProvider()` | `string\|array\|null` | Filter by stock photo provider |
+| `lensStockProvider()` | `string\|array\|null` | Filter by stock photo provider (free-form strings from AI, e.g. "Shutterstock", "Getty", "iStock", "Adobe Stock") |
 
 ### Quality & Technical
 
@@ -108,3 +108,8 @@ Lens extends Craft's asset queries with AI-powered filtering. All methods are ch
 - All methods return the `AssetQuery` instance for chaining.
 - Pass `null` to any method to remove that filter.
 - The `lensApply*()` methods that exist on the behavior are internal and not meant for direct use. They are called automatically by condition rules.
+
+## Related
+
+- [Templating](Templating) — Twig global methods and analysis record properties
+- [Condition Rules](Condition-Rules) — Use Lens conditions in element sources

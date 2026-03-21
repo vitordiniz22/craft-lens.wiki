@@ -27,13 +27,25 @@ php craft plugin/install lens
 
 Add the **Lens Analysis** field layout element to any volume's field layout to see the full analysis panel directly in the asset editor:
 
-1. Go to **Settings** &rarr; **Filesystems & Volumes**
+1. Go to **Settings** &rarr; **Assets**
 2. Click the volume you want to configure
 3. Go to the **Field Layout** tab
 4. Drag the **Lens Analysis** element into your layout
 5. Save the volume
 
 The panel shows all AI-generated metadata across 7 sections: content, taxonomy, quality, safety, OCR, technical details, and related assets. All fields are editable inline with revert-to-AI support.
+
+## Applying AI Suggestions
+
+Lens generates metadata but doesn't automatically overwrite your asset fields. Each suggestion has an **Apply** button that copies the AI-generated value to the actual Craft asset field:
+
+- **Apply Title** — sets the asset's title to the AI suggestion
+- **Apply Alt Text** — sets the asset's native alt text field to the AI suggestion
+- **Apply Focal Point** — sets the asset's focal point to the AI-detected coordinates
+
+With the Pro edition, you can enable `requireReviewBeforeApply` (on by default) so that assets go through the [Review Queue](Editions) before suggestions can be applied. This setting is ignored in Lite — assets are always marked as completed immediately.
+
+You can also **reprocess** any individual asset from the analysis panel to get fresh results, for example after switching AI providers.
 
 ## Choosing an AI Provider
 

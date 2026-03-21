@@ -29,3 +29,7 @@ Each AI provider has their own data handling policies. Review them to understand
 - No image data is stored by Lens beyond the generated metadata
 - API keys are stored in your Craft database or environment variables and never transmitted to third parties
 - You can delete all Lens data for an asset by deleting its analysis record
+
+## Related
+
+- [Configuration](Configuration) — API key storage and environment variables

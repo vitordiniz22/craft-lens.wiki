@@ -127,3 +127,8 @@ php craft lens/search-index/rebuild
 ```
 
 Truncates the existing search index and re-indexes every analyzed asset. Safe to run multiple times. Required after initial install or when changing the primary site language.
+
+## Related
+
+- [Getting Started](Getting-Started) — Installation and first-time setup
+- [Configuration](Configuration) — Settings reference
