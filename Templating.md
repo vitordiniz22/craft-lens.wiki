@@ -99,9 +99,9 @@ The analysis record returned by `lens.getAnalysis()` has the following propertie
 |----------|------|-------------|
 | `sharpnessScore` | `float\|null` | Sharpness score (0.0-1.0) |
 | `exposureScore` | `float\|null` | Exposure score (0.0-1.0) |
-| `noiseScore` | `float\|null` | Noise score (0.0-1.0) |
+| `noiseScore` | `float\|null` | Contrast score (0.0-1.0). Despite the property name, this stores contrast analysis data |
 | `overallQualityScore` | `float\|null` | Overall quality score (0.0-1.0) |
-| `jpegQuality` | `int\|null` | JPEG compression quality (0-100) |
+| `compressionQuality` | `int\|null` | Compression quality for JPEG and TIFF-JPEG formats (0-100) |
 | `colorProfile` | `string\|null` | Color profile name (e.g. sRGB) |
 
 ### Focal Point
@@ -132,6 +132,45 @@ The analysis record returned by `lens.getAnalysis()` has the following propertie
 | `actualCost` | `float\|null` | Cost in USD for this analysis |
 | `processedAt` | `DateTime\|null` | When the analysis completed |
 | `perceptualHash` | `string\|null` | Perceptual hash for duplicate detection |
+| `fileContentHash` | `string\|null` | MD5 hash of the file content, used for change detection during reprocessing |
+
+### Record Convenience Methods
+
+The analysis record provides these helper methods:
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `isStockWatermark()` | `bool` | Returns `true` when the watermark type is `stock` |
+| `getStockProvider()` | `string\|null` | Returns the stock provider name extracted from watermark details |
+| `isFieldEdited(fieldName)` | `bool` | Returns `true` if the field was user-edited (differs from the original AI value) |
+
+```twig
+{% set analysis = lens.getAnalysis(asset.id) %}
+{% if analysis.isStockWatermark() %}
+    <p>Stock photo from {{ analysis.getStockProvider() }}</p>
+{% endif %}
+```
+
+### Editable Fields & AI Originals
+
+Lens stores both the user-facing value and the original AI-generated value for editable fields. The AI original is stored in a property with an `Ai` suffix (e.g., `altText` is the current value, `altTextAi` is what the AI originally generated). Use `isFieldEdited()` to check if a field was modified by a user.
+
+**Editable fields**: `altText`, `suggestedTitle`, `longDescription`, `faceCount`, `containsPeople`, `nsfwScore`, `hasWatermark`, `containsBrandLogo`, `focalPointX`, `focalPointY`, `extractedText`
+
+```twig
+{% if analysis.isFieldEdited('altText') %}
+    <span class="badge">Edited</span>
+{% endif %}
+```
+
+### Text Field Limits
+
+| Field | Max Length |
+|-------|-----------|
+| `altText` | 500 characters |
+| `suggestedTitle` | 255 characters |
+| `longDescription` | 5,000 characters |
+| `extractedText` | 50,000 characters |
 
 ## Twig Global Methods
 
@@ -196,6 +235,7 @@ Available status values: `pending`, `processing`, `completed`, `failed`, `pendin
 |--------|---------|-------------|
 | `lens.isPro` | `bool` | Check if the Pro edition is active |
 | `lens.isLite` | `bool` | Check if the Lite edition is active |
+| `lens.isReviewActive` | `bool` | Check if the review workflow is active (Pro edition with `requireReviewBeforeApply` enabled) |
 
 ```twig
 {% if lens.isPro %}

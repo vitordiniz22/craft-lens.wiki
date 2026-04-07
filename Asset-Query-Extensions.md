@@ -94,6 +94,11 @@ Lens extends Craft's asset queries with AI-powered filtering. All methods are ch
 | `lensExposureIssues()` | `?bool` | Filter assets with exposure problems (too dark or too bright) |
 | `lensHasFocalPoint()` | `?bool` | Filter by focal point presence |
 | `lensLowQuality()` | `?bool` | Filter assets flagged as low quality |
+| `lensBlurry()` | `?bool` | Filter assets flagged as blurry |
+| `lensTooDark()` | `?bool` | Filter assets flagged as too dark (underexposed) |
+| `lensTooBright()` | `?bool` | Filter assets flagged as too bright (overexposed) |
+| `lensLowContrast()` | `?bool` | Filter assets with low contrast |
+| `lensTooLarge()` | `?bool` | Filter assets with oversized file size |
 | `lensWebReadinessIssues()` | `?array` | Filter by web readiness issues: `fileTooLarge`, `resolutionTooSmall`, `resolutionOversized`, `unsupportedFormat` |
 | `lensHasTextInImage()` | `?bool` | Filter assets with embedded text detected via OCR |
 

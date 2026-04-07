@@ -36,14 +36,18 @@ For programmatic filtering, use the [Asset Query Extensions](Asset-Query-Extensi
 
 ## Asset Index Sources (Lite)
 
-In the Lite edition, Lens adds 10 pre-built asset sources to the asset index sidebar:
+In the Lite edition, Lens adds 14 pre-built asset sources to the asset index sidebar:
 
 - Not Analysed
 - Failed Analyses
 - Missing Alt Text
 - NSFW Flagged
 - Low Quality
-- Web Readiness Issues
+- Blurry
+- Too Dark
+- Too Bright
+- Low Contrast
+- File Too Large
 - Missing Focal Point
 - Contains People
 - Has Watermark
