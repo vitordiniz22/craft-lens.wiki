@@ -2,11 +2,11 @@
 
 ## Installation
 
-### From the Plugin Store
+### From the Craft Plugin Store
 
-1. Go to **Settings** &rarr; **Plugins** in your Craft control panel
-2. Search for "Lens"
-3. Click **Install**
+1. Go to **Settings → Plugins** in the control panel.
+2. Search for **Lens**.
+3. Click **Install**.
 
 ### With Composer
 
@@ -15,56 +15,232 @@ composer require vitordiniz22/craft-lens
 php craft plugin/install lens
 ```
 
-## First-Time Setup
+---
 
-1. Navigate to **Lens** &rarr; **Settings** in the control panel
-2. Select your AI provider (OpenAI, Gemini, or Claude)
-3. Enter your API key (supports environment variables like `$OPENAI_API_KEY`)
-4. Choose which volumes to enable for analysis
-5. Upload an image - Lens analyzes it automatically and displays results in the analysis panel
+## Setup checklist
 
-## Adding the Analysis Panel
+Once the plugin is installed, open **Lens → Dashboard**. The setup banner lists the steps below. Each item has a "Learn more" link that points to the matching section on this page.
 
-Add the **Lens Analysis** field layout element to any volume's field layout to see the full analysis panel directly in the asset editor:
+1. [Configuring your AI provider](#configuring-your-ai-provider). Pick a provider and add an API key.
+2. [Enabling asset volumes](#enabling-asset-volumes). Tell Lens which volumes to analyze.
+3. [Adding the analysis panel](#adding-the-analysis-panel). Show AI results on asset edit pages.
+4. [Enabling semantic search](#enabling-semantic-search) (Pro only). Upgrade the asset picker's search.
+5. [Analyzing your first image](#analyzing-your-first-image). Confirm the pipeline end to end.
 
-1. Go to **Settings** &rarr; **Assets**
-2. Click the volume you want to configure
-3. Go to the **Field Layout** tab
-4. Drag the **Lens Analysis** element into your layout
-5. Save the volume
+![Lens Dashboard setup checklist](images/setup-checklist.png)
 
-The panel shows all AI-generated metadata across 7 sections: content, taxonomy, quality, safety, OCR, technical details, and related assets. All fields are editable inline with revert-to-AI support.
+---
 
-## Applying AI Suggestions
+## Configuring your AI provider
 
-Lens generates metadata but doesn't automatically overwrite your asset fields. Each suggestion has an **Apply** button that copies the AI-generated value to the actual Craft asset field:
+Lens delegates image analysis to an external AI provider. Without a valid API key, every automatic and manual analysis fails.
 
-- **Apply Title** — sets the asset's title to the AI suggestion
-- **Apply Alt Text** — sets the asset's native alt text field to the AI suggestion
-- **Apply Focal Point** — sets the asset's focal point to the AI-detected coordinates
+All three providers produce the same analysis fields. They differ in price, latency, and writing style. Each provider also exposes multiple models that trade cost against quality, so the final per-image cost depends on both the provider *and* the model selected.
 
-With the Pro edition, you can enable `requireReviewBeforeApply` (on by default) so that assets go through the [Review Queue](Editions) before suggestions can be applied. This setting is ignored in Lite — assets are always marked as completed immediately.
+| Provider | Available models | Recommended default | Use the recommended default when |
+|---|---|---|---|
+| **OpenAI** | `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano` | `gpt-5.4-mini` | Balanced cost and quality is the priority. Move to `gpt-5.4` for the best captions, or `gpt-5.4-nano` for the cheapest runs. |
+| **Google Gemini** | `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-lite` | `gemini-2.5-flash-lite` | Large libraries need the lowest cost per image. Move up to `gemini-2.5-flash` or `gemini-2.5-pro` when accuracy matters more than throughput. |
+| **Anthropic Claude** | `claude-opus-4-6`, `claude-sonnet-4-6`, `claude-haiku-4-5-20251001` | `claude-sonnet-4-6` | Highest accuracy and nuanced content are needed. Use `claude-opus-4-6` for the strongest results, or `claude-haiku-4-5-20251001` for the cheapest runs. |
 
-You can also **reprocess** any individual asset from the analysis panel to get fresh results, for example after switching AI providers.
+Providers and models can be switched later; existing assets can be reprocessed with the new selection. See [Cost & Pricing](Cost-and-Pricing) for per-image numbers per model.
 
-## Choosing an AI Provider
+### Getting an API key
 
-Lens supports three AI providers. All produce the same analysis fields; they differ in cost, speed, and quality.
+Create an API key on the provider's own dashboard: [OpenAI](https://platform.openai.com/api-keys), [Google AI Studio](https://aistudio.google.com/app/apikey), or [Anthropic Console](https://console.anthropic.com/). Ensure the account has billing configured. Copy the key immediately; most providers display it once.
 
-| Provider | Recommended Model | Strengths |
-|----------|------------------|-----------|
-| **OpenAI** | GPT-5.4-mini | Good balance of cost and quality |
-| **Google Gemini** | Gemini 2.5 Flash Lite | Lowest cost per image |
-| **Anthropic Claude** | Claude Sonnet 4.6 | High accuracy, strong with nuanced content |
+### Storing the key
 
-You can switch providers at any time. Re-analyze existing assets with the new provider using the console commands or Bulk Processing.
+Store API keys as environment variables rather than pasting them into the control panel. In `.env`:
+
+```
+OPENAI_API_KEY=sk-...
+GEMINI_API_KEY=AIza...
+CLAUDE_API_KEY=sk-ant-...
+```
+
+### Entering the key in Lens
+
+1. Go to **Lens → Settings** in the control panel.
+2. Open the **AI Provider** tab.
+3. Select the provider in the **AI Provider** dropdown.
+4. In the provider's API key field, enter `$OPENAI_API_KEY` (or the matching variable name).
+5. Choose a model from the dropdown. The defaults in the table above are good starting points.
+6. Click **Save**.
+
+![Lens Settings AI Provider tab](images/setup-ai-privider.png)
+
+---
+
+## Enabling asset volumes
+
+Lens analyzes only the asset volumes that are explicitly ticked in **Lens → Settings**. The default state is empty: on a fresh install, no volume is enabled and Lens does not analyze anything until volumes are selected. Explicit selection exists so you can exclude image volumes whose contents do not need AI metadata, such as UI icon sets or images never shown on the public site.
+
+If no asset volumes exist yet, create one under **Settings → Assets** before coming back to this screen.
+
+### Configuring volumes in the UI
+
+1. Go to **Lens → Settings**.
+2. Open the **Asset Processing** tab.
+3. Under **Volumes to Process**, check each volume Lens should analyze.
+4. Click **Save**.
+
+An empty selection is a valid state and disables analysis entirely. The setup banner surfaces a critical reminder until at least one volume is selected.
+
+![Lens Settings Volumes to Process](images/setup-volumes.png)
+
+### Excluding volumes
+
+Common reasons to leave an image volume unchecked:
+
+- **UI icon sets** and other decorative assets whose metadata is not consumed on the site.
+- **Internal or staging volumes** whose images are never published.
+- **Image volumes dedicated to another workflow** where AI-generated metadata adds no value.
+
+---
+
+## Adding the analysis panel
+
+Without the analysis panel in the asset field layout, analyses still run in the background, but their results are not visible on the asset edit page. An inline "Lens Analysis Available" notice appears on assets inside volumes that don't yet have the panel.
+
+### Adding the element
+
+1. Go to **Settings → Assets** in Craft.
+2. Click the volume to configure.
+3. Switch to the **Field Layout** tab.
+4. In the element library, locate **UI Elements → Lens Analysis**.
+5. Drag **Lens Analysis** into the tab where it should appear (typically the main **Content** tab).
+6. Click **Save**.
+
+[[image: Craft "Edit Volume" screen on the Field Layout tab, with the "Lens Analysis" UI element highlighted in the element library and dropped into the main tab]]
+
+### Panel contents
+
+Reloading any asset in the volume renders a panel with seven sections: content, taxonomy, quality, safety, OCR, technical details, and relationships. Fields are editable inline and support revert-to-AI, per-site translations, and reprocessing.
+
+[[image: Craft asset edit page showing the Lens Analysis panel fully populated: AI-generated title, alt text, long description, tag chips, extracted colors, and confidence badges]]
+
+### Troubleshooting
+
+- The volume must be saved after the element is dropped in. Field layouts persist only on save.
+- Installs that manage config via `project.yaml` must deploy and run `php craft project-config/apply`.
+- A hard refresh of the asset edit page loads the latest Twig.
+
+Once the element is present on at least one volume, the checklist item resolves and the sidebar notice disappears for that volume.
+
+---
+
+## Enabling semantic search
+
+> Pro only. This step does not appear in Lite.
+
+Native asset picker search matches filenames. With semantic search enabled, the same picker queries AI-generated descriptions, tags, alt text, and OCR content.
+
+### Turning it on
+
+1. Go to **Lens → Settings**.
+2. Open the **Semantic Search** tab.
+3. Toggle **Enable Semantic Search** on.
+4. Click **Save**.
+
+[[image: Lens Settings → Semantic Search tab with the "Enable Semantic Search" toggle switched on]]
+
+### Behavior
+
+The asset selector modal (opened from a relation field) routes queries through Lens's BM25 search index instead of Craft's native filename search.
+
+[[image: Side-by-side comparison of the Craft asset picker modal. Left: native search returning filename matches for "bike". Right: Lens semantic search returning visually matching images of bicycles]]
+
+For the technical details see [Configuration → Semantic Asset Search](Configuration#semantic-asset-search).
+
+---
+
+## Analyzing your first image
+
+A single successful analysis confirms the provider key, enabled volume, and field layout are all configured correctly.
+
+### Single asset (Lite and Pro)
+
+1. Go to **Assets** in Craft.
+2. Upload an image into an enabled volume, or open an existing one.
+3. Reload the asset edit page after a few seconds. The analysis panel populates with AI output.
+
+[[image: Asset edit page for a freshly uploaded image with the Lens Analysis panel populated with AI output: title, alt text, tag chips, and colors]]
+
+### Bulk processing (Pro only)
+
+1. Go to **Lens → Bulk Process**.
+2. Select volumes and any filters (status, date range, and so on).
+3. Review the estimated cost shown at the top.
+4. Click **Start**.
+
+[[image: Lens Bulk Process screen with a volume selected, estimated cost visible, and the progress bar mid-run showing "42 / 200 complete"]]
+
+Once any asset completes, the checklist item resolves and the setup banner collapses.
+
+---
+
+## Applying AI suggestions
+
+Lens distinguishes between empty or default native Craft fields (which it fills in on its own) and human-set values (which it never overwrites without an explicit action).
+
+### Automatic fill-in
+
+After every analysis, Lens populates native Craft fields where doing so cannot destroy editor input. This runs in both Lite and Pro, including when Require Human Review is enabled.
+
+- **Title** is filled in if the current asset title is Craft's filename-derived default (for example `hero-banner-2.jpg` resolving to `Hero banner 2`).
+- **Alt text** is filled in if the native alt field is empty.
+- **Focal point** is set if the asset has no focal point.
+
+A title or alt text that has been edited by a human is treated as authoritative and left alone.
+
+### Explicit apply
+
+When a native field already holds a human value, overwriting it with the AI suggestion is a deliberate action:
+
+- **Title** and **Alt text** each show an **Apply to Asset** control next to the suggestion in the analysis panel. Translatable volumes expose the control per site so a different translation can be applied for each locale.
+- **Focal point** is applied from the analysis panel's focal point section.
+
+### Review workflow (Pro)
+
+With **Require Human Review** enabled (the default in Pro), a new analysis lands in `pending_review` status. The panel stays read-only on the asset edit page until the analysis is approved in the [Review Queue](Editions); on the review form, per-field "Apply to asset" checkboxes let the reviewer push suggestions onto the native fields as part of approval. After approval the panel unlocks and further edits and applies happen on the asset edit page. Automatic fill-in of empty fields still runs before review; reviewers are only gating replacement of existing values.
+
+### Reprocessing
+
+Individual assets can be reprocessed from the analysis panel after switching providers or models.
+
+---
 
 ## Permissions
 
-Lens registers one permission: `accessPlugin-lens`. Users need this permission to access the Lens CP section and see the analysis panel in asset editors. Assign it via **Settings** &rarr; **Users** &rarr; **Permissions**.
+Lens registers one permission: `accessPlugin-lens`. Users need this permission to access the Lens CP section and see the analysis panel in asset editors. Assign it under **Settings → Users → Permissions**.
 
-## Next Steps
+[[image: Craft user permissions screen with the "Access Lens" permission checkbox highlighted]]
 
-- [Configuration](Configuration) - Customize settings via config file
-- [Console Commands](Console-Commands) - Process assets from the CLI
-- [Templating](Templating) - Use AI metadata in your Twig templates
+---
+
+## Troubleshooting setup
+
+**"Invalid API key" errors when an asset is processed.**
+Re-copy the key (some providers only show it once), verify the environment variable name, and confirm the provider account has credit.
+
+**Bulk Processing reports "no images found".**
+Either no volumes are enabled under **Lens → Settings**, or the enabled volumes contain no images. See [Enabling asset volumes](#enabling-asset-volumes).
+
+**The panel does not appear after adding the Lens Analysis element.**
+Confirm the volume was saved after the element was dropped in. Installs using `project.yaml` must deploy and run `php craft project-config/apply`. Hard-refresh the asset edit page.
+
+**A checklist item stays unresolved after the underlying issue is fixed.**
+Reload the dashboard; checks are evaluated on page load. If a dismissible notice keeps reappearing, clear `LENS_DISMISSED_NOTICES` from the browser's localStorage.
+
+**The semantic search toggle is missing.**
+The current installation is Lite. Upgrade to Pro from the Craft Plugin Store. See [Editions](Editions).
+
+---
+
+## Next steps
+
+- [Configuration](Configuration). Every setting, with examples.
+- [Console Commands](Console-Commands). Process and reprocess from the CLI.
+- [Templating](Templating). Use AI metadata in Twig templates.
+- [Editions](Editions). Lite versus Pro feature matrix.

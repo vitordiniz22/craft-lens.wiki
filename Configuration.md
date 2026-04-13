@@ -32,12 +32,12 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 | `claudeModel` | `claude-sonnet-4-6` | Claude model: Sonnet 4.6 (`claude-sonnet-4-6`), Opus 4.6 (`claude-opus-4-6`), Haiku 4.5 (`claude-haiku-4-5-20251001`) |
 | `autoProcessOnUpload` | `true` | Analyze assets automatically when uploaded or replaced |
 | `requireReviewBeforeApply` | `true` | Require approval in the Review Queue before applying AI suggestions (Pro only — ignored in Lite) |
-| `enabledVolumes` | `['*']` | Volume UIDs to process, or `['*']` for all |
+| `enabledVolumes` | `[]` | Volume UIDs Lens should analyze. Empty disables analysis; Lens only processes volumes whose UID is listed. |
 | `enableSemanticSearch` | `false` | Enable Semantic Asset Search — replaces native search in asset selector modals with Lens AI search (Pro only) |
 
 ## Volume Configuration
 
-By default, Lens processes images in all volumes (`['*']`). To limit processing to specific volumes, pass an array of volume UIDs:
+`enabledVolumes` is an explicit opt-in list. The default is `[]`, which means Lens analyzes no assets until a volume is selected. To enable analysis, list the volume UIDs to process:
 
 ```php
 'enabledVolumes' => [
@@ -46,7 +46,7 @@ By default, Lens processes images in all volumes (`['*']`). To limit processing 
 ],
 ```
 
-You can find volume UIDs in **Settings** &rarr; **Assets** or in your `project.yaml`.
+Volume UIDs are available in **Settings** &rarr; **Assets** or in `project.yaml`.
 
 ## Semantic Asset Search
 
