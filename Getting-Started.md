@@ -107,12 +107,20 @@ Without the analysis panel in the asset field layout, analyses still run in the 
 
 1. Go to **Settings → Assets** in Craft.
 2. Click the volume to configure.
-3. Switch to the **Field Layout** tab.
-4. In the element library, locate **UI Elements → Lens Analysis**.
-5. Drag **Lens Analysis** into the tab where it should appear (typically the main **Content** tab).
-6. Click **Save**.
+3. Scroll down to the **Field Layout** section on that volume's edit screen.
+4. In the **Content** tab of the layout, click the **+ Add** button.
+5. In the popover that appears, switch to the **UI Elements** tab and click **Lens Analysis**.
+6. Click **Save** on the volume.
 
-[[image: Craft "Edit Volume" screen on the Field Layout tab, with the "Lens Analysis" UI element highlighted in the element library and dropped into the main tab]]
+<table border="0" cellspacing="0" cellpadding="0" style="border: none; background: transparent;">
+    <tr style="border: none;">
+        <td style="border: none; background: transparent;">
+            <img src="images/setup-ui-component-before.png" alt="UI Elements popover with Lens Analysis highlighted"></td>
+        <td style="border: none; background: transparent;">
+            <img src="images/setup-ui-component-after.png" alt="Field layout with Lens Analysis added">
+        </td>
+    </tr>
+</table>
 
 ### Panel contents
 
