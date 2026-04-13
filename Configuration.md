@@ -10,7 +10,7 @@ You can override Lens settings via a config file. Create `config/lens.php` in yo
 return [
     'aiProvider' => 'openai',
     'openaiApiKey' => '$OPENAI_API_KEY',
-    'openaiModel' => 'gpt-5-mini',
+    'openaiModel' => 'gpt-5.4-mini',
     'autoProcessOnUpload' => true,
     'requireReviewBeforeApply' => true,
     'enabledVolumes' => ['*'],
@@ -25,11 +25,11 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 |---------|---------|-------------|
 | `aiProvider` | `openai` | AI provider: `openai`, `gemini`, or `claude` |
 | `openaiApiKey` | | OpenAI API key (supports `$ENV_VAR` syntax) |
-| `openaiModel` | `gpt-5-mini` | OpenAI model: GPT-5.2 (`gpt-5.2`), GPT-5-mini (`gpt-5-mini`), GPT-5-nano (`gpt-5-nano`) |
+| `openaiModel` | `gpt-5.4-mini` | OpenAI model: GPT-5.4 (`gpt-5.4`), GPT-5.4-mini (`gpt-5.4-mini`), GPT-5.4-nano (`gpt-5.4-nano`) |
 | `geminiApiKey` | | Google Gemini API key |
 | `geminiModel` | `gemini-2.5-flash` | Gemini model: 2.5 Flash (`gemini-2.5-flash`), 2.5 Flash Lite (`gemini-2.5-flash-lite`), 2.5 Pro (`gemini-2.5-pro`) |
 | `claudeApiKey` | | Anthropic Claude API key |
-| `claudeModel` | `claude-sonnet-4-5-20250929` | Claude model: Sonnet 4.5 (`claude-sonnet-4-5-*`), Opus 4.5 (`claude-opus-4-5-*`), Haiku 4.5 (`claude-haiku-4-5-*`) |
+| `claudeModel` | `claude-sonnet-4-6` | Claude model: Sonnet 4.6 (`claude-sonnet-4-6`), Opus 4.6 (`claude-opus-4-6`), Haiku 4.5 (`claude-haiku-4-5-20251001`) |
 | `autoProcessOnUpload` | `true` | Analyze assets automatically when uploaded or replaced |
 | `requireReviewBeforeApply` | `true` | Require approval in the Review Queue before applying AI suggestions (Pro only — ignored in Lite) |
 | `enabledVolumes` | `['*']` | Volume UIDs to process, or `['*']` for all |

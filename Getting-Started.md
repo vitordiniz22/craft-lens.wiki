@@ -53,9 +53,9 @@ Lens supports three AI providers. All produce the same analysis fields; they dif
 
 | Provider | Recommended Model | Strengths |
 |----------|------------------|-----------|
-| **OpenAI** | GPT-5-mini | Good balance of cost and quality |
-| **Google Gemini** | Gemini 2.5 Flash | Lowest cost per image |
-| **Anthropic Claude** | Claude Sonnet 4.5 | High accuracy, strong with nuanced content |
+| **OpenAI** | GPT-5.4-mini | Good balance of cost and quality |
+| **Google Gemini** | Gemini 2.5 Flash Lite | Lowest cost per image |
+| **Anthropic Claude** | Claude Sonnet 4.6 | High accuracy, strong with nuanced content |
 
 You can switch providers at any time. Re-analyze existing assets with the new provider using the console commands or Bulk Processing.
 
