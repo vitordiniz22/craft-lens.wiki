@@ -9,14 +9,16 @@ Estimates vary by image complexity and resolution. Check your provider's pricing
 | Provider | Model | Input (per 1M tokens) | Output (per 1M tokens) | Approximate Cost Per Image |
 |----------|-------|-----------------------|------------------------|----------------------------|
 | OpenAI | GPT-5.4 | $2.50 | $15.00 | ~$0.01-0.03 |
-| OpenAI | GPT-5.4-mini | $0.25 | $2.00 | ~$0.001-0.005 |
+| OpenAI | GPT-5.4-mini | $0.75 | $4.50 | ~$0.003-0.01 |
 | OpenAI | GPT-5.4-nano | $0.20 | $1.25 | ~$0.001-0.003 |
 | Google | Gemini 2.5 Flash | $0.30 | $2.50 | ~$0.001-0.005 |
 | Google | Gemini 2.5 Flash Lite | $0.10 | $0.40 | ~$0.0005-0.002 |
-| Google | Gemini 2.5 Pro | $1.25 | $5.00 | ~$0.005-0.015 |
+| Google | Gemini 2.5 Pro | $1.25 (≤200k) / $2.50 (>200k) | $10.00 (≤200k) / $15.00 (>200k) | ~$0.01-0.03 |
 | Anthropic | Claude Sonnet 4.6 | $3.00 | $15.00 | ~$0.01-0.03 |
 | Anthropic | Claude Opus 4.6 | $5.00 | $25.00 | ~$0.02-0.05 |
 | Anthropic | Claude Haiku 4.5 | $1.00 | $5.00 | ~$0.003-0.01 |
+
+> Prices verified 2026-04-15 against the official OpenAI, Anthropic, and Google Gemini pricing pages. Vendor rates change; always confirm on the provider's site before budgeting.
 
 ## Token Tracking
 
