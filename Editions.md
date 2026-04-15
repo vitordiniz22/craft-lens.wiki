@@ -13,9 +13,9 @@ Lite includes everything you need for AI-powered asset analysis on individual as
 - Apply title, alt text, and focal point to assets
 - Multisite translations (per-site alt text and titles)
 - Dashboard with overview stats and setup guidance
-- 10 condition rules for element sources
-- 14 asset source filters in the asset index
-- 28 asset query methods for Twig templates
+- 7 condition rules for element sources (NSFW Flagged, Has Focal Point, Contains People, Watermark Flagged, Contains Brand Logo, Watermark Type, Web Readiness)
+- 13 asset source filters in the asset index (Lite-only; Pro replaces these with the Asset Browser)
+- 25 asset query methods for Twig templates
 - All console commands
 - Structured logging (dev installs)
 
@@ -33,7 +33,7 @@ Pro adds scale and discovery features for managing large asset libraries:
 - **Duplicate Detection** via perceptual hashing, with group management and resolution tracking
 - **Semantic Asset Search** replaces native search in asset selector modals with AI metadata search
 - **Find Duplicates** element action on the asset index
-- **2 additional condition rules**: Stock Provider, Has Text in Image
+- **3 additional condition rules**: Lens Status, Stock Provider, Has Text in Image
 - **Cost tracking** with per-asset costs, total spend, and projections
 
 ## Feature Availability
