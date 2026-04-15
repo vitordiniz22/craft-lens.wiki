@@ -1,6 +1,6 @@
 # Asset Query Extensions
 
-Lens extends Craft's asset queries with AI-powered filtering. All methods are chainable and available in both Lite and Pro editions.
+Lens extends Craft's asset queries with AI-powered filtering. All methods are chainable. The query behavior is registered on every `AssetQuery` regardless of edition, so these methods are callable in both Lite and Pro — but the underlying analysis data (and the condition-rule equivalents for `lensStatus`, `lensStockProvider`, and `lensHasTextInImage`) requires a Pro license to produce meaningful results.
 
 ## Usage Examples
 
@@ -20,9 +20,9 @@ Lens extends Craft's asset queries with AI-powered filtering. All methods are ch
     .lensTextSearch('invoice')
     .all() %}
 
-{# Low quality assets that need attention #}
+{# Blurry assets that need attention #}
 {% set poorAssets = craft.assets()
-    .lensLowQuality(true)
+    .lensBlurry(true)
     .all() %}
 
 {# Combine multiple filters #}
@@ -62,10 +62,9 @@ Lens extends Craft's asset queries with AI-powered filtering. All methods are ch
 
 | Method | Parameter | Description |
 |--------|-----------|-------------|
-| `lensHasTags()` | `?bool` | Filter assets with/without AI-generated tags |
 | `lensTag()` | `?string` | Filter by a specific AI tag name |
 | `lensColor()` | `?string` | Filter by dominant color hex value (e.g. `'#FF5733'`) |
-| `lensTextSearch()` | `?string` | Full-text search across AI metadata using BM25 relevance scoring |
+| `lensTextSearch()` | `?string` | Full-text search across extracted text (OCR) in images |
 
 ### People & Safety
 
@@ -89,16 +88,14 @@ Lens extends Craft's asset queries with AI-powered filtering. All methods are ch
 
 | Method | Parameter | Description |
 |--------|-----------|-------------|
-| `lensQualityBelow()` | `?float` | Filter by overall quality score below threshold (0.0-1.0) |
 | `lensSharpnessBelow()` | `?float` | Filter by sharpness score below threshold (0.0-1.0) |
 | `lensExposureIssues()` | `?bool` | Filter assets with exposure problems (too dark or too bright) |
 | `lensHasFocalPoint()` | `?bool` | Filter by focal point presence |
-| `lensLowQuality()` | `?bool` | Filter assets flagged as low quality |
-| `lensBlurry()` | `?bool` | Filter assets flagged as blurry |
+| `lensBlurry()` | `?bool` | Filter assets flagged as blurry (low sharpness score) |
 | `lensTooDark()` | `?bool` | Filter assets flagged as too dark (underexposed) |
 | `lensTooBright()` | `?bool` | Filter assets flagged as too bright (overexposed) |
 | `lensLowContrast()` | `?bool` | Filter assets with low contrast |
-| `lensTooLarge()` | `?bool` | Filter assets with oversized file size |
+| `lensTooLarge()` | `?bool` | Filter assets with file size >= 1MB |
 | `lensWebReadinessIssues()` | `?array` | Filter by web readiness issues: `fileTooLarge`, `resolutionTooSmall`, `resolutionOversized`, `unsupportedFormat` |
 | `lensHasTextInImage()` | `?bool` | Filter assets with embedded text detected via OCR |
 
