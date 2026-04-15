@@ -13,7 +13,9 @@ return [
     'openaiModel' => 'gpt-5.4-mini',
     'autoProcessOnUpload' => true,
     'requireReviewBeforeApply' => true,
-    'enabledVolumes' => ['*'],
+    'enabledVolumes' => [
+        // Volume UIDs — see "Volume Configuration" below
+    ],
 ];
 ```
 
@@ -59,13 +61,14 @@ Store API keys in your `.env` file:
 ```
 OPENAI_API_KEY=sk-...
 GEMINI_API_KEY=AIza...
-CLAUDE_API_KEY=sk-ant-...
+ANTHROPIC_API_KEY=sk-ant-...
 ```
 
 Then reference them in your config:
 
 ```php
 'openaiApiKey' => '$OPENAI_API_KEY',
+'claudeApiKey' => '$ANTHROPIC_API_KEY',
 ```
 
 ## Related
