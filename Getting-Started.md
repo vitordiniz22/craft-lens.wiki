@@ -56,15 +56,15 @@ Store API keys as environment variables rather than pasting them into the contro
 ```
 OPENAI_API_KEY=sk-...
 GEMINI_API_KEY=AIza...
-CLAUDE_API_KEY=sk-ant-...
+ANTHROPIC_API_KEY=sk-ant-...
 ```
 
 ### Entering the key in Lens
 
 1. Go to **Lens → Settings** in the control panel.
-2. Open the **AI Provider** tab.
-3. Select the provider in the **AI Provider** dropdown.
-4. In the provider's API key field, enter `$OPENAI_API_KEY` (or the matching variable name).
+2. Scroll to the **AI Provider** section.
+3. Select the provider in the **AI Provider** radio group (OpenAI, Gemini, or Claude).
+4. In the provider's API key field, enter `$OPENAI_API_KEY`, `$GEMINI_API_KEY`, or `$ANTHROPIC_API_KEY` (matching the provider you selected).
 5. Choose a model from the dropdown. The defaults in the table above are good starting points.
 6. Click **Save**.
 
@@ -81,7 +81,7 @@ If no asset volumes exist yet, create one under **Settings → Assets** before c
 ### Configuring volumes in the UI
 
 1. Go to **Lens → Settings**.
-2. Open the **Asset Processing** tab.
+2. Scroll to the **Asset Processing** section.
 3. Under **Volumes to Process**, check each volume Lens should analyze.
 4. Click **Save**.
 
@@ -147,8 +147,8 @@ Native asset picker search matches filenames. With semantic search enabled, the 
 ### Turning it on
 
 1. Go to **Lens → Settings**.
-2. Open the **Semantic Search** tab.
-3. Toggle **Enable Semantic Search** on.
+2. Scroll to the **Semantic Search** section.
+3. Toggle **Enable Semantic Asset Search** on.
 4. Click **Save**.
 
 [[image: Lens Settings → Semantic Search tab with the "Enable Semantic Search" toggle switched on]]
@@ -177,7 +177,7 @@ A single successful analysis confirms the provider key, enabled volume, and fiel
 
 ### Bulk processing (Pro only)
 
-1. Go to **Lens → Bulk Process**.
+1. Go to **Lens → Bulk Processing**.
 2. Select volumes and any filters (status, date range, and so on).
 3. Review the estimated cost shown at the top.
 4. Click **Start**.
