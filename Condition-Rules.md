@@ -1,21 +1,19 @@
 # Condition Rules
 
-Lens registers 12 custom condition rules that you can use in element sources, custom asset indexes, and programmatic queries.
+Lens registers 10 custom condition rules that you can use in element sources, custom asset indexes, and programmatic queries.
 
 ## Available Rules
 
 | Condition Rule | Description | Edition |
 |----------------|-------------|---------|
-| **Lens - Status** | Filter by analysis status (pending, processing, completed, failed, pending_review, approved, rejected) | Lite & Pro |
-| **Lens - Has AI Tags** | Filter assets with or without AI-generated tags | Lite & Pro |
 | **Lens - Contains People** | Filter by face/person detection | Lite & Pro |
 | **Lens - NSFW Flagged** | Filter by content safety scoring | Lite & Pro |
 | **Lens - Has Focal Point** | Filter by focal point presence | Lite & Pro |
 | **Lens - Has Watermark** | Filter by watermark detection | Lite & Pro |
-| **Lens - Watermark Type** | Filter by watermark classification (text, logo, stock, copyright) | Lite & Pro |
+| **Lens - Watermark Type** | Filter by watermark classification | Lite & Pro |
 | **Lens - Contains Brand Logo** | Filter by brand/logo detection | Lite & Pro |
-| **Lens - Low Quality** | Filter by quality scoring threshold | Lite & Pro |
-| **Lens - Web Readiness** | Filter by web readiness issues (file size, resolution, format) | Lite & Pro |
+| **Lens - Web Readiness Issues** | Filter by web readiness issues (File Too Large, Resolution Too Small, Resolution Oversized, Unsupported Format) | Lite & Pro |
+| **Lens - Status** | Filter by analysis status | Pro only |
 | **Lens - Stock Provider** | Filter by detected stock photo source | Pro only |
 | **Lens - Has Text in Image** | Filter by embedded text detection (OCR) | Pro only |
 
