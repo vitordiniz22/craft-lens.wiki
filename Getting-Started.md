@@ -126,7 +126,7 @@ Without the analysis panel in the asset field layout, analyses still run in the 
 
 Reloading any asset in the volume renders a panel with seven sections: content, taxonomy, quality, safety, OCR, technical details, and relationships. Fields are editable inline and support revert-to-AI, per-site translations, and reprocessing.
 
-[[image: Craft asset edit page showing the Lens Analysis panel fully populated: AI-generated title, alt text, long description, tag chips, extracted colors, and confidence badges]]
+> _Screenshot: Craft asset edit page showing the Lens Analysis panel fully populated — AI-generated title, alt text, long description, tag chips, extracted colors, and confidence badges — docked in the right-hand sidebar of the asset editor._ **(work in progress)**
 
 ### Troubleshooting
 
@@ -151,13 +151,13 @@ Native asset picker search matches filenames. With semantic search enabled, the 
 3. Toggle **Enable Semantic Asset Search** on.
 4. Click **Save**.
 
-[[image: Lens Settings → Semantic Search tab with the "Enable Semantic Search" toggle switched on]]
+> _Screenshot: Lens Settings page scrolled to the Semantic Search section with the "Enable Semantic Asset Search" toggle switched on and the Save button visible._ **(work in progress)**
 
 ### Behavior
 
 The asset selector modal (opened from a relation field) routes queries through Lens's BM25 search index instead of Craft's native filename search.
 
-[[image: Side-by-side comparison of the Craft asset picker modal. Left: native search returning filename matches for "bike". Right: Lens semantic search returning visually matching images of bicycles]]
+> _Screenshot: Side-by-side comparison of the Craft asset picker modal opened from a relation field. Left panel: native search results for the query "bike" showing only filename matches. Right panel: the same query with Lens Semantic Search enabled, returning visually relevant bicycle images regardless of filename._ **(work in progress)**
 
 For the technical details see [Configuration → Semantic Asset Search](Configuration#semantic-asset-search).
 
@@ -173,7 +173,7 @@ A single successful analysis confirms the provider key, enabled volume, and fiel
 2. Upload an image into an enabled volume, or open an existing one.
 3. Reload the asset edit page after a few seconds. The analysis panel populates with AI output.
 
-[[image: Asset edit page for a freshly uploaded image with the Lens Analysis panel populated with AI output: title, alt text, tag chips, and colors]]
+> _Screenshot: Asset edit page for a freshly uploaded image with the Lens Analysis panel populated after the first successful run — AI-generated title, alt text, tag chips, and extracted color swatches all visible in the sidebar panel._ **(work in progress)**
 
 ### Bulk processing (Pro only)
 
@@ -182,7 +182,7 @@ A single successful analysis confirms the provider key, enabled volume, and fiel
 3. Review the estimated cost shown at the top.
 4. Click **Start**.
 
-[[image: Lens Bulk Process screen with a volume selected, estimated cost visible, and the progress bar mid-run showing "42 / 200 complete"]]
+> _Screenshot: Lens Bulk Processing screen mid-run — a volume selected in the source picker, estimated cost displayed at the top, and the progress bar showing "42 / 200 complete" with live counters for succeeded, failed, and remaining assets._ **(work in progress)**
 
 Once any asset completes, the checklist item resolves and the setup banner collapses.
 
@@ -223,7 +223,7 @@ Individual assets can be reprocessed from the analysis panel after switching pro
 
 Lens registers one permission: `accessPlugin-lens`. Users need this permission to access the Lens CP section and see the analysis panel in asset editors. Assign it under **Settings → Users → Permissions**.
 
-[[image: Craft user permissions screen with the "Access Lens" permission checkbox highlighted]]
+> _Screenshot: Craft user group permissions screen scrolled to the Lens plugin section, with the "Access Lens" checkbox ticked and highlighted._ **(work in progress)**
 
 ---
 

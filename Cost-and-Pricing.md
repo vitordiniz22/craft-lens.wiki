@@ -29,6 +29,10 @@ Lens tracks input and output tokens for every analysis. You can see:
 - **Average cost per asset** on the dashboard
 - **Cost projection** before starting bulk processing (Pro only)
 
+> _Screenshot: Lens Dashboard cost cards row — "Total spend", "Average cost per asset", and "Analyses this month" widgets with their numeric values and trend indicators._ **(work in progress)**
+
+> _Screenshot: Bulk Processing cost projection panel shown before clicking Start — selected volume, asset count, chosen provider/model, and the estimated total cost range highlighted._ **(work in progress)**
+
 ## Cost Optimization Tips
 
 - Start with a cheaper model (GPT-5.4-mini, Gemini 2.5 Flash Lite) to test results before committing to a more expensive one

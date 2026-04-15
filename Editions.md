@@ -36,6 +36,10 @@ Pro adds scale and discovery features for managing large asset libraries:
 - **3 additional condition rules**: Lens Status, Stock Provider, Has Text in Image
 - **Cost projections and spend aggregates** across the library (per-asset costs are tracked in both editions)
 
+> _Screenshot: Pro Asset Browser with the left-hand filter rail expanded (NSFW, People, Watermark, Stock Provider, OCR text, etc.), a grid of thumbnails in the centre pane, and the quick-filter presets row above the grid._ **(work in progress)**
+
+> _Screenshot: Review Queue in Focus mode — single asset preview on the left, editable analysis fields on the right, and the A/R keyboard-shortcut hints in the footer for approve/reject._ **(work in progress)**
+
 ## Feature Availability
 
 Use the `lens.isFeatureAvailable()` Twig method to check whether a feature is available in the current edition:

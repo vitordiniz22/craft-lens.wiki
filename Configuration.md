@@ -54,6 +54,8 @@ Volume UIDs are available in **Settings** &rarr; **Assets** or in `project.yaml`
 
 When `enableSemanticSearch` is enabled (Pro only), Lens replaces the native search in asset selector modals — the modal that opens when you pick an asset from a relation field. Instead of searching by filename, users can search by AI-generated metadata: tags, descriptions, detected content, and more. This makes it significantly easier to find the right image when editing entries.
 
+> _Screenshot: Lens Settings page, full view — AI Provider, Asset Processing (with Volumes to Process checkboxes), Review, and Semantic Search sections visible in one scroll, illustrating the full settings layout corresponding to the table above._ **(work in progress)**
+
 ## Environment Variables
 
 Store API keys in your `.env` file:
