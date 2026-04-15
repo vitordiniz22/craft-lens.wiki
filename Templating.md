@@ -100,7 +100,6 @@ The analysis record returned by `lens.getAnalysis()` has the following propertie
 | `sharpnessScore` | `float\|null` | Sharpness score (0.0-1.0) |
 | `exposureScore` | `float\|null` | Exposure score (0.0-1.0) |
 | `noiseScore` | `float\|null` | Contrast score (0.0-1.0). Despite the property name, this stores contrast analysis data |
-| `overallQualityScore` | `float\|null` | Overall quality score (0.0-1.0) |
 | `compressionQuality` | `int\|null` | Compression quality for JPEG and TIFF-JPEG formats (0-100) |
 | `colorProfile` | `string\|null` | Color profile name (e.g. sRGB) |
 
