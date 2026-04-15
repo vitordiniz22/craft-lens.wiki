@@ -40,7 +40,7 @@ All three providers produce the same analysis fields. They differ in price, late
 | Provider | Available models | Recommended default | Use the recommended default when |
 |---|---|---|---|
 | **OpenAI** | `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano` | `gpt-5.4-mini` | Balanced cost and quality is the priority. Move to `gpt-5.4` for the best captions, or `gpt-5.4-nano` for the cheapest runs. |
-| **Google Gemini** | `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-lite` | `gemini-2.5-flash-lite` | Large libraries need the lowest cost per image. Move up to `gemini-2.5-flash` or `gemini-2.5-pro` when accuracy matters more than throughput. |
+| **Google Gemini** | `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-lite` | `gemini-2.5-flash` | Balanced cost and quality. Move down to `gemini-2.5-flash-lite` for the cheapest runs on large libraries, or up to `gemini-2.5-pro` when accuracy matters more than throughput. |
 | **Anthropic Claude** | `claude-opus-4-6`, `claude-sonnet-4-6`, `claude-haiku-4-5-20251001` | `claude-sonnet-4-6` | Highest accuracy and nuanced content are needed. Use `claude-opus-4-6` for the strongest results, or `claude-haiku-4-5-20251001` for the cheapest runs. |
 
 Providers and models can be switched later; existing assets can be reprocessed with the new selection. See [Cost & Pricing](Cost-and-Pricing) for per-image numbers per model.
@@ -239,7 +239,7 @@ Either no volumes are enabled under **Lens → Settings**, or the enabled volume
 Confirm the volume was saved after the element was dropped in. Installs using `project.yaml` must deploy and run `php craft project-config/apply`. Hard-refresh the asset edit page.
 
 **A checklist item stays unresolved after the underlying issue is fixed.**
-Reload the dashboard; checks are evaluated on page load. If a dismissible notice keeps reappearing, clear `LENS_DISMISSED_NOTICES` from the browser's localStorage.
+Reload the dashboard; checks are evaluated on page load. If a dismissible notice keeps reappearing, clear `lens_dismissed_notices` from the browser's localStorage.
 
 **The semantic search toggle is missing.**
 The current installation is Lite. Upgrade to Pro from the Craft Plugin Store. See [Editions](Editions).
