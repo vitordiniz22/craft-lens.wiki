@@ -25,16 +25,16 @@ Pro adds scale and discovery features for managing large asset libraries:
 
 **Everything in Lite, plus:**
 
-- **Semantic tags** (20-25 per asset with confidence scoring)
-- **OCR text extraction** (extract and search text from images)
-- **Asset Browser** with advanced search, 20+ filters, quick filter presets, and CSV export
-- **Review Queue** with Focus and Bulk modes, keyboard shortcuts (A/R), and inline editing
-- **Bulk Processing** with real-time progress tracking, cost estimation, and failed asset retry
+- **Semantic tag editing** — add and remove AI-generated tags inline in the analysis panel (tag generation itself runs in both editions)
+- **OCR text editing and search** — edit extracted text on the analysis panel and search it via the Asset Browser (extraction runs in both editions)
+- **Asset Browser** with advanced search, 20+ filters, quick filter presets, and CSV export (replaces Lite's pre-built asset-index sources)
+- **Review Queue** with Focus and Bulk modes, keyboard shortcuts (A/R), and inline editing (also requires `requireReviewBeforeApply = true`)
+- **Bulk Processing** with real-time progress tracking, cost estimation, and failed-asset retry
 - **Duplicate Detection** via perceptual hashing, with group management and resolution tracking
-- **Semantic Asset Search** replaces native search in asset selector modals with AI metadata search
-- **Find Duplicates** element action on the asset index
+- **Semantic Asset Search** replaces native search in asset selector modals with AI metadata search (also requires `enableSemanticSearch = true`)
+- **Analyze with Lens** bulk element action on the asset index (queues analysis for the selected assets)
 - **3 additional condition rules**: Lens Status, Stock Provider, Has Text in Image
-- **Cost tracking** with per-asset costs, total spend, and projections
+- **Cost projections and spend aggregates** across the library (per-asset costs are tracked in both editions)
 
 ## Feature Availability
 
