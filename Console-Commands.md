@@ -14,7 +14,7 @@ Queues all unprocessed image assets for AI analysis. Run `php craft queue/run` a
 php craft lens/process --reprocess
 ```
 
-Re-queues assets that already have analysis results. Useful when switching AI providers or when you want fresh results.
+Re-queues assets that already have analysis results. Useful when switching AI providers or when you want fresh results. The `--reprocess` flag also works with `lens/process/volume` below.
 
 ### Process a specific volume
 
@@ -22,7 +22,7 @@ Re-queues assets that already have analysis results. Useful when switching AI pr
 php craft lens/process/volume <handle>
 ```
 
-Queues only assets in the specified volume. Use `lens/stats/volumes` to see available volume handles.
+Queues only assets in the specified volume. Use `lens/stats/volumes` to see available volume handles. Add `--reprocess` to include assets that already have analysis results.
 
 ### Retry failed analyses
 
@@ -49,30 +49,6 @@ php craft lens/stats/volumes
 ```
 
 Lists all volumes with their handles and names.
-
-### View tag frequency statistics
-
-```bash
-php craft lens/stats/tags [limit]
-```
-
-Shows the most frequently used AI tags across all analyzed assets.
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `limit` | `20` | Number of tags to display |
-
-### View color palette statistics
-
-```bash
-php craft lens/stats/colors [limit]
-```
-
-Shows the most common dominant colors across all analyzed assets.
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `limit` | `15` | Number of colors to display |
 
 ### Scan for duplicate images
 
@@ -128,5 +104,5 @@ Truncates the existing search index and re-indexes every analyzed asset. Safe to
 
 ## Related
 
-- [Getting Started](Getting-Started) — Installation and first-time setup
-- [Configuration](Configuration) — Settings reference
+- [Getting Started](Getting-Started): Installation and first-time setup
+- [Configuration](Configuration): Settings reference
