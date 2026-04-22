@@ -262,17 +262,35 @@ Any other key is treated as always-available, so stick to the list above for mea
 {% endif %}
 ```
 
+### Environment Checks
+
+These return `true` when the host has the extension or library Lens needs for a given group of features. Use them before rendering UI that depends on Imagick or GD.
+
+| Property | Returns | Description |
+|----------|---------|-------------|
+| `lens.hasColorSupport` | `bool` | Imagick or GD is loaded, so dominant-color extraction and the color filter work. |
+| `lens.hasQualitySupport` | `bool` | Imagick or GD is loaded, so sharpness / exposure / contrast metrics and the `lensBlurry` / `lensTooDark` / `lensTooBright` / `lensLowContrast` filters work. |
+| `lens.hasDuplicateSupport` | `bool` | Perceptual-hash dependencies are available, so duplicate detection and `lensSimilarTo` / `lensHasDuplicates` work. |
+
+### Counts and Labels
+
+| Method | Parameter | Returns | Description |
+|--------|-----------|---------|-------------|
+| `lens.pendingReviewCount` | | `int` | Number of assets currently waiting in the Review Queue. Useful for badges. |
+| `lens.filterLabel()` | `string $key` | `string` | Translated label for a Lens filter field key (for example `lens.filterLabel('hasDuplicates')` returns `"Duplicates"`). Falls back to the key when no translation exists. |
+
 ## Field Layout Element
 
 Drop the **Lens Analysis** element into any asset volume's field layout to show the full AI analysis inside Craft's asset editor. Notes:
 
 - Renders only on image assets, and only for users with the `accessPlugin-lens` permission.
-- Organized into six sections: Description, Taxonomy, Focal Point, Image Assessment (Quality, Web Readiness, Accessibility), Flags & Detection, and Extracted Text.
+- Organized into up to six sections: Description, Taxonomy (Pro), Focal Point, Image Assessment (Quality, Web Readiness, Accessibility), Flags & Detection, and Extracted Text (Pro). Lite sees the four non-gated sections.
+- On secondary multisite pages, only the Description section is rendered; the other sections stay on the primary site.
 - Every editable field can be changed inline, with one click to revert to the AI's original value.
-- On multi-site setups, the panel shows the translation for the site currently being edited, and saves your changes into that site's record.
+- On multi-site setups, the Description section shows the translation for the site currently being edited, and saves your changes into that site's record.
 - On the Pro edition, the panel also surfaces duplicate and visually similar assets.
 
 ## Related
 
-- [Asset Query Extensions](Asset-Query-Extensions) - Filter assets by AI metadata in Twig queries
-- [Condition Rules](Condition-Rules) - Use Lens conditions in element sources
+- [Asset Query Extensions](Asset-Query-Extensions): Filter assets by Lens analysis data in Twig queries
+- [Condition Rules](Condition-Rules): Use Lens conditions in element sources
