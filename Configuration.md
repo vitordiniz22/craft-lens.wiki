@@ -24,16 +24,18 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `aiProvider` | `openai` | AI provider: `openai`, `gemini`, or `claude` |
-| `openaiApiKey` | | OpenAI API key (supports `$ENV_VAR` syntax) |
+| `openaiApiKey` | | OpenAI API key |
 | `openaiModel` | `gpt-5.4-mini` | OpenAI model: GPT-5.4 (`gpt-5.4`), GPT-5.4-mini (`gpt-5.4-mini`), GPT-5.4-nano (`gpt-5.4-nano`) |
 | `geminiApiKey` | | Google Gemini API key |
 | `geminiModel` | `gemini-2.5-flash` | Gemini model: 2.5 Flash (`gemini-2.5-flash`), 2.5 Flash Lite (`gemini-2.5-flash-lite`), 2.5 Pro (`gemini-2.5-pro`) |
 | `claudeApiKey` | | Anthropic Claude API key |
 | `claudeModel` | `claude-sonnet-4-6` | Claude model: Sonnet 4.6 (`claude-sonnet-4-6`), Opus 4.6 (`claude-opus-4-6`), Haiku 4.5 (`claude-haiku-4-5-20251001`) |
-| `autoProcessOnUpload` | `true` | Analyze assets automatically when uploaded or replaced |
+| `autoProcessOnUpload` | `true` | Analyze assets automatically when uploaded, replaced, or restored |
 | `requireReviewBeforeApply` | `true` | Require approval in the Review Queue before applying AI suggestions. Pro only; ignored in Lite. |
 | `enabledVolumes` | `[]` | Volume UIDs Lens should analyze. Empty disables analysis; Lens only processes volumes whose UID is listed. |
-| `enableSemanticSearch` | `false` | Enable Semantic Asset Search. Replaces native search in asset selector modals with Lens AI search. Pro only. |
+| `enableSemanticSearch` | `false` | Make Craft's asset search smarter by matching on descriptions, tags, and text extracted from every image. Works in the Assets section and in every asset picker. Pro only. |
+
+![Lens Settings, AI Provider section: provider radio, API key field with environment-variable autocomplete, and model dropdown with per-million-token prices.](images/settings-providers.jpg)
 
 ## Volume Configuration
 
@@ -48,11 +50,16 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 
 Volume UIDs are available in **Settings** &rarr; **Assets** or in `project.yaml`.
 
+![Lens Settings, Asset Processing section: the Auto-Process on Upload lightswitch, the Require Human Review lightswitch (Pro only), and the Volumes to Process checkbox list.](images/settings-processing.jpg)
+
 ## Semantic Asset Search
 
-When `enableSemanticSearch` is enabled (Pro only), Lens replaces the native search in asset selector modals (the modal that opens when you pick an asset from a relation field). Instead of searching by filename, users can search by AI-generated metadata: alt text, descriptions, tags, and extracted text. This makes it significantly easier to find the right image when editing entries.
+When `enableSemanticSearch` is enabled (Pro only), Lens searches across the alt text, descriptions, tags, and text extracted from every image. It affects two places:
 
-> _Screenshot: Lens Settings page, full view. AI Provider, Asset Processing (with Volumes to Process checkboxes), Review, and Semantic Search sections visible in one scroll, illustrating the full settings layout corresponding to the table above._ **(work in progress)**
+- **The main asset browser.** Lens matches are merged into Craft's native search results, so a query like "outdoor" ranks assets whose tags or descriptions describe outdoor scenes, not only assets with "outdoor" in the filename. Every filter already on the element query (volume, source, site, condition rules, Lens filters) still applies.
+- **Asset selector modals** (the modal that opens when you pick an asset from a relation field). The modal's search input is switched to Lens search so editors can find the right image by what it depicts.
+
+![Lens Settings, Semantic Search section (Pro only): the "Use Lens for asset search" lightswitch with its description and fallback note.](images/settings-search.jpg)
 
 ## Environment Variables
 
