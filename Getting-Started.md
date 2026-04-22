@@ -124,9 +124,9 @@ Without the analysis panel in the asset field layout, analyses still run in the 
 
 ### Panel contents
 
-Reloading any asset in the volume renders a panel with seven sections: content, taxonomy, quality, safety, OCR, technical details, and relationships. Fields are editable inline and support revert-to-AI, per-site translations, and reprocessing.
+Reloading any asset in the volume renders a panel with up to six sections: Description, Taxonomy (Pro), Focal Point, Image Assessment, Flags & Detection, and Extracted Text (Pro). Lite sees the four non-gated sections. Fields are editable inline and support revert-to-AI, per-site translations, and reprocessing.
 
-> _Screenshot: Craft asset edit page showing the Lens Analysis panel fully populated — AI-generated title, alt text, long description, tag chips, extracted colors, and confidence badges — docked in the right-hand sidebar of the asset editor._ **(work in progress)**
+> _Screenshot: Craft asset edit page showing the Lens Analysis panel fully populated: AI-generated title, alt text, tag chips, extracted colors, and confidence badges, docked in the right-hand sidebar of the asset editor._
 
 ### Troubleshooting
 
@@ -213,13 +213,13 @@ Native asset picker search matches filenames. With semantic search enabled, the 
 3. Toggle **Enable Semantic Asset Search** on.
 4. Click **Save**.
 
-> _Screenshot: Lens Settings page scrolled to the Semantic Search section with the "Enable Semantic Asset Search" toggle switched on and the Save button visible._ **(work in progress)**
+> _Screenshot: Lens Settings page scrolled to the Semantic Search section with the "Enable Semantic Asset Search" toggle switched on and the Save button visible._
 
 ### Behavior
 
 The asset selector modal (opened from a relation field) routes queries through Lens's BM25 search index instead of Craft's native filename search.
 
-> _Screenshot: Side-by-side comparison of the Craft asset picker modal opened from a relation field. Left panel: native search results for the query "bike" showing only filename matches. Right panel: the same query with Lens Semantic Search enabled, returning visually relevant bicycle images regardless of filename._ **(work in progress)**
+> _Screenshot: Side-by-side comparison of the Craft asset picker modal opened from a relation field. Left panel: native search results for the query "bike" showing only filename matches. Right panel: the same query with Lens Semantic Search enabled, returning visually relevant bicycle images regardless of filename._
 
 For the technical details see [Configuration → Semantic Asset Search](Configuration#semantic-asset-search).
 
@@ -237,7 +237,7 @@ A single successful analysis confirms the provider key, enabled volume, and fiel
 
 If the panel stays in the "queued" state indefinitely, the Craft queue isn't being drained. See [Troubleshooting setup](#troubleshooting-setup).
 
-> _Screenshot: Asset edit page for a freshly uploaded image with the Lens Analysis panel populated after the first successful run. AI-generated title, alt text, tag chips, and extracted color swatches all visible in the sidebar panel._ **(work in progress)**
+> _Screenshot: Asset edit page for a freshly uploaded image with the Lens Analysis panel populated after the first successful run. AI-generated title, alt text, tag chips, and extracted color swatches all visible in the sidebar panel._
 
 ### Bulk processing (Pro only)
 
@@ -246,7 +246,7 @@ If the panel stays in the "queued" state indefinitely, the Craft queue isn't bei
 3. Review the estimated cost, per-image cost, and model shown above the action buttons.
 4. Click **Start Processing**.
 
-> _Screenshot: Lens Bulk Processing screen mid-run. Large percentage indicator with a "{completed} of {total} images" line beneath it, a stat strip showing time remaining, processing speed, and running cost, and a "failed so far" warning when any analyses have errored._ **(work in progress)**
+> _Screenshot: Lens Bulk Processing screen mid-run. Large percentage indicator with a "{completed} of {total} images" line beneath it, a stat strip showing time remaining, processing speed, and running cost, and a "failed so far" warning when any analyses have errored._
 
 Once any asset completes, the checklist item resolves and the setup banner collapses.
 
