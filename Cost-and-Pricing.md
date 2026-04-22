@@ -22,14 +22,14 @@ Cost is billed strictly per token. Each analysis consumes some input tokens (mos
 
 Lens tracks input and output tokens for every analysis. You can see:
 
-- **Per-asset cost** in the analysis panel header (provider, model, and cost)
-- **Total spend** on the dashboard
-- **Average cost per asset** on the dashboard
-- **Cost projection** before starting bulk processing (Pro only)
+- **Provider and model** in the analysis panel header, alongside the analyzed-at timestamp
+- **Per-asset cost** in the same header (Pro only)
+- **Total spent, processed count, average per asset, and tokens used** on the dashboard's Usage & Costs strip, with a Monthly Trend table below when enough history exists
+- **Cost projection** before starting bulk processing: estimated total, per-image, and model (Pro only)
 
-> _Screenshot: Lens Dashboard cost cards row — "Total spend", "Average cost per asset", and "Analyses this month" widgets with their numeric values and trend indicators._ **(work in progress)**
+![Dashboard Usage & Costs strip: Total Spent, Processed (assets count), Avg. Per Asset, and Tokens Used.](images/cost-usage.jpg)
 
-> _Screenshot: Bulk Processing cost projection panel shown before clicking Start — selected volume, asset count, chosen provider/model, and the estimated total cost range highlighted._ **(work in progress)**
+![Bulk Processing Ready state: hero number showing how many images are ready, followed by a stat strip with estimated cost, per image, and model name.](images/cost-bulk.jpg)
 
 ## Cost Optimization Tips
 
@@ -39,5 +39,5 @@ Lens tracks input and output tokens for every analysis. You can see:
 
 ## Related
 
-- [Configuration](Configuration) — Set up your AI provider and API key
-- [Editions](Editions) — Lite vs Pro feature comparison
+- [Configuration](Configuration): Set up your AI provider and API key
+- [Editions](Editions): Lite vs Pro feature comparison

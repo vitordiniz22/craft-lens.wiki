@@ -1,3 +1,5 @@
+[Home](Home)
+
 **Setup**
 - [Getting Started](Getting-Started)
 - [Configuration](Configuration)
