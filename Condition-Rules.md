@@ -1,21 +1,30 @@
-# Condition Rules
-
-Lens registers 10 custom condition rules that you can use in element sources, custom asset indexes, and programmatic queries.
+Lens registers 10 custom condition rules that you can use in element sources, custom asset indexes, and programmatic queries. All rules appear under the **Lens** group in the condition builder.
 
 ## Available Rules
 
+### Lightswitch Rules (Yes/No)
+
+These rules filter assets with a simple on/off toggle.
+
 | Condition Rule | Description | Edition |
 |----------------|-------------|---------|
-| **Lens - Contains People** | Filter by face/person detection | Lite & Pro |
-| **Lens - NSFW Flagged** | Filter by content safety scoring | Lite & Pro |
-| **Lens - Has Focal Point** | Filter by focal point presence | Lite & Pro |
-| **Lens - Has Watermark** | Filter by watermark detection | Lite & Pro |
-| **Lens - Watermark Type** | Filter by watermark classification | Lite & Pro |
-| **Lens - Contains Brand Logo** | Filter by brand/logo detection | Lite & Pro |
-| **Lens - Web Readiness Issues** | Filter by web readiness issues (File Too Large, Resolution Too Small, Resolution Oversized, Unsupported Format) | Lite & Pro |
-| **Lens - Status** | Filter by analysis status | Pro only |
-| **Lens - Stock Provider** | Filter by detected stock photo source | Pro only |
-| **Lens - Has Text in Image** | Filter by embedded text detection (OCR) | Pro only |
+| **Contains People** | `true` when the image contains visible people. | Lite & Pro |
+| **NSFW Flagged** | `true` when the content safety score is at or above the flagging threshold (0.5). | Lite & Pro |
+| **Has Focal Point** | `true` when the asset has a focal point set. | Lite & Pro |
+| **Has Watermark** | `true` when a watermark is detected in the image. | Lite & Pro |
+| **Contains Brand Logo** | `true` when the image contains a recognized brand logo. | Lite & Pro |
+| **File Too Large (>1MB)** | `true` when the file size is 1 MB or larger. | Lite & Pro |
+| **Has Text in Image** | `true` when OCR detects embedded text in the image. | Pro only |
+
+### Multi-Select Rules
+
+These rules let you select one or more values from a dropdown.
+
+| Condition Rule | Selectable Values | Edition |
+|----------------|-------------------|---------|
+| **Watermark Type** | Stock Photo, Logo, Text, Copyright, AI-Generated, Unknown | Lite & Pro |
+| **Status** | Pending, Processing, Analyzed, Failed, Pending Review, Approved, Rejected | Pro only |
+| **Stock Provider** | Populated dynamically from providers detected across your analyzed assets. | Pro only |
 
 ## Using Condition Rules
 
@@ -50,9 +59,9 @@ In the Lite edition, Lens adds 13 pre-built asset sources to the asset index sid
 - Has Watermark
 - Has Brand Logo
 
-These are visible in the asset index under the Lens section. In the Pro edition, the Asset Browser replaces these with a more powerful search and filter interface.
+These are visible in the asset index under the Lens section. Pro also hooks semantic search into the same asset index, so you can combine a Lens source with a typed query like "outdoor people" and get ranked results from AI-generated metadata.
 
 ## Related
 
-- [Asset Query Extensions](Asset-Query-Extensions) — Programmatic filtering in Twig queries
-- [Editions](Editions) — Which rules are available per edition
+- [Asset Query Extensions](Asset-Query-Extensions): Programmatic filtering in Twig queries
+- [Editions](Editions): Which rules are available per edition

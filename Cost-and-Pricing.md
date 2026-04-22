@@ -1,10 +1,8 @@
-# Cost & Pricing
-
 Lens uses your own AI provider API keys. You pay the AI provider directly for each image analyzed.
 
 ## Typical Costs Per Image
 
-Estimates vary by image complexity and resolution. Check your provider's pricing page for current rates.
+Cost is billed strictly per token. Each analysis consumes some input tokens (mostly driven by the image's resolution, plus a fixed prompt; each provider has its own image-to-token encoding) and some output tokens (length of the AI response). The per-image estimates below assume typical inputs; your actual costs will shift with image dimensions and response length. Check your provider's pricing page for current rates.
 
 | Provider | Model | Input (per 1M tokens) | Output (per 1M tokens) | Approximate Cost Per Image |
 |----------|-------|-----------------------|------------------------|----------------------------|
@@ -37,7 +35,7 @@ Lens tracks input and output tokens for every analysis. You can see:
 
 - Start with a cheaper model (GPT-5.4-mini, Gemini 2.5 Flash Lite) to test results before committing to a more expensive one
 - Multisite translations are generated in a single AI request, so additional languages don't multiply costs
-- Use `requireReviewBeforeApply` to review results before they're applied, avoiding re-analysis
+- Edit AI suggestions directly in the analysis panel instead of re-analyzing. Inline edits don't consume tokens; only clicking **Re-analyze** (or running `lens/process --reprocess`) spends more
 
 ## Related
 

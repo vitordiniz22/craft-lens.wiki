@@ -1,5 +1,3 @@
-# Console Commands
-
 ## Processing
 
 ### Process all unprocessed assets
@@ -92,7 +90,7 @@ Runs a full duplicate scan across all analyzed assets using perceptual hashing. 
 php craft lens/cleanup/stuck-pending [minutes]
 ```
 
-Finds and resets analysis records stuck in "pending" status for longer than the specified duration.
+Marks analysis records stuck in `pending` status longer than the specified duration as `failed`. Run `lens/process/retry-failed` afterwards to re-queue them.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
@@ -104,7 +102,7 @@ Finds and resets analysis records stuck in "pending" status for longer than the 
 php craft lens/cleanup/stuck-processing [minutes]
 ```
 
-Finds and resets analysis records stuck in "processing" status for longer than the specified duration.
+Marks analysis records stuck in `processing` status longer than the specified duration as `failed`. Run `lens/process/retry-failed` afterwards to re-queue them.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
@@ -126,7 +124,7 @@ Tests the API connection with your configured AI provider. Reports whether crede
 php craft lens/search-index/rebuild
 ```
 
-Truncates the existing search index and re-indexes every analyzed asset. Safe to run multiple times. Required after initial install or when changing the primary site language.
+Truncates the existing search index and re-indexes every analyzed asset. Safe to run multiple times. Useful after changing the primary site language, or to recover from a corrupted index.
 
 ## Related
 

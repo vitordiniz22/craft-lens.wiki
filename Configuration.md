@@ -1,5 +1,3 @@
-# Configuration
-
 ## Config File
 
 You can override Lens settings via a config file. Create `config/lens.php` in your Craft project:
@@ -14,7 +12,7 @@ return [
     'autoProcessOnUpload' => true,
     'requireReviewBeforeApply' => true,
     'enabledVolumes' => [
-        // Volume UIDs — see "Volume Configuration" below
+        // Volume UIDs (see "Volume Configuration" below)
     ],
 ];
 ```
@@ -33,9 +31,9 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 | `claudeApiKey` | | Anthropic Claude API key |
 | `claudeModel` | `claude-sonnet-4-6` | Claude model: Sonnet 4.6 (`claude-sonnet-4-6`), Opus 4.6 (`claude-opus-4-6`), Haiku 4.5 (`claude-haiku-4-5-20251001`) |
 | `autoProcessOnUpload` | `true` | Analyze assets automatically when uploaded or replaced |
-| `requireReviewBeforeApply` | `true` | Require approval in the Review Queue before applying AI suggestions (Pro only — ignored in Lite) |
+| `requireReviewBeforeApply` | `true` | Require approval in the Review Queue before applying AI suggestions. Pro only; ignored in Lite. |
 | `enabledVolumes` | `[]` | Volume UIDs Lens should analyze. Empty disables analysis; Lens only processes volumes whose UID is listed. |
-| `enableSemanticSearch` | `false` | Enable Semantic Asset Search — replaces native search in asset selector modals with Lens AI search (Pro only) |
+| `enableSemanticSearch` | `false` | Enable Semantic Asset Search. Replaces native search in asset selector modals with Lens AI search. Pro only. |
 
 ## Volume Configuration
 
@@ -52,9 +50,9 @@ Volume UIDs are available in **Settings** &rarr; **Assets** or in `project.yaml`
 
 ## Semantic Asset Search
 
-When `enableSemanticSearch` is enabled (Pro only), Lens replaces the native search in asset selector modals — the modal that opens when you pick an asset from a relation field. Instead of searching by filename, users can search by AI-generated metadata: tags, descriptions, detected content, and more. This makes it significantly easier to find the right image when editing entries.
+When `enableSemanticSearch` is enabled (Pro only), Lens replaces the native search in asset selector modals (the modal that opens when you pick an asset from a relation field). Instead of searching by filename, users can search by AI-generated metadata: alt text, descriptions, tags, and extracted text. This makes it significantly easier to find the right image when editing entries.
 
-> _Screenshot: Lens Settings page, full view — AI Provider, Asset Processing (with Volumes to Process checkboxes), Review, and Semantic Search sections visible in one scroll, illustrating the full settings layout corresponding to the table above._ **(work in progress)**
+> _Screenshot: Lens Settings page, full view. AI Provider, Asset Processing (with Volumes to Process checkboxes), Review, and Semantic Search sections visible in one scroll, illustrating the full settings layout corresponding to the table above._ **(work in progress)**
 
 ## Environment Variables
 
@@ -75,5 +73,5 @@ Then reference them in your config:
 
 ## Related
 
-- [Getting Started](Getting-Started) — Installation and first-time setup
-- [Editions](Editions) — Lite vs Pro feature comparison
+- [Getting Started](Getting-Started): Installation and first-time setup
+- [Editions](Editions): Lite vs Pro feature comparison
