@@ -2,53 +2,44 @@ Lens is available in two editions: **Lite** (free) and **Pro** (paid).
 
 ## Lite (Free)
 
-Lite includes everything you need for AI-powered asset analysis on individual assets:
+Lite includes everything you need to run AI analysis and wire the results into Craft:
 
-- Full AI analysis for every image (alt text, titles, descriptions, colors, focal points, people detection, NSFW scoring, watermark detection, brand recognition)
-- Auto-processing on upload
-- Analysis panel in the asset editor (field layout element)
-- Inline editing with revert-to-AI
-- Apply title, alt text, and focal point to assets
-- Multisite translations (per-site alt text and titles)
-- Dashboard with overview stats and setup guidance
-- 7 condition rules for element sources (NSFW Flagged, Has Focal Point, Contains People, Watermark Flagged, Contains Brand Logo, Watermark Type, Web Readiness)
-- 9 asset source filters in the native asset index under the Lens section (Not Analysed, Failed Analyses, Missing Alt Text, NSFW Flagged, File Too Large, Missing Focal Point, Contains People, Has Watermark, Has Brand Logo)
-- 17 asset query methods for Twig templates
-- All console commands
-- Structured logging (dev installs)
+- Full AI analysis for every image: alt text, titles, dominant colors, focal points, people detection, face counts, NSFW scoring, watermark detection, brand recognition.
+- Auto-processing on upload, replace, and restore.
+- Analysis panel in the asset editor (field layout element), with four sections visible on Lite: Description, Focal Point, Image Assessment, Flags & Detection.
+- Inline editing for every editable AI field, with one-click revert to the AI's original value.
+- Apply suggested title, alt text, and focal point to the asset's native Craft fields.
+- Multisite translations: per-site alt text and titles generated in a single AI request, deduplicated by base language.
+- Dashboard with coverage, health, and setup guidance.
+- **15 condition rules** for element sources (see [Condition Rules](Condition-Rules) for the full list).
+- **9 pre-built asset sources** under the Lens section in the asset index: Not Analysed, Failed Analyses, Missing Alt Text, NSFW Flagged, File Too Large, Missing Focal Point, Contains People, Has Watermark, Has Brand Logo. Plus the scoped "All Images" view.
+- **28 asset query methods** for Twig templates (see [Asset Query Extensions](Asset-Query-Extensions)).
+- Console commands (every command except `lens/stats/scan-duplicates`, which is Pro).
+- Structured logging to Craft's log files on all installs; database log persistence only on dev installs.
 
 ## Pro (Paid)
 
-Pro adds scale and discovery features for managing large asset libraries:
+Pro adds scale, discovery, and review features for managing large asset libraries.
 
 **Everything in Lite, plus:**
 
-- **Semantic tag editing**: add and remove AI-generated tags inline in the analysis panel
-- **OCR text editing and search**: edit extracted text on the analysis panel; the extracted text feeds the semantic search index
-- **Semantic Asset Search** replaces Craft's native search in the asset index and in selector modals with BM25 ranking over AI-generated alt text, titles, descriptions, tags, and OCR text (also requires `enableSemanticSearch = true`; toggle it off in Settings to fall back to Craft's default filename search)
-- **Review Queue** with Focus and Bulk modes, keyboard shortcuts (A/R), and inline editing (also requires `requireReviewBeforeApply = true`)
-- **Bulk Processing** with real-time progress tracking, cost estimation, and failed-asset retry
-- **Duplicate Detection** via perceptual hashing, with inline similar-asset alerts on the asset edit page
-- **Analyze with Lens** bulk element action on the asset index (queues analysis for the selected assets)
-- **3 additional condition rules**: Lens Status, Stock Provider, Has Text in Image
-- **7 additional asset query methods** for Twig templates (`lensStatus`, `lensTag`, `lensColor`, `lensStockProvider`, `lensHasDuplicates`, `lensTextSearch`, `lensHasTextInImage`)
-- **Cost projections and spend aggregates** across the library, with per-asset, per-provider, and monthly breakdowns on the dashboard
+- **Long descriptions**: AI-generated, paragraph-length descriptions of each image, displayed and editable in the Description section of the analysis panel.
+- **Tag editing**: manage the tag list inline in the analysis panel, adding your own or removing ones the AI got wrong. The Taxonomy and Extracted Text sections of the panel also become visible on Pro.
+- **OCR text extraction and indexing**: extracted text is read off every image, stored on the analysis record, and fed into the search index. Display is read-only.
+- **Semantic asset search** over alt text, titles, descriptions, tags, and OCR text. In Craft's asset browser, Lens's matches are merged into Craft's native search results so a query like "outdoor" also ranks assets whose tags or descriptions describe outdoor scenes. In asset selector modals (the picker used on relation fields), Lens replaces Craft's default filename search with its own. Requires `enableSemanticSearch = true` in settings.
+- **Review Queue** with two modes, Focus View (single-asset review) and Bulk Actions (grid with checkboxes). Every field stays editable inline during review. The queue only populates when `requireReviewBeforeApply = true` in settings; the nav item is also gated on that setting being on.
+- **Bulk Processing** across entire volumes with real-time progress tracking, cost estimation, and failed-asset retry.
+- **Duplicate Detection** via perceptual hashing, with inline similar-asset alerts on the asset edit page.
+- **"Analyze with Lens"** bulk element action on the asset index, which queues analysis for the selected assets.
+- **8 additional condition rules**: Status, Stock Provider, Has Text in Image, Tags (any of), Tags (all of), Dominant Color, Has Duplicates, Similar To.
+- **9 additional asset query methods**: `lensStatus`, `lensTag`, `lensTagsAll`, `lensColor`, `lensStockProvider`, `lensHasDuplicates`, `lensSimilarTo`, `lensTextSearch`, `lensHasTextInImage`.
+- **Usage & Costs section** on the dashboard: total spend, per-asset average, token usage, provider breakdown, and monthly trends.
+- **`Needs Review`** asset source added to the Lens sources rail when `requireReviewBeforeApply = true`.
+- **`lens/stats/scan-duplicates`** console command for a full perceptual-hash scan across the library.
 
-> _Screenshot: The native Craft asset index with the Lens sources rail expanded (Not Analysed, NSFW Flagged, Has Watermark, Contains People, and others) and a semantic search query active in the top search box._ **(work in progress)**
+> _Screenshot: The native Craft asset browser with the Lens sources rail expanded (Not Analysed, NSFW Flagged, Has Watermark, Contains People, and others) and a typed query ranking results by Lens metadata._
 
-> _Screenshot: Review Queue in Focus mode, showing a single asset preview on the left, editable analysis fields on the right, and the A/R keyboard-shortcut hints in the footer for approve/reject._ **(work in progress)**
-
-## Feature Availability
-
-Use the `lens.isFeatureAvailable()` Twig method to check whether a feature is available in the current edition:
-
-```twig
-{% if lens.isFeatureAvailable('duplicates') %}
-    {# Show duplicate detection UI #}
-{% endif %}
-```
-
-Available feature keys: `analysis`, `duplicates`, `tag_extraction`, `title_generation`, `alt_text_generation`. Unknown keys return `true` by default.
+> _Screenshot: Review Queue Focus View, showing a single asset preview on the left, editable analysis fields on the right, and the A / R / ← / → keyboard-shortcut hints in the footer._
 
 ## Purchase
 
