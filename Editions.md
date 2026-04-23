@@ -12,7 +12,7 @@ Lite includes everything you need to run AI analysis and wire the results into C
 - Multisite translations: per-site alt text and titles generated in a single AI request, deduplicated by base language.
 - Dashboard with coverage, health, and setup guidance.
 - **15 condition rules** for element sources (see [Condition Rules](Condition-Rules) for the full list).
-- **9 pre-built asset sources** under the Lens section in the asset index: Not Analysed, Failed Analyses, Missing Alt Text, NSFW Flagged, File Too Large, Missing Focal Point, Contains People, Has Watermark, Has Brand Logo. Plus the scoped "All Images" view.
+- **8 pre-built asset sources** under the Lens section in the asset index: Not Analysed, Failed Analyses, Missing Alt Text, NSFW Flagged, Missing Focal Point, Contains People, Has Watermark, Has Brand Logo. Plus the scoped "All Images" view.
 - **28 asset query methods** for Twig templates (see [Asset Query Extensions](Asset-Query-Extensions)).
 - Console commands (every command except `lens/stats/scan-duplicates`, which is Pro).
 
