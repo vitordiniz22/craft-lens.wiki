@@ -1,4 +1,4 @@
-Lens attaches a behavior to Craft's `AssetQuery` that adds filter methods for narrowing results by Lens analysis data (people detection, NSFW flag, watermarks, brands, quality metrics, tags, colors, OCR text, duplicates, and more). All methods return the `AssetQuery` instance and are chainable.
+Lens attaches a behavior to Craft's `AssetQuery` that adds filter methods for narrowing results by Lens analysis data (people detection, NSFW flag, watermarks, brands, quality metrics, tags, OCR text, duplicates, and more). All methods return the `AssetQuery` instance and are chainable.
 
 Some methods require Pro; some require the Imagick or GD PHP extension. Calling a method that isn't available (wrong edition, missing extension) is a silent no-op: the query still runs, it just skips that filter.
 
@@ -35,12 +35,6 @@ Some methods require Pro; some require the Imagick or GD PHP extension. Calling 
 {# Requires Pro. Match assets tagged with 'sunset' #}
 {% set sunsetPhotos = craft.assets()
     .lensTag('sunset')
-    .all() %}
-
-{# Requires Pro. Assets containing a specific color (HSL-matched with tolerance) #}
-{% set redAssets = craft.assets()
-    .lensColor('#FF0000')
-    .lensColorTolerance(15)
     .all() %}
 
 {# Assets at or above 1 MB #}
@@ -94,13 +88,6 @@ Some methods require Pro; some require the Imagick or GD PHP extension. Calling 
 |--------|-----------|---------|-------------|
 | `lensTag()` | `string\|array\|null` | Pro | Filter by tag. An array matches assets tagged with **any** of the given tags. Case-insensitive. |
 | `lensTagsAll()` | `?array` | Pro | Filter by tags. Matches assets tagged with **every** given tag. |
-
-### Color (Pro)
-
-| Method | Parameter | Edition | Description |
-|--------|-----------|---------|-------------|
-| `lensColor()` | `?string` | Pro | Filter by hex color (e.g. `'#FF5733'`). Matches any stored color on the asset, not only the most prominent, using HSL-space tolerance. Requires Imagick or GD. |
-| `lensColorTolerance()` | `?int` | Pro | HSL tolerance (0-100) paired with `lensColor()`. Falls back to `ColorMatcher::DEFAULT_TOLERANCE` when null. |
 
 ### Focal point
 

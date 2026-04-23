@@ -4,7 +4,7 @@ Lens is available in two editions: **Lite** (free) and **Pro** (paid).
 
 Lite includes everything you need to run AI analysis and wire the results into Craft:
 
-- Full AI analysis for every image: alt text, titles, dominant colors, focal points, people detection, face counts, NSFW scoring, watermark detection, brand recognition.
+- Full AI analysis for every image: alt text, titles, focal points, people detection, face counts, NSFW scoring, watermark detection, brand recognition.
 - Auto-processing on upload, replace, and restore.
 - Analysis panel in the asset editor (field layout element), with four sections visible on Lite: Description, Focal Point, Image Assessment, Flags & Detection.
 - Inline editing for every editable AI field, with one-click revert to the AI's original value.
@@ -12,8 +12,8 @@ Lite includes everything you need to run AI analysis and wire the results into C
 - Multisite translations: per-site alt text and titles generated in a single AI request, deduplicated by base language.
 - Dashboard with coverage, health, and setup guidance.
 - **15 condition rules** for element sources (see [Condition Rules](Condition-Rules) for the full list).
-- **8 pre-built asset sources** under the Lens section in the asset index: Not Analysed, Failed Analyses, Missing Alt Text, NSFW Flagged, Missing Focal Point, Contains People, Has Watermark, Has Brand Logo. Plus the scoped "All Images" view.
-- **28 asset query methods** for Twig templates (see [Asset Query Extensions](Asset-Query-Extensions)).
+- **8 pre-built asset sources** under the Lens section in the asset index: Not Analyzed, Failed Analyses, Missing Alt Text, NSFW Flagged, Missing Focal Point, Contains People, Has Watermark, Has Brand Logo. Plus the scoped "All Images" view.
+- **27 asset query methods** for Twig templates (see [Asset Query Extensions](Asset-Query-Extensions)).
 - Console commands (every command except `lens/stats/scan-duplicates`, which is Pro).
 
 ## Pro (Paid)
@@ -30,14 +30,14 @@ Pro adds scale, discovery, and review features for managing large asset librarie
 - **Bulk Processing** across entire volumes with real-time progress tracking, cost estimation, and failed-asset retry.
 - **Duplicate Detection** via perceptual hashing, with inline similar-asset alerts on the asset edit page.
 - **"Analyze with Lens"** bulk element action on the asset index, which queues analysis for the selected assets.
-- **8 additional condition rules**: Status, Stock Provider, Has Text in Image, Tags (any of), Tags (all of), Dominant Color, Has Duplicates, Similar To.
-- **9 additional asset query methods**: `lensStatus`, `lensTag`, `lensTagsAll`, `lensColor`, `lensStockProvider`, `lensHasDuplicates`, `lensSimilarTo`, `lensTextSearch`, `lensHasTextInImage`.
+- **7 additional condition rules**: Status, Stock Provider, Has Text in Image, Tags (any of), Tags (all of), Has Duplicates, Similar To.
+- **8 additional asset query methods**: `lensStatus`, `lensTag`, `lensTagsAll`, `lensStockProvider`, `lensHasDuplicates`, `lensSimilarTo`, `lensTextSearch`, `lensHasTextInImage`.
 - **Usage & Costs section** on the dashboard: total spend, per-asset average, token usage, provider breakdown, and monthly trends.
 - **`Needs Review`** source listed in the asset index's Lens sidebar when `requireReviewBeforeApply = true`.
 - **`Has Duplicates`** source listed in the asset index's Lens sidebar when GD is installed, showing images with unresolved duplicate pairs.
 - **`lens/stats/scan-duplicates`** console command for a full perceptual-hash scan across the library.
 
-> _Screenshot: The native Craft asset browser with the Lens sources rail expanded (Not Analysed, NSFW Flagged, Has Watermark, Contains People, and others) and a typed query ranking results by Lens metadata._
+> _Screenshot: The native Craft asset browser with the Lens sources rail expanded (Not Analyzed, NSFW Flagged, Has Watermark, Contains People, and others) and a typed query ranking results by Lens metadata._
 
 > _Screenshot: Review Queue Focus View, showing a single asset preview on the left, editable analysis fields on the right, and the A / R / ← / → keyboard-shortcut hints in the footer._
 

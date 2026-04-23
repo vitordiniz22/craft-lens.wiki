@@ -23,7 +23,7 @@ Once the plugin is installed, open **Lens → Dashboard**. The setup banner list
 2. [Enabling asset volumes](#enabling-asset-volumes). Tell Lens which volumes to analyze.
 3. [Adding the analysis panel](#adding-the-analysis-panel). Show AI results on asset edit pages.
 4. [Enabling Imagick (recommended)](#enabling-imagick-recommended). Unlock local image quality checks.
-5. [Enabling GD (recommended)](#enabling-gd-recommended). Unlock duplicate detection and the color fallback.
+5. [Enabling GD (recommended)](#enabling-gd-recommended). Unlock duplicate detection.
 6. [Enabling semantic search](#enabling-semantic-search) (Pro only). Upgrade the asset picker's search.
 7. [Analyzing your first image](#analyzing-your-first-image). Confirm the pipeline end to end.
 
@@ -126,7 +126,7 @@ Without the analysis panel in the asset field layout, analyses still run in the 
 
 Reloading any asset in the volume renders a panel with up to six sections: Description, Taxonomy (Pro), Focal Point, Image Assessment, Flags & Detection, and Extracted Text (Pro). Lite sees the four non-gated sections. Fields are editable inline and support revert-to-AI, per-site translations, and reprocessing.
 
-> _Screenshot: Craft asset edit page showing the Lens Analysis panel fully populated: AI-generated title, alt text, tag chips, extracted colors, and confidence badges, docked in the right-hand sidebar of the asset editor._
+> _Screenshot: Craft asset edit page showing the Lens Analysis panel fully populated: AI-generated title, alt text, tag chips, and confidence badges, docked in the right-hand sidebar of the asset editor._
 
 ### Troubleshooting
 
@@ -171,7 +171,7 @@ The Quality metrics block (sharpness, exposure, contrast, compression quality, c
 
 ## Enabling GD (recommended)
 
-The [GD PHP extension](https://www.php.net/manual/en/book.image.php) powers two local features: perceptual-hash **duplicate detection** and **dominant-color extraction** as a fallback when Imagick is unavailable. Without GD, Lens still runs every AI feature (tagging, OCR, descriptions, translations) and every Imagick-based feature (quality metrics). What it cannot do is compare images pixel-to-pixel for duplicates.
+The [GD PHP extension](https://www.php.net/manual/en/book.image.php) powers perceptual-hash **duplicate detection**. Without GD, Lens still runs every AI feature (tagging, OCR, descriptions, translations) and every Imagick-based feature (quality metrics). What it cannot do is compare images pixel-to-pixel for duplicates.
 
 ### Checking whether it is installed
 
@@ -196,7 +196,7 @@ After installation, reload any Craft control-panel page. The GD checklist item o
 
 ### What you lose without it
 
-Duplicate detection is disabled end-to-end: no perceptual hashes are computed during analysis, the "Duplicates" card in the dashboard is hidden, the "Has Duplicates" attention card never appears in the Needs Attention panel, the "Has Duplicates" asset source is not registered, the "Has duplicates" search filter is removed, and the Similar Assets notice on the analysis panel does not render even when old duplicate records exist in the database. Dominant-color extraction still works if Imagick is installed, since Lens prefers Imagick when both are available; if neither extension is installed, color extraction is disabled too.
+Duplicate detection is disabled end-to-end: no perceptual hashes are computed during analysis, the "Duplicates" card in the dashboard is hidden, the "Has Duplicates" attention card never appears in the Needs Attention panel, the "Has Duplicates" asset source is not registered, the "Has duplicates" search filter is removed, and the Similar Assets notice on the analysis panel does not render even when old duplicate records exist in the database.
 
 ---
 
@@ -237,7 +237,7 @@ A single successful analysis confirms the provider key, enabled volume, and fiel
 
 If the panel stays in the "queued" state indefinitely, the Craft queue isn't being drained. See [Troubleshooting setup](#troubleshooting-setup).
 
-> _Screenshot: Asset edit page for a freshly uploaded image with the Lens Analysis panel populated after the first successful run. AI-generated title, alt text, tag chips, and extracted color swatches all visible in the sidebar panel._
+> _Screenshot: Asset edit page for a freshly uploaded image with the Lens Analysis panel populated after the first successful run. AI-generated title, alt text, and tag chips all visible in the sidebar panel._
 
 ### Bulk processing (Pro only)
 
@@ -285,7 +285,7 @@ You can re-run analysis on an asset whenever you want a fresh result: after swit
 - **Bulk**: run `php craft lens/process --reprocess` to re-analyze every already-analyzed image across enabled volumes, or `php craft lens/process/volume <handle> --reprocess` to scope the run to one volume.
 - **Automatic on file replace**: if someone replaces the source file of an already-analyzed asset, Lens detects the content change and re-queues analysis automatically.
 
-Reprocessing replaces AI-generated output with fresh results. Anything you've manually set or edited is preserved: user-added tags, user-set colors, and any field you've touched on the analysis panel (including per-site translations). Only untouched AI values are overwritten.
+Reprocessing replaces AI-generated output with fresh results. Anything you've manually set or edited is preserved: user-added tags and any field you've touched on the analysis panel (including per-site translations). Only untouched AI values are overwritten.
 
 ---
 
@@ -317,7 +317,7 @@ The queue worker likely died mid-job or was never running. Reset stuck records w
 Lens enforces a per-provider file-size ceiling before sending the image: 3 MB for Claude, 15 MB for OpenAI, 15 MB for Gemini. Resize or re-compress the source image, or (for images over 3 MB) switch from Claude to OpenAI or Gemini in **Lens → Settings**. Re-run with Bulk Processing → **Retry Failed**.
 
 **Analyses fail with a rate-limit or "temporarily unavailable" message.**
-Transient HTTP 429 / 502 / 503 responses are retried automatically with backoff. If they still surface, the provider account has hit its quota or the provider's service is down. Wait, verify billing on the provider dashboard, then use **Retry Failed** or `php craft lens/process/retry-failed`.
+Transient HTTP 429, 500, 502, 503, and 504 responses are retried automatically with backoff. If they still surface, the provider account has hit its quota or the provider's service is down. Wait, verify billing on the provider dashboard, then use **Retry Failed** or `php craft lens/process/retry-failed`.
 
 **Edits in the analysis panel don't update the asset's Title, Alt, or Focal Point.**
 Editing a suggestion in the panel updates the Lens record, not the asset's native fields. To push a suggestion to the asset, click the **Apply to Asset** button next to the Title, Alt, or Focal Point field in the analysis panel. In the Review Queue (Pro with **Require Human Review** enabled), each field has an **Apply to asset** checkbox at approval time; only ticked fields are written to the asset when you approve the analysis.

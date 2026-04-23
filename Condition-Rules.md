@@ -49,13 +49,12 @@ Lens registers 23 custom condition rules that you can use in element sources, cu
 | **AI Provider** | Multi-select, populated from providers used on analyzed assets | Lite & Pro |
 | **AI Model** | Multi-select, populated from models used on analyzed assets | Lite & Pro |
 
-### Tags & color (Pro)
+### Tags (Pro)
 
 | Rule | Type | Edition |
 |------|------|---------|
 | **Tags (any of)** | Multi-select, matches assets tagged with any of the selected tags | Pro only |
 | **Tags (all of)** | Multi-select, matches assets tagged with every selected tag | Pro only |
-| **Dominant Color** | Color picker with tolerance | Pro only |
 
 ### Duplicates (Pro)
 
@@ -84,17 +83,16 @@ For programmatic filtering, use the [Asset Query Extensions](Asset-Query-Extensi
 When at least one volume is enabled for Lens, the asset index sidebar gains a Lens section with these sources:
 
 - All Images (scoped to Lens-enabled volumes)
-- Not Analysed
+- Not Analyzed
 - Failed Analyses
 - Missing Alt Text
 - NSFW Flagged
-- File Too Large
 - Missing Focal Point
 - Contains People
 - Has Watermark
 - Has Brand Logo
 
-**Needs Review** is added on top of the list when the Pro edition is active and `requireReviewBeforeApply` is on. Without any enabled volume, no Lens sources appear.
+**Needs Review** is added on top of the list when the Pro edition is active and `requireReviewBeforeApply` is on. **Has Duplicates** is added when the Pro edition is active and the GD extension is installed. Without any enabled volume, no Lens sources appear.
 
 In Pro, semantic search is layered on top of the same asset index when `enableSemanticSearch` is on, so you can combine a Lens source with a typed query like "outdoor people" and get results ranked by AI-generated metadata.
 

@@ -1,4 +1,4 @@
-**Lens** is a Craft CMS plugin that uses AI to generate metadata for images in your asset library (alt text, titles, descriptions, tags, colors, focal points, and content detection for faces, NSFW, watermarks, and brands) and makes that metadata searchable from the native asset browser and image picker, with pre-built views, custom filters, and full-text search across tags, titles, descriptions, alt text, and OCR.
+**Lens** is a Craft CMS plugin that uses AI to generate metadata for images in your asset library (alt text, titles, descriptions, tags, focal points, and content detection for faces, NSFW, watermarks, and brands) and makes that metadata searchable from the native asset browser and image picker, with pre-built views, custom filters, and full-text search across tags, titles, descriptions, alt text, and OCR.
 
 ## Setup
 

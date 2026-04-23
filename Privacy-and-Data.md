@@ -10,13 +10,13 @@ Nothing else is sent. In particular, Lens does not transmit Craft user accounts,
 
 ## What Lens Stores Locally
 
-Lens stores AI-generated metadata and locally-computed image metrics in your own Craft database. Lens does not keep its own copy of the original image file. Each analysis reads the asset bytes once; preprocessing (resize and recompress before upload) and the local quality, color, and hash steps use short-lived temp copies that are deleted as soon as each step finishes.
+Lens stores AI-generated metadata and locally-computed image metrics in your own Craft database. Lens does not keep its own copy of the original image file. Each analysis reads the asset bytes once; preprocessing (resize and recompress before upload) and the local quality and hash steps use short-lived temp copies that are deleted as soon as each step finishes.
 
-Persisted fields include: alt text, suggested title, long description, tags, extracted text regions, face count, people flag, NSFW score and categories, watermark metadata, brand logos, focal point, per-site translations of alt text and title, locally-computed image quality metrics (sharpness, exposure, noise, compression quality, color profile), provider and model used, token usage and cost, and perceptual / file-content hashes for duplicate detection. See `AssetAnalysisRecord` and the related per-site, tag, and color records for the authoritative schema.
+Persisted fields include: alt text, suggested title, long description, tags, extracted text regions, face count, people flag, NSFW score and categories, watermark metadata, brand logos, focal point, per-site translations of alt text and title, locally-computed image quality metrics (sharpness, exposure, noise, compression quality, color profile), provider and model used, token usage and cost, and perceptual / file-content hashes for duplicate detection. See `AssetAnalysisRecord` and the related per-site and tag records for the authoritative schema.
 
 API keys are stored in the plugin's settings (Craft Project Config / database) or resolved from environment variables via `App::parseEnv()`. Lens sends them only to the provider you have selected, in whatever authentication header that provider's API expects (`Authorization: Bearer` for OpenAI, `x-api-key` for Anthropic, `x-goog-api-key` for Gemini; Gemini's model-list credential check also passes the key as a `?key=` URL parameter).
 
-Deleting an asset in Craft removes its Lens-stored metadata automatically: the analysis record, per-site translations, tags, colors, the search-index entry, and related content rows are all cleaned up. Cancelling an in-progress analysis from the panel does the same for the partial record.
+Deleting an asset in Craft removes its Lens-stored metadata automatically: the analysis record, per-site translations, tags, the search-index entry, and related content rows are all cleaned up. Cancelling an in-progress analysis from the panel does the same for the partial record.
 
 ## How Each Provider Handles Your Data
 
