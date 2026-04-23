@@ -33,7 +33,8 @@ Pro adds scale, discovery, and review features for managing large asset librarie
 - **8 additional condition rules**: Status, Stock Provider, Has Text in Image, Tags (any of), Tags (all of), Dominant Color, Has Duplicates, Similar To.
 - **9 additional asset query methods**: `lensStatus`, `lensTag`, `lensTagsAll`, `lensColor`, `lensStockProvider`, `lensHasDuplicates`, `lensSimilarTo`, `lensTextSearch`, `lensHasTextInImage`.
 - **Usage & Costs section** on the dashboard: total spend, per-asset average, token usage, provider breakdown, and monthly trends.
-- **`Needs Review`** asset source added to the Lens sources rail when `requireReviewBeforeApply = true`.
+- **`Needs Review`** source listed in the asset index's Lens sidebar when `requireReviewBeforeApply = true`.
+- **`Has Duplicates`** source listed in the asset index's Lens sidebar when GD is installed, showing images with unresolved duplicate pairs.
 - **`lens/stats/scan-duplicates`** console command for a full perceptual-hash scan across the library.
 
 > _Screenshot: The native Craft asset browser with the Lens sources rail expanded (Not Analysed, NSFW Flagged, Has Watermark, Contains People, and others) and a typed query ranking results by Lens metadata._

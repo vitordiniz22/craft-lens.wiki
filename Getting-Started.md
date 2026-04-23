@@ -196,7 +196,7 @@ After installation, reload any Craft control-panel page. The GD checklist item o
 
 ### What you lose without it
 
-Duplicate detection is disabled end-to-end: no perceptual hashes are computed during analysis, the "Duplicates" card in the dashboard is hidden, the "Has duplicates" search filter is removed, and the Similar Assets notice on the analysis panel does not render even when old duplicate records exist in the database. Dominant-color extraction still works if Imagick is installed, since Lens prefers Imagick when both are available; if neither extension is installed, color extraction is disabled too.
+Duplicate detection is disabled end-to-end: no perceptual hashes are computed during analysis, the "Duplicates" card in the dashboard is hidden, the "Has Duplicates" attention card never appears in the Needs Attention panel, the "Has Duplicates" asset source is not registered, the "Has duplicates" search filter is removed, and the Similar Assets notice on the analysis panel does not render even when old duplicate records exist in the database. Dominant-color extraction still works if Imagick is installed, since Lens prefers Imagick when both are available; if neither extension is installed, color extraction is disabled too.
 
 ---
 
