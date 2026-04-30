@@ -137,11 +137,13 @@ If Imagick is present, the setup checklist item resolves automatically on the ne
 
 Most local development environments (DDEV, Laravel Valet, Lando, and the official Craft Docker images) ship with Imagick preinstalled, so this is almost always a production or staging concern. Imagick requires the ImageMagick system library on the host, then the PHP extension on top of it. The exact commands depend on how your servers are provisioned:
 
-- **Managed Craft hosts** (Craft Cloud, Servd, Fortrabbit, and similar): Imagick is typically included by default. If the checklist item still shows as unresolved, check the host's extensions panel or contact support to confirm it is enabled on your plan.
-- **Laravel Forge, ploi.io, or a self-managed Debian / Ubuntu server**: `sudo apt install php-imagick`, then restart PHP-FPM (for example, `sudo systemctl restart php8.2-fpm`). Most PaaS dashboards expose the same package through their "PHP extensions" screen, which avoids SSH entirely.
-- **RHEL, CentOS, AlmaLinux, Rocky Linux**: `sudo dnf install php-pecl-imagick` (or `php-imagick` depending on your repo), then restart PHP-FPM.
-- **Custom Docker images**: install the `imagemagick` system package and the `imagick` PHP extension in your Dockerfile, then rebuild and redeploy. PECL (`pecl install imagick`) is the most portable route; distro packages (`php-imagick`) work when the base image uses them.
-- **Shared hosting (cPanel, Plesk, and similar)**: open the control panel's "PHP Selector" or "PHP Extensions" screen and enable `imagick`. No deploy or restart is needed on most shared hosts.
+- **Managed Craft hosts** (Servd, Fortrabbit): Imagick ships in the base image. If the checklist item still shows as unresolved, contact support to confirm it is enabled on your plan. For Craft Cloud and similar managed platforms, check with support since extension lists are not user-configurable.
+- **Self-managed Debian / Ubuntu server**: `sudo apt install php-imagick`, then restart PHP-FPM matching your installed version (for example, `sudo systemctl restart php8.3-fpm`).
+- **ploi.io**: open the server's PHP tab, click **Manage extensions**, check **Imagick**, and start the installation. No SSH required.
+- **Laravel Forge**: there is no built-in toggle. Use a Forge Recipe (search for "Install & enable Imagick on PHP 8.x") or SSH in and run the apt command above.
+- **RHEL, CentOS, AlmaLinux, Rocky Linux**: enable the [Remi repository](https://rpms.remirepo.net/), then `sudo dnf install php-pecl-imagick` (use the version-prefixed name like `php82-php-pecl-imagick` if you run Remi's parallel PHP installs). Restart PHP-FPM after install.
+- **Custom Docker images**: on the official `php` image, install `libmagickwand-dev` (build headers, not the `imagemagick` runtime package), then `pecl install imagick && docker-php-ext-enable imagick`. Distro packages like `php-imagick` only work on plain `debian` / `ubuntu` bases that use the distro's PHP build, and conflict with the official `php` image.
+- **Shared hosting (cPanel, Plesk, and similar)**: open the control panel's "PHP Selector" or "PHP Extensions" screen and enable `imagick`. The panel reloads PHP-FPM for you, so no manual restart is needed. If the checkbox is missing, the host has not built `imagick` for your PHP version and you will need to open a support ticket.
 
 After installation, reload any Craft control-panel page. The Imagick checklist item on the Lens dashboard flips to resolved, and the **Quality** group starts appearing on freshly analyzed assets.
 
