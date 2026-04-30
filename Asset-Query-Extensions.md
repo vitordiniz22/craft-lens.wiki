@@ -36,11 +36,6 @@ Some methods require Pro; some require the Imagick or GD PHP extension. Calling 
 {% set sunsetPhotos = craft.assets()
     .lensTag('sunset')
     .all() %}
-
-{# Assets at or above 1 MB #}
-{% set largeAssets = craft.assets()
-    .lensTooLarge(true)
-    .all() %}
 ```
 
 ## Method Reference
@@ -49,8 +44,8 @@ Some methods require Pro; some require the Imagick or GD PHP extension. Calling 
 
 | Method | Parameter | Edition | Description |
 |--------|-----------|---------|-------------|
-| `lensStatus()` | `string\|array\|null` | Pro | Filter by analysis status. Single values: `pending`, `processing`, `completed`, `failed`, `pending_review`, `approved`, `rejected`. Pseudo-values: `untagged` (no analysis record, or pending/failed), `analyzed` (completed, pending_review, or approved). An array matches any of the given statuses. |
-| `lensUnprocessed()` | `?bool` | Lite & Pro | `true`: assets with no analysis row or a status in `unprocessedStatuses()` (pending, failed, rejected). `false`: everything else. |
+| `lensStatus()` | `string\|array\|null` | Pro | Filter by analysis status. Single values: `pending`, `processing`, `completed`, `failed`. Pseudo-values: `untagged` (no analysis record, or status `pending` or `failed`), `analyzed` (status `completed`). An array matches any of the given statuses. |
+| `lensUnprocessed()` | `?bool` | Lite & Pro | `true`: assets with no analysis row or a status in `unprocessedStatuses()` (`pending` or `failed`). `false`: everything else. |
 | `lensProcessedFrom()` | `?DateTimeInterface` | Lite & Pro | Start of the `processedAt` range (inclusive). |
 | `lensProcessedTo()` | `?DateTimeInterface` | Lite & Pro | End of the `processedAt` range (inclusive to end-of-day). |
 
@@ -76,7 +71,7 @@ Some methods require Pro; some require the Imagick or GD PHP extension. Calling 
 | Method | Parameter | Edition | Description |
 |--------|-----------|---------|-------------|
 | `lensHasWatermark()` | `?bool` | Lite & Pro | Filter by watermark presence. |
-| `lensWatermarkType()` | `?string` | Lite & Pro | Single watermark type: `text`, `logo`, `stock`, `copyright`, `ai`, or `unknown`. |
+| `lensWatermarkType()` | `?string` | Lite & Pro | Single watermark type: `text`, `logo`, `stock`, `copyright`, or `unknown`. |
 | `lensWatermarkTypes()` | `?array` | Lite & Pro | Multiple watermark types (same values as `lensWatermarkType`). |
 | `lensStockProvider()` | `string\|array\|null` | Pro | Stock photo provider name (e.g. "Shutterstock", "Getty", "iStock", "Adobe Stock"). Case-insensitive. |
 | `lensContainsBrandLogo()` | `?bool` | Lite & Pro | Filter by brand logo presence. |
@@ -94,14 +89,6 @@ Some methods require Pro; some require the Imagick or GD PHP extension. Calling 
 | Method | Parameter | Edition | Description |
 |--------|-----------|---------|-------------|
 | `lensHasFocalPoint()` | `?bool` | Lite & Pro | Filter by Craft's native focal point on the asset (not AI-detected). `true` when a focal point is set. |
-
-### File size
-
-| Method | Parameter | Edition | Description |
-|--------|-----------|---------|-------------|
-| `lensTooLarge()` | `?bool` | Lite & Pro | `true`: file size ≥ 1,000,000 bytes. Passing `false` has no filtering effect. |
-| `lensFileSizeMinMb()` | `?float` | Lite & Pro | Minimum file size in MB (inclusive). 1 MB = 1,048,576 bytes. |
-| `lensFileSizeMaxMb()` | `?float` | Lite & Pro | Maximum file size in MB (inclusive). |
 
 ### Image quality
 
@@ -143,7 +130,7 @@ Both methods require `DuplicateSupport` (Imagick or GD, since perceptual hashing
 
 - All methods return the `AssetQuery` instance for chaining.
 - Pass `null` to any method to remove that filter.
-- Boolean filters that only apply on `true` (passing `false` is a no-op): `lensBlurry`, `lensTooDark`, `lensTooBright`, `lensLowContrast`, `lensTooLarge`.
+- Boolean filters that only apply on `true` (passing `false` is a no-op): `lensBlurry`, `lensTooDark`, `lensTooBright`, `lensLowContrast`.
 - Boolean filters that branch on both `true` and `false`: `lensContainsPeople`, `lensNsfwFlagged`, `lensHasWatermark`, `lensContainsBrandLogo`, `lensHasFocalPoint`, `lensExposureIssues`, `lensHasTextInImage`, `lensHasDuplicates`, `lensUnprocessed`.
 - When a Lens filter throws internally, the behavior restores the clean subquery, nulls the offending filter, logs a warning, and surfaces a one-time CP notice. The query still runs, just without that filter.
 - The `lensApply*()` methods on the behavior are internal and meant for condition rules only.

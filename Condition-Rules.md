@@ -1,4 +1,4 @@
-Lens registers 22 custom condition rules that you can use in element sources, custom asset indexes, and programmatic queries. All rules appear under the **Lens** group in the condition builder. 15 are available in both editions; 7 are Pro only.
+Lens registers 20 custom condition rules that you can use in element sources, custom asset indexes, and programmatic queries. All rules appear under the **Lens** group in the condition builder. 13 are available in both editions; 7 are Pro only.
 
 ## Available Rules
 
@@ -7,7 +7,6 @@ Lens registers 22 custom condition rules that you can use in element sources, cu
 | Rule | Type | Edition |
 |------|------|---------|
 | **NSFW Flagged** | Lightswitch | Lite & Pro |
-| **NSFW Score** | Number range (0.0-1.0) | Lite & Pro |
 | **Contains People** | Lightswitch | Lite & Pro |
 | **Face Count** | Single select: No people, Individual (1), Small group (2-5), Large group (6+) | Lite & Pro |
 | **Has Text in Image** | Lightswitch (OCR-based) | Pro only |
@@ -19,27 +18,25 @@ Lens registers 22 custom condition rules that you can use in element sources, cu
 | Rule | Type | Edition |
 |------|------|---------|
 | **Has Watermark** | Lightswitch | Lite & Pro |
-| **Watermark Type** | Multi-select: Stock Photo, Logo, Text, Copyright, AI-Generated, Unknown | Lite & Pro |
+| **Watermark Type** | Multi-select: Stock Photo, Logo, Text, Copyright, Unknown | Lite & Pro |
 | **Stock Provider** | Multi-select, populated from providers detected across your library | Pro only |
 | **Contains Brand Logo** | Lightswitch | Lite & Pro |
 
-### Focal point & file
+### Focal point & quality
 
 | Rule | Type | Edition |
 |------|------|---------|
 | **Has Focal Point** | Lightswitch | Lite & Pro |
-| **File Too Large (>1MB)** | Lightswitch | Lite & Pro |
-| **File Size (MB)** | Number range | Lite & Pro |
 | **Quality Issue** | Multi-select: Blurry, Too dark, Too bright, Low contrast | Lite & Pro |
 
-`File Too Large` matches assets at or above 1,000,000 bytes. `Quality Issue` requires the Imagick or GD extension; options are skipped when neither is available.
+`Quality Issue` requires the Imagick or GD extension; options are skipped when neither is available.
 
 ### Processing state
 
 | Rule | Type | Edition |
 |------|------|---------|
 | **Unprocessed** | Lightswitch | Lite & Pro |
-| **Status** | Multi-select: Pending, Processing, Analyzed, Failed, Pending Review, Approved, Rejected | Pro only |
+| **Status** | Multi-select: Pending, Processing, Analyzed, Failed | Pro only |
 | **Processed Date** | Date range | Lite & Pro |
 
 ### Provider metadata
@@ -92,7 +89,7 @@ When at least one volume is enabled for Lens, the asset index sidebar gains a Le
 - Has Watermark
 - Has Brand Logo
 
-**Needs Review** is added on top of the list when the Pro edition is active and `requireReviewBeforeApply` is on. **Has Duplicates** is added when the Pro edition is active and the GD extension is installed. Without any enabled volume, no Lens sources appear.
+**Has Duplicates** is added when the Pro edition is active and the GD extension is installed. Without any enabled volume, no Lens sources appear.
 
 In Pro, semantic search is layered on top of the same asset index when `enableSemanticSearch` is on, so you can combine a Lens source with a typed query like "outdoor people" and get results ranked by AI-generated metadata.
 

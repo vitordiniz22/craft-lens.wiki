@@ -10,7 +10,6 @@ return [
     'openaiApiKey' => '$OPENAI_API_KEY',
     'openaiModel' => 'gpt-5.4-mini',
     'autoProcessOnUpload' => true,
-    'requireReviewBeforeApply' => true,
     'enabledVolumes' => [
         // Volume UIDs (see "Volume Configuration" below)
     ],
@@ -31,7 +30,6 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 | `claudeApiKey` | | Anthropic Claude API key |
 | `claudeModel` | `claude-sonnet-4-6` | Claude model: Sonnet 4.6 (`claude-sonnet-4-6`), Opus 4.6 (`claude-opus-4-6`), Haiku 4.5 (`claude-haiku-4-5-20251001`) |
 | `autoProcessOnUpload` | `true` | Analyze assets automatically when uploaded, replaced, or restored |
-| `requireReviewBeforeApply` | `true` | Require approval in the Review Queue before applying AI suggestions. Pro only; ignored in Lite. |
 | `enabledVolumes` | `[]` | Volume UIDs Lens should analyze. Empty disables analysis; Lens only processes volumes whose UID is listed. |
 | `enableSemanticSearch` | `false` | Make Craft's asset search smarter by matching on descriptions, tags, and text extracted from every image. Works in the Assets section and in every asset picker. Pro only. |
 
@@ -50,7 +48,7 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 
 Volume UIDs are available in **Settings** &rarr; **Assets** or in `project.yaml`.
 
-![Lens Settings, Asset Processing section: the Auto-Process on Upload lightswitch, the Require Human Review lightswitch (Pro only), and the Volumes to Process checkbox list.](images/settings-processing.jpg)
+![Lens Settings, Asset Processing section: the Auto-Process on Upload lightswitch and the Volumes to Process checkbox list.](images/settings-processing.jpg)
 
 ## Semantic Asset Search
 

@@ -18,7 +18,7 @@ Lite includes everything you need to run AI analysis and wire the results into C
 
 ## Pro (Paid)
 
-Pro adds scale, discovery, and review features for managing large asset libraries.
+Pro adds scale and discovery features for managing large asset libraries.
 
 **Everything in Lite, plus:**
 
@@ -26,20 +26,16 @@ Pro adds scale, discovery, and review features for managing large asset librarie
 - **Tag editing**: manage the tag list inline in the analysis panel, adding your own or removing ones the AI got wrong. The Taxonomy and Extracted Text sections of the panel also become visible on Pro.
 - **OCR text extraction and indexing**: extracted text is read off every image, stored on the analysis record, and fed into the search index. Display is read-only.
 - **Semantic asset search** over alt text, titles, descriptions, tags, and OCR text. Lens's matches are merged into Craft's native search results everywhere Craft runs an asset search, including the asset browser and the picker modals used on relation fields, so a query like "outdoor" also ranks assets whose tags or descriptions describe outdoor scenes. Requires `enableSemanticSearch = true` in settings.
-- **Review Queue** with two modes, Focus View (single-asset review) and Bulk Actions (grid with checkboxes). Every field stays editable inline during review. The queue only populates when `requireReviewBeforeApply = true` in settings; the nav item is also gated on that setting being on.
 - **Bulk Processing** across entire volumes with real-time progress tracking, cost estimation, and failed-asset retry.
 - **Duplicate Detection** via perceptual hashing, with inline similar-asset alerts on the asset edit page.
 - **"Analyze with Lens"** bulk element action on the asset index, which queues analysis for the selected assets.
 - **7 additional condition rules**: Status, Stock Provider, Has Text in Image, Tags (any of), Tags (all of), Has Duplicates, Similar To.
 - **8 additional asset query methods**: `lensStatus`, `lensTag`, `lensTagsAll`, `lensStockProvider`, `lensHasDuplicates`, `lensSimilarTo`, `lensTextSearch`, `lensHasTextInImage`.
 - **Usage & Costs section** on the dashboard: total spend, per-asset average, token usage, provider breakdown, and monthly trends.
-- **`Needs Review`** source listed in the asset index's Lens sidebar when `requireReviewBeforeApply = true`.
 - **`Has Duplicates`** source listed in the asset index's Lens sidebar when GD is installed, showing images with unresolved duplicate pairs.
 - **`lens/stats/scan-duplicates`** console command for a full perceptual-hash scan across the library.
 
 > _Screenshot: The native Craft asset browser with the Lens sources rail expanded (Not Analyzed, NSFW Flagged, Has Watermark, Contains People, and others) and a typed query ranking results by Lens metadata._
-
-> _Screenshot: Review Queue Focus View, showing a single asset preview on the left, editable analysis fields on the right, and the A / R / ← / → keyboard-shortcut hints in the footer._
 
 ## Purchase
 

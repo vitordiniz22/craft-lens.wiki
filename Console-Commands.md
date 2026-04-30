@@ -40,7 +40,7 @@ Re-queues all assets that failed during previous analysis attempts.
 php craft lens/stats
 ```
 
-Shows the number of unprocessed assets and assets pending review.
+Shows the number of unprocessed assets.
 
 ### List available volumes
 

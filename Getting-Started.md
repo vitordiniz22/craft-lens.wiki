@@ -165,7 +165,7 @@ After installation, reload any Craft control-panel page. The Imagick checklist i
 
 ### What you lose without it
 
-The Quality metrics block (sharpness, exposure, contrast, compression quality, color profile) is hidden from the analysis panel, the dashboard's attention cards for blurry / too dark / too bright / low contrast, and the search filter that uses those metrics. Everything else on the analysis panel, including Web Readiness, Accessibility, taxonomy, detections, OCR, and per-site translations, keeps working because those features run remotely through the AI provider or use different local helpers.
+The Quality metrics block (sharpness, exposure, contrast, compression quality, color profile) is hidden from the analysis panel, the dashboard's attention cards for blurry / too dark / too bright / low contrast, and the search filter that uses those metrics. Everything else on the analysis panel, including taxonomy, detections, OCR, and per-site translations, keeps working because those features run remotely through the AI provider or use different local helpers.
 
 ---
 
@@ -258,7 +258,7 @@ Lens distinguishes between empty or default native Craft fields (which it fills 
 
 ### Automatic fill-in
 
-After every analysis, Lens populates native Craft fields where doing so cannot destroy editor input. This runs in both Lite and Pro, including when Require Human Review is enabled.
+After every analysis, Lens populates native Craft fields where doing so cannot destroy editor input. This runs in both Lite and Pro.
 
 - **Title** is filled in if the current asset title is Craft's filename-derived default (for example `hero-banner-2.jpg` resolving to `Hero banner 2`).
 - **Alt text** is filled in if the native alt field is empty.
@@ -272,10 +272,6 @@ When a native field already holds a human value, overwriting it with the AI sugg
 
 - **Title** and **Alt text** each show an **Apply to Asset** control next to the suggestion in the analysis panel. Translatable volumes expose the control per site so a different translation can be applied for each locale.
 - **Focal point** has its own **Apply to Asset** control in the Focal Point section of the analysis panel.
-
-### Review workflow (Pro)
-
-With **Require Human Review** enabled (the default in Pro), the explicit-apply step moves from the asset edit page into the [Review Queue](Editions). A new analysis lands in `pending_review` status; the panel stays read-only on the asset edit page until the analysis is approved, and the review form shows per-field **Apply to asset** checkboxes in place of the panel buttons. After approval the panel unlocks, and any further edits or Apply actions happen from the asset edit page. Automatic fill-in of empty fields still runs before review; reviewers are only gating replacement of existing values.
 
 ### Reprocessing
 
@@ -291,7 +287,7 @@ Reprocessing replaces AI-generated output with fresh results. Anything you've ma
 
 ## Permissions
 
-Lens uses Craft's standard plugin-access permission: `accessPlugin-lens`. Craft generates this automatically (because Lens registers a CP section) and exposes it on every user group and user. A user without it cannot reach any Lens page (Dashboard, Settings, Bulk Processing, Review Queue, Logs), cannot see the analysis panel on asset edit pages, and cannot see the fallback "Lens AI" card in the asset sidebar.
+Lens uses Craft's standard plugin-access permission: `accessPlugin-lens`. Craft generates this automatically (because Lens registers a CP section) and exposes it on every user group and user. A user without it cannot reach any Lens page (Dashboard, Settings, Bulk Processing, Logs), cannot see the analysis panel on asset edit pages, and cannot see the fallback "Lens AI" card in the asset sidebar.
 
 Assign the permission at **Settings → Users → User Groups → [group] → Permissions** for a whole group, or at **Users → [user] → Permissions** for an individual user. The common setup is to grant Lens access to the editor group so content managers can use it without also granting admin rights.
 
@@ -320,13 +316,10 @@ Lens enforces a per-provider file-size ceiling before sending the image: 3 MB fo
 Transient HTTP 429, 500, 502, 503, and 504 responses are retried automatically with backoff. If they still surface, the provider account has hit its quota or the provider's service is down. Wait, verify billing on the provider dashboard, then use **Retry Failed** or `php craft lens/process/retry-failed`.
 
 **Edits in the analysis panel don't update the asset's Title, Alt, or Focal Point.**
-Editing a suggestion in the panel updates the Lens record, not the asset's native fields. To push a suggestion to the asset, click the **Apply to Asset** button next to the Title, Alt, or Focal Point field in the analysis panel. In the Review Queue (Pro with **Require Human Review** enabled), each field has an **Apply to asset** checkbox at approval time; only ticked fields are written to the asset when you approve the analysis.
-
-**The analysis panel is read-only and I can't type in the fields.**
-The analysis is in `pending_review` awaiting approval in the Review Queue (Pro with **Require Human Review** enabled). Approve it there to unlock editing from the asset edit page.
+Editing a suggestion in the panel updates the Lens record, not the asset's native fields. To push a suggestion to the asset, click the **Apply to Asset** button next to the Title, Alt, or Focal Point field in the analysis panel.
 
 **Semantic Search returns no results even though the toggle is on.**
-The index updates automatically on every analysis change (creation, edit, tag update, review approval, deletion), independent of the toggle state. You do not need to rebuild after a bulk run or after flipping the toggle. Run `php craft lens/search-index/rebuild` only to backfill analyses that existed before the Semantic Search feature was added to your installed Lens version, after changing your Craft primary site language (the index is stemmed against the primary language, so an old-language index won't match new-language queries), or to recover from a corrupted index. If a rebuild still returns nothing, confirm that your enabled volumes contain analyzed images.
+The index updates automatically on every analysis change (creation, edit, tag update, deletion), independent of the toggle state. You do not need to rebuild after a bulk run or after flipping the toggle. Run `php craft lens/search-index/rebuild` only to backfill analyses that existed before the Semantic Search feature was added to your installed Lens version, after changing your Craft primary site language (the index is stemmed against the primary language, so an old-language index won't match new-language queries), or to recover from a corrupted index. If a rebuild still returns nothing, confirm that your enabled volumes contain analyzed images.
 
 **The Semantic Search section is missing from Settings.**
 The entire section (heading, description, and toggle) is only rendered on Pro. On Lite it is hidden. Upgrade the edition at **Settings → Plugins → Lens** in the Craft control panel. If you just upgraded and still don't see the section, reload the settings page; on multi-environment installs where the edition change was committed through `project.yaml`, run `php craft project-config/apply` on the target environment. If the toggle is visible but changes have no effect, `config/lens.php` is overriding `enableSemanticSearch`. Lens does not display an override warning in the control panel, so the toggle appears editable even when the config file is in charge. See [Editions](Editions).
