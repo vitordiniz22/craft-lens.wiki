@@ -27,10 +27,6 @@ Lens tracks input and output tokens for every analysis. You can see:
 - **Total spent, processed count, average per asset, and tokens used** on the dashboard's Usage & Costs strip, with a Monthly Trend table below when enough history exists
 - **Cost projection** before starting bulk processing: estimated total, per-image, and model (Pro only)
 
-![Dashboard Usage & Costs strip: Total Spent, Processed (assets count), Avg. Per Asset, and Tokens Used.](images/cost-usage.jpg)
-
-![Bulk Processing Ready state: hero number showing how many images are ready, followed by a stat strip with estimated cost, per image, and model name.](images/cost-bulk.jpg)
-
 ## Cost Optimization Tips
 
 - Start with a cheaper model (GPT-5.4-mini, Gemini 2.5 Flash Lite) to test results before committing to a more expensive one

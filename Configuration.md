@@ -33,8 +33,6 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 | `enabledVolumes` | `[]` | Volume UIDs Lens should analyze. Empty disables analysis; Lens only processes volumes whose UID is listed. |
 | `enableSemanticSearch` | `false` | Make Craft's asset search smarter by matching on descriptions, tags, and text extracted from every image. Works in the Assets section and in every asset picker. Pro only. |
 
-![Lens Settings, AI Provider section: provider radio, API key field with environment-variable autocomplete, and model dropdown with per-million-token prices.](images/settings-providers.jpg)
-
 ## Volume Configuration
 
 `enabledVolumes` is an explicit opt-in list. The default is `[]`, which means Lens analyzes no assets until a volume is selected. To enable analysis, list the volume UIDs to process:
@@ -48,16 +46,12 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 
 Volume UIDs are available in **Settings** &rarr; **Assets** or in `project.yaml`.
 
-![Lens Settings, Asset Processing section: the Auto-Process on Upload lightswitch and the Volumes to Process checkbox list.](images/settings-processing.jpg)
-
 ## Semantic Asset Search
 
 When `enableSemanticSearch` is enabled (Pro only), Lens searches across the alt text, descriptions, tags, and text extracted from every image. It affects two places:
 
 - **The main asset browser.** Lens matches are merged into Craft's native search results, so a query like "outdoor" ranks assets whose tags or descriptions describe outdoor scenes, not only assets with "outdoor" in the filename. Every filter already on the element query (volume, source, site, condition rules, Lens filters) still applies.
 - **Asset selector modals** (the modal that opens when you pick an asset from a relation field). The modal's search input is switched to Lens search so editors can find the right image by what it depicts.
-
-![Lens Settings, Semantic Search section (Pro only): the "Use Lens for asset search" lightswitch with its description and fallback note.](images/settings-search.jpg)
 
 ## Environment Variables
 

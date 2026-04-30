@@ -27,8 +27,6 @@ Once the plugin is installed, open **Lens → Dashboard**. The setup banner list
 6. [Enabling semantic search](#enabling-semantic-search) (Pro only). Upgrade the asset picker's search.
 7. [Analyzing your first image](#analyzing-your-first-image). Confirm the pipeline end to end.
 
-![Lens Dashboard setup checklist](images/setup-checklist.jpg)
-
 ---
 
 ## Configuring your AI provider
@@ -68,8 +66,6 @@ ANTHROPIC_API_KEY=sk-ant-...
 5. Choose a model from the dropdown. The defaults in the table above are good starting points.
 6. Click **Save**.
 
-![Lens Settings AI Provider tab](images/setup-ai-privider.png)
-
 ---
 
 ## Enabling asset volumes
@@ -86,8 +82,6 @@ If no asset volumes exist yet, create one under **Settings → Assets** before c
 4. Click **Save**.
 
 An empty selection is a valid state and disables analysis entirely. The setup banner surfaces a critical reminder until at least one volume is selected.
-
-![Lens Settings Volumes to Process](images/setup-volumes.png)
 
 ### Excluding volumes
 
@@ -112,21 +106,9 @@ Without the analysis panel in the asset field layout, analyses still run in the 
 5. In the popover that appears, switch to the **UI Elements** tab and click **Lens Analysis**.
 6. Click **Save** on the volume.
 
-<table border="0" cellspacing="0" cellpadding="0" style="border: none; background: transparent;">
-    <tr style="border: none;">
-        <td style="border: none; background: transparent;">
-            <img src="images/setup-ui-component-before.png" alt="UI Elements popover with Lens Analysis highlighted"></td>
-        <td style="border: none; background: transparent;">
-            <img src="images/setup-ui-component-after.png" alt="Field layout with Lens Analysis added">
-        </td>
-    </tr>
-</table>
-
 ### Panel contents
 
 Reloading any asset in the volume renders a panel with up to six sections: Description, Taxonomy (Pro), Focal Point, Image Assessment, Flags & Detection, and Extracted Text (Pro). Lite sees the four non-gated sections. Fields are editable inline and support revert-to-AI, per-site translations, and reprocessing.
-
-> _Screenshot: Craft asset edit page showing the Lens Analysis panel fully populated: AI-generated title, alt text, tag chips, and confidence badges, docked in the right-hand sidebar of the asset editor._
 
 ### Troubleshooting
 
@@ -290,8 +272,6 @@ Reprocessing replaces AI-generated output with fresh results. Anything you've ma
 Lens uses Craft's standard plugin-access permission: `accessPlugin-lens`. Craft generates this automatically (because Lens registers a CP section) and exposes it on every user group and user. A user without it cannot reach any Lens page (Dashboard, Settings, Bulk Processing, Logs), cannot see the analysis panel on asset edit pages, and cannot see the fallback "Lens AI" card in the asset sidebar.
 
 Assign the permission at **Settings → Users → User Groups → [group] → Permissions** for a whole group, or at **Users → [user] → Permissions** for an individual user. The common setup is to grant Lens access to the editor group so content managers can use it without also granting admin rights.
-
-![Craft user group permissions screen scrolled to the Lens plugin section, with the "Access Lens" checkbox ticked and highlighted](images/permissions-lens.jpg)
 
 ---
 
