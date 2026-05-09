@@ -32,6 +32,7 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 | `autoProcessOnUpload` | `true` | Analyze assets automatically when uploaded, replaced, or restored |
 | `enabledVolumes` | `[]` | Volume UIDs Lens should analyze. Empty disables analysis; Lens only processes volumes whose UID is listed. |
 | `enableSemanticSearch` | `false` | Make Craft's asset search smarter by matching on descriptions, tags, and text extracted from every image. Works in the Assets section and in every asset picker. Pro only. |
+| `logRetentionDays` | `15` | Days of log history to keep when `LENS_LOGS=true`. Older rows are pruned inline (max once per 24h). Range: 1–365. |
 
 ## Volume Configuration
 
@@ -70,7 +71,16 @@ Then reference them in your config:
 'claudeApiKey' => '$ANTHROPIC_API_KEY',
 ```
 
+Lens also reads one of its own env vars:
+
+```
+LENS_LOGS=true
+```
+
+`LENS_LOGS=true` opts the site into database-backed logging and exposes the **Logs** page in the Lens nav. See the [Logs](Logs) page for the full diagnostic surface.
+
 ## Related
 
 - [Getting Started](Getting-Started): Installation and first-time setup
 - [Editions](Editions): Lite vs Pro feature comparison
+- [Logs](Logs): Diagnosing analysis failures via the in-CP log viewer

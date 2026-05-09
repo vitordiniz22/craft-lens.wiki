@@ -11,7 +11,7 @@ Lite includes everything you need to run AI analysis and wire the results into C
 - Apply suggested title, alt text, and focal point to the asset's native Craft fields.
 - Multisite translations: per-site alt text and titles generated in a single AI request, deduplicated by base language.
 - Dashboard with coverage, health, and setup guidance.
-- **15 condition rules** for element sources (see [Condition Rules](Condition-Rules) for the full list).
+- **11 condition rules** for element sources (see [Condition Rules](Condition-Rules) for the full list).
 - **8 pre-built asset sources** under the Lens section in the asset index: Not Analyzed, Failed Analyses, Missing Alt Text, NSFW Flagged, Missing Focal Point, Contains People, Has Watermark, Has Brand Logo. Plus the scoped "All Images" view.
 - **27 asset query methods** for Twig templates (see [Asset Query Extensions](Asset-Query-Extensions)).
 - Console commands (every command except `lens/stats/scan-duplicates`, which is Pro).
@@ -34,8 +34,6 @@ Pro adds scale and discovery features for managing large asset libraries.
 - **Usage & Costs section** on the dashboard: total spend, per-asset average, token usage, provider breakdown, and monthly trends.
 - **`Has Duplicates`** source listed in the asset index's Lens sidebar when GD is installed, showing images with unresolved duplicate pairs.
 - **`lens/stats/scan-duplicates`** console command for a full perceptual-hash scan across the library.
-
-> _Screenshot: The native Craft asset browser with the Lens sources rail expanded (Not Analyzed, NSFW Flagged, Has Watermark, Contains People, and others) and a typed query ranking results by Lens metadata._
 
 ## Purchase
 

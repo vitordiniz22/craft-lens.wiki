@@ -1,4 +1,4 @@
-Lens registers 20 custom condition rules that you can use in element sources, custom asset indexes, and programmatic queries. All rules appear under the **Lens** group in the condition builder. 13 are available in both editions; 7 are Pro only.
+Lens registers 18 custom condition rules that you can use in element sources, custom asset indexes, and programmatic queries. All rules appear under the **Lens** group in the condition builder. 11 are available in both editions; 7 are Pro only.
 
 ## Available Rules
 
@@ -18,7 +18,6 @@ Lens registers 20 custom condition rules that you can use in element sources, cu
 | Rule | Type | Edition |
 |------|------|---------|
 | **Has Watermark** | Lightswitch | Lite & Pro |
-| **Watermark Type** | Multi-select: Stock Photo, Logo, Text, Copyright, Unknown | Lite & Pro |
 | **Stock Provider** | Multi-select, populated from providers detected across your library | Pro only |
 | **Contains Brand Logo** | Lightswitch | Lite & Pro |
 

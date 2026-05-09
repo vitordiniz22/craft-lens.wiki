@@ -27,6 +27,15 @@ Once the plugin is installed, open **Lens → Dashboard**. The setup banner list
 6. [Enabling semantic search](#enabling-semantic-search) (Pro only). Upgrade the asset picker's search.
 7. [Analyzing your first image](#analyzing-your-first-image). Confirm the pipeline end to end.
 
+### Lite vs Pro at a glance
+
+The checklist applies to both editions, with two differences:
+
+- **Step 6 (Semantic search)** only appears on Pro. Lite installs can skip it; the toggle is hidden in Settings.
+- **Step 7 (First analysis)** runs single-asset on Lite and offers Bulk Processing on Pro.
+
+Steps 4 and 5 (Imagick and GD) are recommended but optional on both editions; without them the relevant UI sections are hidden, but the rest of Lens keeps working. See [Editions](Editions) for the full feature matrix.
+
 ---
 
 ## Configuring your AI provider
@@ -90,6 +99,15 @@ Common reasons to leave an image volume unchecked:
 - **UI icon sets** and other decorative assets whose metadata is not consumed on the site.
 - **Internal or staging volumes** whose images are never published.
 - **Image volumes dedicated to another workflow** where AI-generated metadata adds no value.
+
+### Reviewing what you enabled
+
+Two places show which volumes Lens is currently watching:
+
+- **Lens → Dashboard**. While setup is incomplete, the banner highlights volumes that still need the Lens Analysis panel and links each one straight to its field layout. Volumes that already have the panel are omitted, so an empty list under that check means every enabled volume is wired up.
+- **Lens → Settings → Asset Processing**. The same checkboxes you ticked initially. Untick a volume to stop analyzing it. Existing analysis records are kept.
+
+Volumes are stored by UID, so deleting and recreating a volume produces a new UID and silently drops the old entry from the enabled list. If a volume you expected is no longer being analyzed, re-enable the current one in **Lens → Settings**.
 
 ---
 
@@ -194,16 +212,12 @@ Native asset picker search matches filenames. With semantic search enabled, the 
 
 1. Go to **Lens → Settings**.
 2. Scroll to the **Semantic Search** section.
-3. Toggle **Enable Semantic Asset Search** on.
+3. Toggle **Use Lens for asset search** on.
 4. Click **Save**.
-
-> _Screenshot: Lens Settings page scrolled to the Semantic Search section with the "Enable Semantic Asset Search" toggle switched on and the Save button visible._
 
 ### Behavior
 
 The asset selector modal (opened from a relation field) routes queries through Lens's BM25 search index instead of Craft's native filename search.
-
-> _Screenshot: Side-by-side comparison of the Craft asset picker modal opened from a relation field. Left panel: native search results for the query "bike" showing only filename matches. Right panel: the same query with Lens Semantic Search enabled, returning visually relevant bicycle images regardless of filename._
 
 For the technical details see [Configuration → Semantic Asset Search](Configuration#semantic-asset-search).
 
@@ -221,8 +235,6 @@ A single successful analysis confirms the provider key, enabled volume, and fiel
 
 If the panel stays in the "queued" state indefinitely, the Craft queue isn't being drained. See [Troubleshooting setup](#troubleshooting-setup).
 
-> _Screenshot: Asset edit page for a freshly uploaded image with the Lens Analysis panel populated after the first successful run. AI-generated title, alt text, and tag chips all visible in the sidebar panel._
-
 ### Bulk processing (Pro only)
 
 1. Go to **Lens → Bulk Processing**.
@@ -230,9 +242,19 @@ If the panel stays in the "queued" state indefinitely, the Craft queue isn't bei
 3. Review the estimated cost, per-image cost, and model shown above the action buttons.
 4. Click **Start Processing**.
 
-> _Screenshot: Lens Bulk Processing screen mid-run. Large percentage indicator with a "{completed} of {total} images" line beneath it, a stat strip showing time remaining, processing speed, and running cost, and a "failed so far" warning when any analyses have errored._
-
 Once any asset completes, the checklist item resolves and the setup banner collapses.
+
+---
+
+## Verifying your setup
+
+A working install passes these checks. If any one fails, the matching entry in [Troubleshooting setup](#troubleshooting-setup) covers the cause.
+
+1. **Setup banner is gone.** Open **Lens → Dashboard**. The setup banner only renders while there are unresolved items: critical (red) items mean analysis is blocked, warnings (yellow) are optional but recommended. Once provider, volumes, and field layout are all wired up the banner disappears entirely.
+2. **API key is accepted by the provider.** Run `php craft lens/validate` to test the configured credentials directly. It reports whether the key is missing, invalid, rate-limited, or the service is down. This is faster than uploading an image and waiting for it to fail.
+3. **The analysis panel renders on an asset.** Open any image inside an enabled volume. The Lens Analysis panel should appear with editable fields. If you see the smaller "Lens Analysis Available" notice in the sidebar instead, the volume's field layout still needs the panel; revisit [Adding the analysis panel](#adding-the-analysis-panel).
+4. **At least one analysis is complete.** The "Analyze your first image" item on the dashboard banner resolves the moment any asset finishes. The dashboard's **Library Health** and **Recent Activity** sections also start populating.
+5. **(Pro only) Semantic search returns content matches.** With **Use Lens for asset search** on and a few assets analyzed, search the asset picker for a term that appears in a generated description or tag rather than a filename. Visually relevant images should surface even when the filename does not match.
 
 ---
 

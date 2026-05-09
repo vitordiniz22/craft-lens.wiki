@@ -13,4 +13,5 @@
 
 **Reference**
 - [Cost & Pricing](Cost-and-Pricing)
+- [Logs](Logs)
 - [Privacy & Data](Privacy-and-Data)
