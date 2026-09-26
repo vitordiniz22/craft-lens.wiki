@@ -6,17 +6,35 @@ Cost is billed strictly per token. Each analysis consumes some input tokens (mos
 
 | Provider | Model | Input (per 1M tokens) | Output (per 1M tokens) | Approximate Cost Per Image |
 |----------|-------|-----------------------|------------------------|----------------------------|
+| OpenAI | GPT-5.6 Sol | $4.00 | $20.00 | ~$0.02-0.05 |
+| OpenAI | GPT-5.6 Terra | $2.00 | $12.00 | ~$0.01-0.03 |
+| OpenAI | GPT-5.6 Luna | $0.20 | $1.20 | ~$0.001-0.003 |
 | OpenAI | GPT-5.4 | $2.50 | $15.00 | ~$0.01-0.03 |
 | OpenAI | GPT-5.4-mini | $0.75 | $4.50 | ~$0.003-0.01 |
 | OpenAI | GPT-5.4-nano | $0.20 | $1.25 | ~$0.001-0.003 |
+| Google | Gemini 3.8 Flash | $0.75 | $3.75 | ~$0.003-0.01 |
+| Google | Gemini 3.1 Pro | $2.00 (≤200k) / $4.00 (>200k) | $12.00 (≤200k) / $18.00 (>200k) | ~$0.01-0.03 |
+| Google | Gemini 3.5 Flash Lite | $0.30 | $2.50 | ~$0.002-0.006 |
 | Google | Gemini 2.5 Flash | $0.30 | $2.50 | ~$0.001-0.005 |
 | Google | Gemini 2.5 Flash Lite | $0.10 | $0.40 | ~$0.0005-0.002 |
 | Google | Gemini 2.5 Pro | $1.25 (≤200k) / $2.50 (>200k) | $10.00 (≤200k) / $15.00 (>200k) | ~$0.01-0.03 |
+| Anthropic | Claude Sonnet 5 | $2.00 | $10.00 | ~$0.01-0.03 |
+| Anthropic | Claude Opus 5.5 | $4.00 | $20.00 | ~$0.02-0.05 |
 | Anthropic | Claude Sonnet 4.6 | $3.00 | $15.00 | ~$0.01-0.03 |
 | Anthropic | Claude Opus 4.6 | $5.00 | $25.00 | ~$0.02-0.05 |
 | Anthropic | Claude Haiku 4.5 | $1.00 | $5.00 | ~$0.003-0.01 |
 
-> Prices verified 2026-04-15 against the official OpenAI, Anthropic, and Google Gemini pricing pages. Vendor rates change; always confirm on the provider's site before budgeting.
+> Prices verified 2026-09-26 against the official OpenAI, Anthropic, and Google Gemini pricing pages. Vendor rates change; always confirm on the provider's site before budgeting.
+>
+> GPT-5.6 rates are the short-context tier. OpenAI charges 2x input and 1.5x output on requests above 272k input tokens. A single-image analysis is a few thousand tokens, so that tier never applies here.
+>
+> The GPT-5.4 models are not deprecated and stay selectable. Luna is cheaper than GPT-5.4-mini and scores higher on vision benchmarks, so most sites on a 5.4 model are better off moving to a 5.6 one.
+>
+> Gemini 3.8 Flash is on introductory pricing through December 31, 2026. From January 1, 2027 it costs $1.50 input and $7.50 output per 1M tokens. Gemini 3 models can spend thinking tokens, which Google bills as output; Lens includes them in the cost it records.
+>
+> Gemini 3.1 Pro is a preview model (`gemini-3.1-pro-preview`) and the newest Pro model Google offers.
+>
+> Claude Sonnet 4.6, Opus 4.6, and the Gemini 2.5 models are not deprecated and stay selectable. Since September 18, 2026, Google only serves Gemini 2.5 to Google Cloud projects that used it before; newer projects get a "no longer available to new users" error, so pick a Gemini 3 model instead.
 
 ## Token Tracking
 
@@ -29,7 +47,7 @@ Lens tracks input and output tokens for every analysis. You can see:
 
 ## Cost Optimization Tips
 
-- Start with a cheaper model (GPT-5.4-mini, Gemini 2.5 Flash Lite) to test results before committing to a more expensive one
+- Start with a cheaper model (GPT-5.6 Luna, Gemini 3.5 Flash Lite, Claude Haiku 4.5) to test results before committing to a more expensive one
 - Multisite translations are generated in a single AI request, so additional languages don't multiply costs
 - Edit AI suggestions directly in the analysis panel instead of re-analyzing. Inline edits don't consume tokens; only clicking **Re-analyze** (or running `lens/process --reprocess`) spends more
 

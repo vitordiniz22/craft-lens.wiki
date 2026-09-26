@@ -2,6 +2,8 @@
 
 Editors edit every generated field inline on the asset edit page, add their own tags alongside AI tags, and revert any field to its AI value in one click. Edits and user-added tags survive re-analysis.
 
+Image Assessment (local sharpness, exposure, and contrast checks) is optional and disabled by default. It requires the Imagick PHP extension, which Lens also uses to resize images before upload and, in Pro, to detect duplicates.
+
 ## Setup
 
 - [Getting Started](Getting-Started). Installation, first-time setup, and choosing an AI provider.

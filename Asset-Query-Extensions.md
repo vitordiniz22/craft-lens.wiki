@@ -1,6 +1,6 @@
 Lens attaches a behavior to Craft's `AssetQuery` that adds filter methods for narrowing results by Lens analysis data (people detection, NSFW flag, watermarks, brands, quality metrics, tags, OCR text, duplicates, and more). All methods return the `AssetQuery` instance and are chainable.
 
-Some methods require Pro; some require the Imagick or GD PHP extension. Calling a method that isn't available (wrong edition, missing extension) is a silent no-op: the query still runs, it just skips that filter.
+Some methods require Pro; image-quality methods require enabled Image Assessment plus Imagick, and duplicate methods require Imagick. Calling a method that isn't available is a silent no-op: the query still runs, it just skips that filter.
 
 ## Usage Examples
 
@@ -20,7 +20,7 @@ Some methods require Pro; some require the Imagick or GD PHP extension. Calling 
     .lensTextSearch('invoice')
     .all() %}
 
-{# Blurry assets that need attention. Requires Imagick or GD #}
+{# Blurry assets that need attention. Requires enabled Image Assessment and Imagick #}
 {% set poorAssets = craft.assets()
     .lensBlurry(true)
     .all() %}
@@ -92,7 +92,7 @@ Some methods require Pro; some require the Imagick or GD PHP extension. Calling 
 
 ### Image quality
 
-All methods in this group require Imagick or GD. Without either, they are silent no-ops.
+All methods in this group require Image Assessment to be enabled and Imagick to be available. Otherwise they are silent no-ops.
 
 | Method | Parameter | Edition | Description |
 |--------|-----------|---------|-------------|
@@ -119,7 +119,7 @@ All methods in this group require Imagick or GD. Without either, they are silent
 
 ### Duplicates (Pro)
 
-Both methods require `DuplicateSupport` (Imagick or GD, since perceptual hashing depends on it).
+Both methods require Imagick because perceptual hashing uses the bounded Imagick image pipeline.
 
 | Method | Parameter | Edition | Description |
 |--------|-----------|---------|-------------|

@@ -2,7 +2,7 @@
 
 When Lens analyzes an image, the plugin sends the following to your configured AI provider (OpenAI, Anthropic, or Google Gemini) over HTTPS:
 
-- **The image bytes**, base64-encoded inline in the API request body. No URL is given to the provider; Lens reads the bytes from Craft's asset storage and embeds them directly in the request.
+- **The prepared image bytes**, base64-encoded inline in the API request body. Lens normally sends a version normalized to a maximum 1568px longest edge. If normalization cannot run, it sends the original only when provider file-size and server-memory checks pass. No URL is given to the provider.
 - **A structured prompt** asking the model to return alt text, a long description, a suggested title, tags, extracted text from the image, face count, people-presence flag, NSFW score and categories, watermark detection, brand logos, and focal-point coordinates in a single JSON response.
 - **Language hints** derived from your Craft site configuration (primary site language plus any additional site languages that need translated alt text / titles). These are language identifiers (display name plus locale code, e.g. `English (en)` or `Portuguese (pt-BR)`); no user identity is included.
 
@@ -10,9 +10,9 @@ Nothing else is sent. In particular, Lens does not transmit Craft user accounts,
 
 ## What Lens Stores Locally
 
-Lens stores AI-generated metadata and locally-computed image metrics in your own Craft database. Lens does not keep its own copy of the original image file. Each analysis reads the asset bytes once; preprocessing (resize and recompress before upload) and the local quality and hash steps use short-lived temp copies that are deleted as soon as each step finishes.
+Lens stores AI-generated metadata and, when Image Assessment is enabled, locally computed image metrics in your own Craft database. Lens does not keep its own copy of the original image file. Image preparation, optional quality checks, and perceptual hashing share one short-lived working copy of the image. It is released before the provider request, and the temporary file is deleted when processing finishes.
 
-Persisted fields include: alt text, suggested title, long description, tags, extracted text regions, face count, people flag, NSFW score and categories, watermark metadata, brand logos, focal point, per-site translations of alt text and title, locally-computed image quality metrics (sharpness, exposure, noise, compression quality, color profile), provider and model used, token usage and cost, and perceptual / file-content hashes for duplicate detection. See `AssetAnalysisRecord` and the related per-site and tag records for the authoritative schema.
+Persisted fields include: alt text, suggested title, long description, tags, extracted text regions, face count, people flag, NSFW score and categories, watermark metadata, brand logos, focal point, per-site translations of alt text and title, optional locally computed image quality metrics (sharpness, exposure, contrast, compression quality, color profile), provider and model used, token usage and cost, and perceptual / file-content hashes for duplicate detection. See `AssetAnalysisRecord` and the related per-site and tag records for the authoritative schema.
 
 API keys are stored in the plugin's settings (Craft Project Config / database) or resolved from environment variables via `App::parseEnv()`. Lens sends them only to the provider you have selected, in whatever authentication header that provider's API expects (`Authorization: Bearer` for OpenAI, `x-api-key` for Anthropic, `x-goog-api-key` for Gemini; Gemini's model-list credential check also passes the key as a `?key=` URL parameter).
 

@@ -56,9 +56,17 @@ Lists all volumes with their handles and names.
 php craft lens/stats/scan-duplicates
 ```
 
-Runs a full duplicate scan across all analyzed assets using perceptual hashing. Reports new duplicate pairs found and total unresolved duplicates. Requires the Pro edition.
+Runs a full duplicate scan across all analyzed assets using perceptual hashing. Reports new duplicate pairs found and total unresolved duplicates. Requires the Pro edition and Imagick.
 
 ## Maintenance
+
+### Rebuild perceptual hashes after updating
+
+```bash
+php craft lens/duplicates/rebuild-hashes
+```
+
+Recomputes stored perceptual hashes with the current Imagick implementation, removes affected duplicate pairs, and rescans when hashes change. Run this once when upgrading from a version earlier than 1.0.1. It makes no AI calls, requires Imagick, and is safe to repeat.
 
 ### Reset stuck pending records
 
@@ -78,7 +86,7 @@ Marks analysis records stuck in `pending` status longer than the specified durat
 php craft lens/cleanup/stuck-processing [minutes]
 ```
 
-Marks analysis records stuck in `processing` status longer than the specified duration as `failed`. Run `lens/process/retry-failed` afterwards to re-queue them.
+Marks analysis records stuck in `processing` status longer than the specified duration as `failed`. Current per-asset jobs automatically retry once and recover an interrupted `processing` record; this command is for older orphaned records or manual cleanup. Run `lens/process/retry-failed` afterwards to re-queue them.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|

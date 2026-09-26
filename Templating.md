@@ -251,12 +251,12 @@ Any other key is treated as always-available, so stick to the list above for mea
 
 ### Environment Checks
 
-These return `true` when the host has the extension or library Lens needs for a given group of features. Use them before rendering UI that depends on Imagick or GD.
+These return `true` when Lens can use the required feature on the current host.
 
 | Property | Returns | Description |
 |----------|---------|-------------|
-| `lens.hasQualitySupport` | `bool` | Imagick or GD is loaded, so sharpness / exposure / contrast metrics and the `lensBlurry` / `lensTooDark` / `lensTooBright` / `lensLowContrast` filters work. |
-| `lens.hasDuplicateSupport` | `bool` | Perceptual-hash dependencies are available, so duplicate detection and `lensSimilarTo` / `lensHasDuplicates` work. |
+| `lens.hasQualitySupport` | `bool` | Image Assessment is enabled and Imagick is loaded, so sharpness / exposure / contrast metrics and the `lensBlurry` / `lensTooDark` / `lensTooBright` / `lensLowContrast` filters work. |
+| `lens.hasDuplicateSupport` | `bool` | Imagick is loaded, so perceptual hashing and `lensSimilarTo` / `lensHasDuplicates` can work. Duplicate UI still requires Pro. |
 
 ### Counts and Labels
 
@@ -269,7 +269,7 @@ These return `true` when the host has the extension or library Lens needs for a 
 Drop the **Lens Analysis** element into any asset volume's field layout to show the full AI analysis inside Craft's asset editor. Notes:
 
 - Renders only on image assets, and only for users with the `accessPlugin-lens` permission.
-- Organized into up to six sections: Description, Taxonomy (Pro), Focal Point, Image Assessment (Quality), Flags & Detection, and Extracted Text (Pro). Lite sees the four non-gated sections.
+- Organized into up to six sections: Description, Taxonomy (Pro), Focal Point, optional Image Assessment, Flags & Detection, and Extracted Text (Pro). Image Assessment appears only when enabled and Imagick is available.
 - On secondary multisite pages, only the Description section is rendered; the other sections stay on the primary site.
 - Every editable field can be changed inline, with one click to revert to the AI's original value.
 - On multi-site setups, the Description section shows the translation for the site currently being edited, and saves your changes into that site's record.

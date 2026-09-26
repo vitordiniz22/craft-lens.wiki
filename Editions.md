@@ -6,7 +6,7 @@ Lite includes everything you need to run AI analysis and wire the results into C
 
 - Full AI analysis for every image: alt text, titles, focal points, people detection, face counts, NSFW scoring, watermark detection, brand recognition.
 - Auto-processing on upload, replace, and restore.
-- Analysis panel in the asset editor (field layout element), with four sections visible on Lite: Description, Focal Point, Image Assessment, Flags & Detection.
+- Analysis panel in the asset editor (field layout element), with Description, Focal Point, and Flags & Detection on Lite, plus Image Assessment when it is enabled and Imagick is available.
 - Inline editing for every editable AI field, with one-click revert to the AI's original value.
 - Apply suggested title, alt text, and focal point to the asset's native Craft fields.
 - Multisite translations: per-site alt text and titles generated in a single AI request, deduplicated by base language.
@@ -27,12 +27,12 @@ Pro adds scale and discovery features for managing large asset libraries.
 - **OCR text extraction and indexing**: extracted text is read off every image, stored on the analysis record, and fed into the search index. Display is read-only.
 - **Semantic asset search** over alt text, titles, descriptions, tags, and OCR text. Lens's matches are merged into Craft's native search results everywhere Craft runs an asset search, including the asset browser and the picker modals used on relation fields, so a query like "outdoor" also ranks assets whose tags or descriptions describe outdoor scenes. Requires `enableSemanticSearch = true` in settings.
 - **Bulk Processing** across entire volumes with real-time progress tracking, cost estimation, and failed-asset retry.
-- **Duplicate Detection** via perceptual hashing, with inline similar-asset alerts on the asset edit page.
+- **Duplicate Detection** via Imagick-based perceptual hashing, with inline similar-asset alerts on the asset edit page.
 - **"Analyze with Lens"** bulk element action on the asset index, which queues analysis for the selected assets.
 - **7 additional condition rules**: Status, Stock Provider, Has Text in Image, Tags (any of), Tags (all of), Has Duplicates, Similar To.
 - **8 additional asset query methods**: `lensStatus`, `lensTag`, `lensTagsAll`, `lensStockProvider`, `lensHasDuplicates`, `lensSimilarTo`, `lensTextSearch`, `lensHasTextInImage`.
 - **Usage & Costs section** on the dashboard: total spend, per-asset average, token usage, provider breakdown, and monthly trends.
-- **`Has Duplicates`** source listed in the asset index's Lens sidebar when GD is installed, showing images with unresolved duplicate pairs.
+- **`Has Duplicates`** source listed in the asset index's Lens sidebar when Imagick is installed, showing images with unresolved duplicate pairs.
 - **`lens/stats/scan-duplicates`** console command for a full perceptual-hash scan across the library.
 
 ## Purchase

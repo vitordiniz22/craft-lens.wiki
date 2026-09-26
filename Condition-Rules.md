@@ -28,7 +28,7 @@ Lens registers 18 custom condition rules that you can use in element sources, cu
 | **Has Focal Point** | Lightswitch | Lite & Pro |
 | **Quality Issue** | Multi-select: Blurry, Too dark, Too bright, Low contrast | Lite & Pro |
 
-`Quality Issue` requires the Imagick or GD extension; options are skipped when neither is available.
+`Quality Issue` requires Image Assessment to be enabled and the Imagick extension to be available. The rule is skipped when either requirement is missing.
 
 ### Processing state
 
@@ -88,7 +88,7 @@ When at least one volume is enabled for Lens, the asset index sidebar gains a Le
 - Has Watermark
 - Has Brand Logo
 
-**Has Duplicates** is added when the Pro edition is active and the GD extension is installed. Without any enabled volume, no Lens sources appear.
+**Has Duplicates** is added when the Pro edition is active and the Imagick extension is installed. Without any enabled volume, no Lens sources appear.
 
 In Pro, semantic search is layered on top of the same asset index when `enableSemanticSearch` is on, so you can combine a Lens source with a typed query like "outdoor people" and get results ranked by AI-generated metadata.
 

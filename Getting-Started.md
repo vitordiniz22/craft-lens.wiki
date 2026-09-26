@@ -22,19 +22,18 @@ Once the plugin is installed, open **Lens → Dashboard**. The setup banner list
 1. [Configuring your AI provider](#configuring-your-ai-provider). Pick a provider and add an API key.
 2. [Enabling asset volumes](#enabling-asset-volumes). Tell Lens which volumes to analyze.
 3. [Adding the analysis panel](#adding-the-analysis-panel). Show AI results on asset edit pages.
-4. [Enabling Imagick (recommended)](#enabling-imagick-recommended). Unlock local image quality checks.
-5. [Enabling GD (recommended)](#enabling-gd-recommended). Unlock duplicate detection.
-6. [Enabling semantic search](#enabling-semantic-search) (Pro only). Upgrade the asset picker's search.
-7. [Analyzing your first image](#analyzing-your-first-image). Confirm the pipeline end to end.
+4. [Imagick and Image Assessment](#imagick-and-image-assessment-optional). Optionally enable local quality checks and Imagick-powered duplicate hashing.
+5. [Enabling semantic search](#enabling-semantic-search) (Pro only). Upgrade the asset picker's search.
+6. [Analyzing your first image](#analyzing-your-first-image). Confirm the pipeline end to end.
 
 ### Lite vs Pro at a glance
 
 The checklist applies to both editions, with two differences:
 
-- **Step 6 (Semantic search)** only appears on Pro. Lite installs can skip it; the toggle is hidden in Settings.
-- **Step 7 (First analysis)** runs single-asset on Lite and offers Bulk Processing on Pro.
+- **Step 5 (Semantic search)** only appears on Pro. Lite installs can skip it; the toggle is hidden in Settings.
+- **Step 6 (First analysis)** runs single-asset on Lite and offers Bulk Processing on Pro.
 
-Steps 4 and 5 (Imagick and GD) are recommended but optional on both editions; without them the relevant UI sections are hidden, but the rest of Lens keeps working. See [Editions](Editions) for the full feature matrix.
+Step 4 is optional. Image Assessment is disabled by default, and its Imagick checklist item appears only after you enable the setting. Imagick is also required for Pro duplicate detection. See [Editions](Editions) for the full feature matrix.
 
 ---
 
@@ -46,9 +45,9 @@ All three providers produce the same analysis fields. They differ in price, late
 
 | Provider | Available models | Recommended default | Use the recommended default when |
 |---|---|---|---|
-| **OpenAI** | `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano` | `gpt-5.4-mini` | Balanced cost and quality is the priority. Move to `gpt-5.4` for the best captions, or `gpt-5.4-nano` for the cheapest runs. |
-| **Google Gemini** | `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-lite` | `gemini-2.5-flash` | Balanced cost and quality. Move down to `gemini-2.5-flash-lite` for the cheapest runs on large libraries, or up to `gemini-2.5-pro` when accuracy matters more than throughput. |
-| **Anthropic Claude** | `claude-opus-4-6`, `claude-sonnet-4-6`, `claude-haiku-4-5-20251001` | `claude-sonnet-4-6` | Highest accuracy and nuanced content are needed. Use `claude-opus-4-6` for the strongest results, or `claude-haiku-4-5-20251001` for the cheapest runs. |
+| **OpenAI** | `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano` | `gpt-5.6-luna` | Cost matters most and quality is still strong. Move up to `gpt-5.6-terra` for richer captions on complex scenes, or `gpt-5.6-sol` when accuracy matters more than price. The `gpt-5.4` models stay available for sites that would rather not change a tuned result. |
+| **Google Gemini** | `gemini-3.8-flash`, `gemini-3.1-pro-preview`, `gemini-3.5-flash-lite`, `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-lite` | `gemini-3.8-flash` | Balanced cost and quality. Move down to `gemini-3.5-flash-lite` for the cheapest runs on large libraries, or up to `gemini-3.1-pro-preview` when accuracy matters more than throughput. The `gemini-2.5` models stay available for sites that would rather not change a tuned result, but Google only serves them to Google Cloud projects that already used them. |
+| **Anthropic Claude** | `claude-opus-5-5`, `claude-sonnet-5`, `claude-haiku-4-5-20251001`, `claude-opus-4-6`, `claude-sonnet-4-6` | `claude-sonnet-5` | Highest accuracy and nuanced content are needed. Use `claude-opus-5-5` for the strongest results, or `claude-haiku-4-5-20251001` for the cheapest runs. The 4.6 models stay available for sites that would rather not change a tuned result. |
 
 Providers and models can be switched later; existing assets can be reprocessed with the new selection. See [Cost & Pricing](Cost-and-Pricing) for per-image numbers per model.
 
@@ -126,7 +125,7 @@ Without the analysis panel in the asset field layout, analyses still run in the 
 
 ### Panel contents
 
-Reloading any asset in the volume renders a panel with up to six sections: Description, Taxonomy (Pro), Focal Point, Image Assessment, Flags & Detection, and Extracted Text (Pro). Lite sees the four non-gated sections. Fields are editable inline and support revert-to-AI, per-site translations, and reprocessing.
+Reloading any asset in the volume renders a panel with up to six sections: Description, Taxonomy (Pro), Focal Point, Image Assessment, Flags & Detection, and Extracted Text (Pro). Image Assessment appears only when enabled and Imagick is available. Fields are editable inline and support revert-to-AI, per-site translations, and reprocessing.
 
 ### Troubleshooting
 
@@ -138,9 +137,12 @@ Once the element is present on at least one volume, the checklist item resolves 
 
 ---
 
-## Enabling Imagick (recommended)
+<a name="enabling-imagick-recommended"></a>
+## Imagick and Image Assessment (optional)
 
-The [Imagick PHP extension](https://www.php.net/manual/en/book.imagick.php) powers Lens's local image quality checks. Without it, Lens still runs every AI analysis, tagging, OCR, description, and translation feature. What it cannot do is measure the pixels directly, so the **Quality** group on the analysis panel (sharpness, exposure, contrast, compression quality, color profile) is hidden until Imagick is available. Future versions of Lens plan to lean more heavily on local metrics, so installing it now keeps your installation ready.
+The [Imagick PHP extension](https://www.php.net/manual/en/book.imagick.php), linked to ImageMagick 6 or 7, powers bounded image normalization, optional local Image Assessment, and Pro duplicate hashing.
+
+Image Assessment is disabled by default. To enable it, go to **Lens → Settings → Asset Processing**, turn on **Enable Image Assessment**, and save. The setting runs local sharpness, exposure, contrast, compression, and color-profile checks and needs enough free memory to decode a 1568px working image. Leave it disabled on memory-constrained servers; AI metadata analysis continues without local quality scores.
 
 ### Checking whether it is installed
 
@@ -149,7 +151,7 @@ Pick whichever is easier on your setup:
 - **In Craft**: go to **Utilities → System Report → PHP Info** and search the page for `imagick`. If the extension is loaded it has its own section.
 - **On the server**: run `php -m` and look for `imagick` in the module list.
 
-If Imagick is present, the setup checklist item resolves automatically on the next page load.
+When Image Assessment is enabled, Lens adds an Imagick item to the setup checklist. It resolves automatically when the extension is available.
 
 ### Installing it in production
 
@@ -163,42 +165,31 @@ Most local development environments (DDEV, Laravel Valet, Lando, and the officia
 - **Custom Docker images**: on the official `php` image, install `libmagickwand-dev` (build headers, not the `imagemagick` runtime package), then `pecl install imagick && docker-php-ext-enable imagick`. Distro packages like `php-imagick` only work on plain `debian` / `ubuntu` bases that use the distro's PHP build, and conflict with the official `php` image.
 - **Shared hosting (cPanel, Plesk, and similar)**: open the control panel's "PHP Selector" or "PHP Extensions" screen and enable `imagick`. The panel reloads PHP-FPM for you, so no manual restart is needed. If the checkbox is missing, the host has not built `imagick` for your PHP version and you will need to open a support ticket.
 
-After installation, reload any Craft control-panel page. The Imagick checklist item on the Lens dashboard flips to resolved, and the **Quality** group starts appearing on freshly analyzed assets.
+After installation, reload any Craft control-panel page. If Image Assessment is enabled, the Imagick checklist item resolves and the section starts appearing on freshly analyzed assets. Pro duplicate hashing also becomes available.
 
-### What you lose without it
+### Without Imagick
 
-The Quality metrics block (sharpness, exposure, contrast, compression quality, color profile) is hidden from the analysis panel, the dashboard's attention cards for blurry / too dark / too bright / low contrast, and the search filter that uses those metrics. Everything else on the analysis panel, including taxonomy, detections, OCR, and per-site translations, keeps working because those features run remotely through the AI provider or use different local helpers.
+Lens cannot normalize images locally, run Image Assessment, or compute perceptual hashes. AI analysis can still submit the original image when it passes the selected provider's file-size limit and the available PHP and container memory checks. Quality UI and filters are hidden, and Pro duplicate UI is unavailable.
 
 ---
 
-## Enabling GD (recommended)
+## Rebuilding duplicate hashes after upgrading
 
-The [GD PHP extension](https://www.php.net/manual/en/book.image.php) powers perceptual-hash **duplicate detection**. Without GD, Lens still runs every AI feature (tagging, OCR, descriptions, translations) and every Imagick-based feature (quality metrics). What it cannot do is compare images pixel-to-pixel for duplicates.
+If you are upgrading from a version earlier than 1.0.1, existing duplicate hashes may not compare correctly with new ones. Run this once:
 
-### Checking whether it is installed
+```bash
+php craft lens/duplicates/rebuild-hashes
+```
 
-Pick whichever is easier on your setup:
+The command recomputes stored hashes, removes affected duplicate pairs, and rescans when any hash changes. It requires Imagick, makes no AI calls, and is safe to repeat.
 
-- **In Craft**: go to **Utilities → System Report → PHP Info** and search the page for `gd`. If the extension is loaded it has its own section.
-- **On the server**: run `php -m` and look for `gd` in the module list.
+---
 
-If GD is present, the setup checklist item resolves automatically on the next page load.
+## How image processing uses memory
 
-### Installing it in production
+Each asset stays in one queue job. Lens prepares the AI image first, then runs optional Image Assessment and computes the perceptual hash from the same bounded Imagick context. The working decode is limited to a 1568px longest edge, and Lens releases all Imagick resources before base64 encoding and contacting the provider.
 
-GD is part of PHP itself and ships enabled on almost every distribution. You usually only need to install it as a separate package on minimal server images. The exact commands depend on how your servers are provisioned:
-
-- **Managed Craft hosts** (Craft Cloud, Servd, Fortrabbit, and similar): GD is included by default on every plan we are aware of. If the checklist item still shows as unresolved, check the host's extensions panel or contact support.
-- **Laravel Forge, ploi.io, or a self-managed Debian / Ubuntu server**: `sudo apt install php-gd`, then restart PHP-FPM (for example, `sudo systemctl restart php8.2-fpm`).
-- **RHEL, CentOS, AlmaLinux, Rocky Linux**: `sudo dnf install php-gd`, then restart PHP-FPM.
-- **Custom Docker images**: install `php-gd` (or enable the `gd` extension via `docker-php-ext-install gd` in the official PHP images), then rebuild and redeploy.
-- **Shared hosting (cPanel, Plesk, and similar)**: open the control panel's "PHP Selector" or "PHP Extensions" screen and enable `gd`. No deploy or restart is needed on most shared hosts.
-
-After installation, reload any Craft control-panel page. The GD checklist item on the Lens dashboard flips to resolved, and duplicate detection starts computing perceptual hashes on freshly analyzed assets.
-
-### What you lose without it
-
-Duplicate detection is disabled end-to-end: no perceptual hashes are computed during analysis, the "Duplicates" card in the dashboard is hidden, the "Has Duplicates" attention card never appears in the Needs Attention panel, the "Has Duplicates" asset source is not registered, the "Has duplicates" search filter is removed, and the Similar Assets notice on the analysis panel does not render even when old duplicate records exist in the database.
+If normalization cannot run, Lens sends the original image only when it fits the selected provider's file-size limit and the available PHP and container memory. Otherwise the analysis fails with a clear error instead of crashing the queue worker.
 
 ---
 
@@ -241,6 +232,8 @@ If the panel stays in the "queued" state indefinitely, the Craft queue isn't bei
 2. If you have more than one enabled volume, narrow the run to a single volume with the **Filter by volume** dropdown, or leave it on **All Volumes**.
 3. Review the estimated cost, per-image cost, and model shown above the action buttons.
 4. Click **Start Processing**.
+
+The completion screen reports failures from the current run separately from older failures already in the library. **Retry Failed** applies to the currently selected volume; when a successful run leaves older failures behind, the button identifies them as previously failed.
 
 Once any asset completes, the checklist item resolves and the setup banner collapses.
 
@@ -311,10 +304,16 @@ Run `php craft lens/validate` to test the configured credentials directly agains
 Lens pushes work onto Craft's queue; nothing runs until a worker drains it. Confirm the queue is being processed, either by `runQueueAutomatically` in Craft's general config, a background `php craft queue/listen` worker, or a cron'd `php craft queue/run`.
 
 **An analysis is stuck in "Processing" or "Pending" and never completes.**
-The queue worker likely died mid-job or was never running. Reset stuck records with `php craft lens/cleanup/stuck-processing` (records processing for more than 30 minutes) or `php craft lens/cleanup/stuck-pending` (pending for more than 10 minutes), then ensure the queue is live (see previous entry) before re-running.
+Per-asset jobs retry once. If a worker disappears after marking an asset as processing, the retry recovers the stale record instead of repeating the high-memory work: previously completed data is restored when possible; otherwise the record is marked failed and can be retried safely. The cleanup commands remain available for historical orphaned records: `php craft lens/cleanup/stuck-processing` and `php craft lens/cleanup/stuck-pending`.
 
 **An analysis fails with "This image is too large".**
-Lens enforces a per-provider file-size ceiling before sending the image: 3 MB for Claude, 15 MB for OpenAI, 15 MB for Gemini. Resize or re-compress the source image, or (for images over 3 MB) switch from Claude to OpenAI or Gemini in **Lens → Settings**. Re-run with Bulk Processing → **Retry Failed**.
+Lens normally normalizes the image to a maximum 1568px longest edge before upload. If normalization cannot run, the original still has to fit the provider ceiling: 3 MB for Claude, 15 MB for OpenAI, and 15 MB for Gemini. Install Imagick so Lens can normalize supported images, resize or recompress the source, or select a provider with a larger ceiling. Then retry the asset or the selected bulk volume.
+
+**An analysis fails because the image could not be prepared within memory limits.**
+Lens did not have enough safe PHP or container headroom to normalize the image or build the base64 request from the original. Keep Image Assessment disabled on that server, reduce the source image, or raise the memory available to the queue worker. Lens fails this check deliberately before an allocation can kill the worker.
+
+**Image Assessment is missing or produces no quality scores.**
+Confirm **Enable Image Assessment** is on under **Lens → Settings → Asset Processing**, then confirm `imagick` appears in `php -m`. The setting is disabled by default. Turning it off does not disable AI metadata analysis; future successful analyses omit and clear local quality values.
 
 **Analyses fail with a rate-limit or "temporarily unavailable" message.**
 Transient HTTP 429, 500, 502, 503, and 504 responses are retried automatically with backoff. If they still surface, the provider account has hit its quota or the provider's service is down. Wait, verify billing on the provider dashboard, then use **Retry Failed** or `php craft lens/process/retry-failed`.
@@ -333,6 +332,7 @@ The checklist re-evaluates on every page load (nothing is cached across requests
 - **Configure API Key**: the setting references an environment variable that is not set or empty (for example, the Settings field is `$OPENAI_API_KEY` but `OPENAI_API_KEY` is missing from `.env`). Also check whether `config/lens.php` is setting the key to an empty string and overriding your CP value.
 - **Enable Volumes**: the check only counts volumes whose UIDs still exist in Craft. If the volume you enabled was later deleted or recreated (new UID), the stored UID no longer resolves and the item stays unresolved. Re-enable a current volume under **Lens → Settings**. On multi-environment installs, run `php craft project-config/apply` on the target environment.
 - **Add the analysis panel**: save the volume's field layout after dropping the Lens Analysis element in. On multi-environment installs, run `php craft project-config/apply` so the layout change is live.
+- **Install Imagick**: this item appears only when Image Assessment is enabled. Install and enable Imagick for the PHP version used by both Craft and the queue worker.
 - **Analyze your first image**: the counter only moves once the queue job finishes and the analysis record is written. Wait for the job to complete before reloading.
 - **Enable Semantic Search**: if `config/lens.php` is setting `enableSemanticSearch`, that file overrides the CP toggle. Update the config file or unset that key to change the effective value.
 

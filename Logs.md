@@ -62,7 +62,7 @@ Every row that has structured diagnostics stores them in the `context` JSON colu
 | Key | Meaning |
 |-----|---------|
 | `errorType` | Coarse failure category (see taxonomy below) |
-| `model` | AI model that handled the request, e.g. `gpt-5.4-mini` |
+| `model` | AI model that handled the request, e.g. `gpt-5.6-luna` |
 | `attemptNumber` | Retry counter, 1 for the initial attempt |
 | `payloadSizeBytes` | Size of the encoded image payload sent to the provider |
 | `providerErrorCode` | Structured `error.code` from the provider's response envelope |
@@ -73,6 +73,10 @@ Every row that has structured diagnostics stores them in the `context` JSON colu
 | `assetMimeType` | Detected MIME type |
 | `prepMs`, `aiMs`, `finalizeMs`, `totalMs` | Per-stage timing in milliseconds |
 | `exceptionClass` | Fully-qualified PHP class of the thrown exception |
+
+The `asset_processing` category also records whether Lens sent a resized image or the original file to the provider. Normalization decode failures include the asset dimensions and size, Imagick memory limit, and detected container memory usage and limit, which helps distinguish a damaged file from a memory-constrained worker.
+
+Bulk completion errors use stable codes. `image_processing_failed` means Lens could not prepare either payload safely within the server memory limits; `worker_interrupted` means the queue worker disappeared and the job retry recovered the stale processing record. Both can be retried after correcting the underlying memory or worker issue.
 
 The `jobType`, `provider`, `httpStatusCode`, and `responseTimeMs` values are stored as their own columns on the log record (not inside `context`), so they remain searchable without parsing JSON.
 
@@ -85,7 +89,7 @@ The `jobType`, `provider`, `httpStatusCode`, and `responseTimeMs` values are sto
 | `quota` | HTTP 4xx where the provider's message contains "quota" |
 | `provider_error` | Other 4xx (400, 404) or any 5xx from the provider |
 | `timeout` | Connection failed or read timed out before any response arrived |
-| `bad_image` | Image preprocessing or local metrics failed on a malformed file |
+| `bad_image` | Image preparation failed on a malformed or unsupported file |
 | `config` | `ConfigurationException` (missing API key, invalid setting, etc.) |
 | `cancelled` | User cancelled the analysis mid-flight |
 | `unknown` | Anything else, including unexpected runtime exceptions |
