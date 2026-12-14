@@ -74,7 +74,7 @@ Every row that has structured diagnostics stores them in the `context` JSON colu
 | `prepMs`, `aiMs`, `finalizeMs`, `totalMs` | Per-stage timing in milliseconds |
 | `exceptionClass` | Fully-qualified PHP class of the thrown exception |
 
-The `asset_processing` category also records whether Lens sent a resized image or the original file to the provider. Normalization decode failures include the asset dimensions and size, Imagick memory limit, and detected container memory usage and limit, which helps distinguish a damaged file from a memory-constrained worker.
+The `asset_processing` category also records whether Lens sent a resized image or the original file to the provider. Normalization decode failures include the asset dimensions and size, Imagick memory and area limits, ImageMagick version, detected container memory usage and limit, and the server's available memory, which helps distinguish a damaged file from a memory-constrained worker.
 
 Bulk completion errors use stable codes. `image_processing_failed` means Lens could not prepare either payload safely within the server memory limits; `worker_interrupted` means the queue worker disappeared and the job retry recovered the stale processing record. Both can be retried after correcting the underlying memory or worker issue.
 

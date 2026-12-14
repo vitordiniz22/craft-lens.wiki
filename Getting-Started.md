@@ -189,7 +189,9 @@ The command recomputes stored hashes, removes affected duplicate pairs, and resc
 
 Each asset stays in one queue job. Lens prepares the AI image first, then runs optional Image Assessment and computes the perceptual hash from the same bounded Imagick context. The working decode is limited to a 1568px longest edge, and Lens releases all Imagick resources before base64 encoding and contacting the provider.
 
-If normalization cannot run, Lens sends the original image only when it fits the selected provider's file-size limit and the available PHP and container memory. Otherwise the analysis fails with a clear error instead of crashing the queue worker.
+Lens limits Imagick to half of the free memory it can detect, from the container limit or from `/proc/meminfo`, up to 384 MB. When neither is readable it allows 384 MB.
+
+If normalization cannot run, Lens sends the original image only when the selected provider accepts its format and it fits the provider's file-size limit and the available PHP and container memory. Otherwise the analysis fails with a clear error instead of crashing the queue worker.
 
 ---
 
@@ -307,10 +309,13 @@ Lens pushes work onto Craft's queue; nothing runs until a worker drains it. Conf
 Per-asset jobs retry once. If a worker disappears after marking an asset as processing, the retry recovers the stale record instead of repeating the high-memory work: previously completed data is restored when possible; otherwise the record is marked failed and can be retried safely. The cleanup commands remain available for historical orphaned records: `php craft lens/cleanup/stuck-processing` and `php craft lens/cleanup/stuck-pending`.
 
 **An analysis fails with "This image is too large".**
-Lens normally normalizes the image to a maximum 1568px longest edge before upload. If normalization cannot run, the original still has to fit the provider ceiling: 3 MB for Claude, 15 MB for OpenAI, and 15 MB for Gemini. Install Imagick so Lens can normalize supported images, resize or recompress the source, or select a provider with a larger ceiling. Then retry the asset or the selected bulk volume.
+Lens normally normalizes the image to a maximum 1568px longest edge before upload. If normalization cannot run, the original still has to fit the provider ceiling: 7 MB for Claude, 15 MB for OpenAI, and 15 MB for Gemini. Install Imagick so Lens can normalize supported images, resize or recompress the source, or select a provider with a larger ceiling. Then retry the asset or the selected bulk volume.
 
 **An analysis fails because the image could not be prepared within memory limits.**
 Lens did not have enough safe PHP or container headroom to normalize the image or build the base64 request from the original. Keep Image Assessment disabled on that server, reduce the source image, or raise the memory available to the queue worker. Lens fails this check deliberately before an allocation can kill the worker.
+
+**An analysis fails because the provider does not accept the image format.**
+Lens converts images to JPEG or PNG while normalizing them. When that step cannot run, the original is sent only in a format the provider reads: JPEG, PNG, WebP, and GIF for OpenAI and Claude; JPEG, PNG, WebP, GIF, HEIC, and HEIF for Gemini. Other formats, such as AVIF, fail before any request is made. Check the log for the normalization error, which is usually missing Imagick support for that format or too little free memory.
 
 **Image Assessment is missing or produces no quality scores.**
 Confirm **Enable Image Assessment** is on under **Lens → Settings → Asset Processing**, then confirm `imagick` appears in `php -m`. The setting is disabled by default. Turning it off does not disable AI metadata analysis; future successful analyses omit and clear local quality values.
