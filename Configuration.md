@@ -85,15 +85,13 @@ Lens resizes each image to a maximum 1568px longest edge before sending it to th
 
 When `enableSemanticSearch` is enabled (Pro only), Lens searches across the titles, alt text, descriptions, tags, detected brands, and text extracted from every image.
 
-Lens does not replace Craft's search. Craft runs its normal search first, then Lens adds its own matches to the results. A query like "outdoor" therefore still finds assets with "outdoor" in the filename, and also ranks assets whose tags or descriptions describe outdoor scenes. Every filter already on the query (volume, source, site, condition rules, Lens filters) still applies, so Lens never adds an asset the query would otherwise exclude.
+Lens does not replace Craft's search. Craft runs its normal search first, then Lens adds its own matches to the results. A query like "outdoor" therefore still finds assets with "outdoor" in the filename, and also ranks assets whose tags or descriptions describe outdoor scenes. Every filter already on the query (volume, source, site, condition rules, Lens filters) still applies.
 
 This applies everywhere Craft runs an asset search:
 
 - **The Assets section** in the control panel.
-- **Asset picker modals** (the modal that opens when you pick an asset from a relation field). The search box stays Craft's own; a small Lens badge appears next to it to show that Lens is adding matches.
+- **Asset picker modals** (the modal that opens when you pick an asset from a relation field).
 - **Asset queries with a search term in your own templates or code**, for example `craft.assets().search('outdoor')`.
-
-Terms shorter than 2 characters and excluded terms (`-word`) are ignored on the Lens side.
 
 ## Environment Variables
 

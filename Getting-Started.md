@@ -35,6 +35,16 @@ The checklist applies to both editions, with two differences:
 
 Step 4 is optional. Image Assessment is disabled by default, and its Imagick checklist item appears only after you enable the setting. Imagick is also required for Pro duplicate detection. See [Editions](Editions) for the full feature matrix.
 
+### How the banner works
+
+Each item in the banner has a colored dot:
+
+- **Red**: required. Analysis can't run until it's done.
+- **Yellow**: recommended.
+- **Blue**: optional next steps.
+
+An item that depends on an earlier step shows a lock until that step is done. The banner goes away once every item is done.
+
 ---
 
 ## Configuring your AI provider
@@ -133,7 +143,7 @@ Reloading any asset in the volume renders a panel with up to six sections: Descr
 - Installs that manage config via `project.yaml` must deploy and run `php craft project-config/apply`.
 - A hard refresh of the asset edit page loads the latest Twig.
 
-Once the element is present on at least one volume, the checklist item resolves and the sidebar notice disappears for that volume.
+Once every enabled volume has the element, the checklist item resolves. Until then, the banner lists the volumes still missing it.
 
 ---
 
@@ -210,7 +220,7 @@ Craft's own asset search matches filenames, titles, and other searchable fields.
 
 ### Behavior
 
-Lens adds its matches to Craft's own search results instead of replacing them, and every filter on the search still applies. This works in the Assets section, in every asset picker (where a small Lens badge appears next to the search box), and in asset queries with a search term in your templates.
+Lens adds its matches to Craft's own search results instead of replacing them. This works in the Assets section, in every asset picker, and in asset searches in your templates.
 
 For the technical details see [Configuration → Semantic Asset Search](Configuration#semantic-asset-search).
 
@@ -237,7 +247,7 @@ If the panel stays in the "queued" state indefinitely, the Craft queue isn't bei
 
 The completion screen reports failures from the current run separately from older failures already in the library. **Retry Failed** applies to the currently selected volume; when a successful run leaves older failures behind, the button identifies them as previously failed.
 
-Once any asset completes, the checklist item resolves and the setup banner collapses.
+Once any asset completes, the "Analyze your first image" item resolves.
 
 ---
 
@@ -245,7 +255,7 @@ Once any asset completes, the checklist item resolves and the setup banner colla
 
 A working install passes these checks. If any one fails, the matching entry in [Troubleshooting setup](#troubleshooting-setup) covers the cause.
 
-1. **Setup banner is gone.** Open **Lens → Dashboard**. The setup banner only renders while there are unresolved items: critical (red) items mean analysis is blocked, warnings (yellow) are optional but recommended. Once provider, volumes, and field layout are all wired up the banner disappears entirely.
+1. **Setup banner is gone.** Open **Lens → Dashboard**. The banner only shows while a setup item is still open. See [How the banner works](#how-the-banner-works).
 2. **API key is accepted by the provider.** Run `php craft lens/validate` to test the configured credentials directly. It reports whether the key is missing, invalid, rate-limited, or the service is down. This is faster than uploading an image and waiting for it to fail.
 3. **The analysis panel renders on an asset.** Open any image inside an enabled volume. The Lens Analysis panel should appear with editable fields. If you see the smaller "Lens Analysis Available" notice in the sidebar instead, the volume's field layout still needs the panel; revisit [Adding the analysis panel](#adding-the-analysis-panel).
 4. **At least one analysis is complete.** The "Analyze your first image" item on the dashboard banner resolves the moment any asset finishes. The dashboard's **Library Health** and **Recent Activity** sections also start populating.
@@ -334,12 +344,12 @@ The entire section (heading, description, and toggle) is only rendered on Pro. O
 
 **A checklist item stays unresolved after the underlying issue is fixed.**
 The checklist re-evaluates on every page load (nothing is cached across requests), so a reload usually clears a resolved item. If an item stays stuck, check the item-specific cause:
-- **Configure API Key**: the setting references an environment variable that is not set or empty (for example, the Settings field is `$OPENAI_API_KEY` but `OPENAI_API_KEY` is missing from `.env`). Also check whether `config/lens.php` is setting the key to an empty string and overriding your CP value.
-- **Enable Volumes**: the check only counts volumes whose UIDs still exist in Craft. If the volume you enabled was later deleted or recreated (new UID), the stored UID no longer resolves and the item stays unresolved. Re-enable a current volume under **Lens → Settings**. On multi-environment installs, run `php craft project-config/apply` on the target environment.
-- **Add the analysis panel**: save the volume's field layout after dropping the Lens Analysis element in. On multi-environment installs, run `php craft project-config/apply` so the layout change is live.
-- **Install Imagick**: this item appears only when Image Assessment is enabled. Install and enable Imagick for the PHP version used by both Craft and the queue worker.
-- **Analyze your first image**: the counter only moves once the queue job finishes and the analysis record is written. Wait for the job to complete before reloading.
-- **Enable Semantic Search**: if `config/lens.php` is setting `enableSemanticSearch`, that file overrides the CP toggle. Update the config file or unset that key to change the effective value.
+- **API key**: the setting references an environment variable that is not set or empty (for example, the Settings field is `$OPENAI_API_KEY` but `OPENAI_API_KEY` is missing from `.env`). Also check whether `config/lens.php` is setting the key to an empty string and overriding your CP value.
+- **Volumes**: the check only counts volumes whose UIDs still exist in Craft. If the volume you enabled was later deleted or recreated (new UID), the stored UID no longer resolves and the item stays unresolved. Re-enable a current volume under **Lens → Settings**. On multi-environment installs, run `php craft project-config/apply` on the target environment.
+- **Analysis panel**: every enabled volume needs the panel, not just one. Save the volume's field layout after dropping the Lens Analysis element in. On multi-environment installs, run `php craft project-config/apply` so the layout change is live.
+- **Imagick**: this item appears only when Image Assessment is enabled. Install and enable Imagick for the PHP version used by both Craft and the queue worker.
+- **First analysis**: the counter only moves once the queue job finishes and the analysis record is written. Wait for the job to complete before reloading.
+- **Semantic search**: if `config/lens.php` is setting `enableSemanticSearch`, that file overrides the CP toggle. Update the config file or unset that key to change the effective value.
 
 ---
 
