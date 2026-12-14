@@ -6,7 +6,7 @@ Lens keeps a structured log of every AI call, asset analysis, and queue-job life
 LENS_LOGS=true
 ```
 
-The **Logs** entry then appears under the Lens nav at `/admin/lens/logs`. With the variable unset, `false`, or `0`, the link is hidden, the page is unreachable, and nothing is written to the `lens_logs` table. Warnings and errors still go to Craft's regular file log so a forensic trail always exists.
+The **Logs** entry then appears under the Lens nav at `/admin/lens/logs`. With the variable unset, `false`, or `0`, the link is hidden, the page is unreachable, and nothing is written to the database. Warnings and errors still go to the log files, so there is always a record of problems.
 
 ## File vs Database
 
@@ -14,16 +14,16 @@ Two logging surfaces run independently.
 
 | Surface | Levels captured | Gated by `LENS_LOGS`? |
 |---------|-----------------|------------------------|
-| `storage/logs/web-*.log` (Craft's file logger) | warning, error, critical | No, always on |
-| `lens_logs` table + `/admin/lens/logs` viewer | info, warning, error, critical | Yes, only when `=true` |
+| Log files: `storage/logs/lens-*.log`, plus Craft's own `web-`, `console-`, or `queue-*.log` | warning, error | No, always on |
+| Database + the **Logs** page | info, warning, error | Yes, only when `=true` |
 
-Info-level events (job started, asset queued, analysis completed) are database-only. Warnings and errors hit both surfaces.
+Info-level events (job started, asset queued, analysis completed) are database-only. Warnings and errors go to both.
 
 Recommendation: leave `LENS_LOGS=false` in production unless you are actively debugging. The viewer captures full request and response payloads (with image bytes redacted), and that data adds up.
 
 ## The Logs Page
 
-The list view shows Date, Level, Category, Message, Asset, and Actions. Filters at the top narrow by level, category, or asset ID.
+The list view shows Date, Level, Category, Message, Asset, and Actions. Filters at the top narrow by level, category, or asset ID. The **Logs** item in the Lens menu shows how many errors were logged in the last 24 hours.
 
 Each row that has detail data exposes a **Details** button. Expanding a row reveals, in order:
 
@@ -43,21 +43,20 @@ Every entry is tagged with one of the categories below. Filter by category to sc
 | Category | When it fires |
 |----------|---------------|
 | `api_request` | Every call to an AI provider (success, retry, failure) |
-| `asset_processing` | Per-asset pipeline events: queued, preprocessed, completed, failed |
+| `asset_processing` | Per-asset pipeline events: preprocessed, completed, failed |
 | `job_started` | A queue job was enqueued |
 | `job_status` | Bulk-processing queue monitoring (e.g. queue-info query failed) |
-| `job_completed` | A queue job finished successfully |
 | `job_failed` | A queue job threw an exception that bubbled out |
 | `cancellation` | A user cancelled an in-progress analysis |
 | `configuration` | Plugin settings saved or a configuration error was thrown |
-| `normalization_error` | An AI response failed shape validation |
+| `normalization_error` | An AI response could not be read |
 | `duplicate` | Duplicate-detection events |
 | `search_index` | Search-index build, update, or query events |
-| `query_filter` | Element-query filter activity |
+| `query_filter` | A Lens filter on an asset query failed and was skipped |
 
 ## Diagnostic Context
 
-Every row that has structured diagnostics stores them in the `context` JSON column. The Diagnostics block on the details panel renders the most-asked keys; the full blob is available below it. Common keys:
+The Diagnostics block on the details panel shows the most useful keys; the full context is available below it. Common keys:
 
 | Key | Meaning |
 |-----|---------|
@@ -78,8 +77,6 @@ The `asset_processing` category also records whether Lens sent a resized image o
 
 Bulk completion errors use stable codes. `image_processing_failed` means Lens could not prepare either payload safely within the server memory limits; `worker_interrupted` means the queue worker disappeared and the job retry recovered the stale processing record. Both can be retried after correcting the underlying memory or worker issue.
 
-The `jobType`, `provider`, `httpStatusCode`, and `responseTimeMs` values are stored as their own columns on the log record (not inside `context`), so they remain searchable without parsing JSON.
-
 ### errorType Taxonomy
 
 | Value | When |
@@ -94,11 +91,9 @@ The `jobType`, `provider`, `httpStatusCode`, and `responseTimeMs` values are sto
 | `cancelled` | User cancelled the analysis mid-flight |
 | `unknown` | Anything else, including unexpected runtime exceptions |
 
-The same vocabulary is used regardless of where the failure originates, so filtering by `context.errorType=auth` finds every authentication failure across providers.
-
 ## Retention
 
-When `LENS_LOGS=true`, Lens deletes rows older than the **Log Retention (days)** setting (default `15`, configurable from 1 to 365 on the Lens settings page). Cleanup runs inline at most once every 24 hours: the next log write after the window expires claims an atomic cache lock and prunes old rows. There is no separate cron job or queue dependency.
+When `LENS_LOGS=true`, Lens deletes entries older than the **Log Retention (days)** setting (default `15`, from 1 to 365). The setting is on the Lens settings page and only shows while logging is on. Cleanup runs at most once a day, the next time something is logged, so no cron job is needed.
 
 When `LENS_LOGS=false`, no new rows are written and no automatic cleanup runs, so existing history is preserved if you turn logging off temporarily.
 
@@ -106,7 +101,7 @@ When `LENS_LOGS=false`, no new rows are written and no automatic cleanup runs, s
 
 ## Privacy
 
-Request and response payloads are persisted to the `requestPayload` and `responsePayload` columns. Image bytes are stripped before storage (replaced with a `[base64 image removed - N bytes]` placeholder), but the textual prompt and the provider's textual response are stored verbatim. If your prompts or generated metadata are sensitive, keep `LENS_LOGS=false` in production and rely on the file log for forensic data.
+Request and response payloads are stored with each successful AI call. The image is removed first and replaced with a short note giving its size, but the prompt (including your Custom Instructions) and the provider's response are stored as they are. If your prompts or generated metadata are sensitive, keep `LENS_LOGS=false` in production and rely on the file log for forensic data.
 
 See [Privacy & Data](Privacy-and-Data) for the full data-flow story.
 
