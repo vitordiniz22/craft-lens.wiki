@@ -8,7 +8,7 @@ You can override Lens settings via a config file. Create `config/lens.php` in yo
 return [
     'aiProvider' => 'openai',
     'openaiApiKey' => '$OPENAI_API_KEY',
-    'openaiModel' => 'gpt-5.6-luna',
+    'openaiModel' => 'gpt-6-luna',
     'autoProcessOnUpload' => true,
     'enableQualityAnalysis' => false,
     'enabledVolumes' => [
@@ -25,7 +25,7 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 |---------|---------|-------------|
 | `aiProvider` | `openai` | AI provider: `openai`, `gemini`, or `claude` |
 | `openaiApiKey` | | OpenAI API key |
-| `openaiModel` | `gpt-5.6-luna` | OpenAI model: GPT-5.6 Sol (`gpt-5.6-sol`), Terra (`gpt-5.6-terra`), Luna (`gpt-5.6-luna`), or the previous generation GPT-5.4 (`gpt-5.4`), Mini (`gpt-5.4-mini`), Nano (`gpt-5.4-nano`) |
+| `openaiModel` | `gpt-6-luna` | OpenAI model: GPT-6 Luna (`gpt-6-luna`), GPT-6.1 Terra (`gpt-6.1-terra`), GPT-6.1 Sol (`gpt-6.1-sol`), or the previous generations GPT-5.6 Sol (`gpt-5.6-sol`), Terra (`gpt-5.6-terra`), Luna (`gpt-5.6-luna`) and GPT-5.4 (`gpt-5.4`), Mini (`gpt-5.4-mini`), Nano (`gpt-5.4-nano`). Sites that already picked a model keep it. |
 | `geminiApiKey` | | Google Gemini API key |
 | `geminiModel` | `gemini-3.8-flash` | Gemini model: 3.8 Flash (`gemini-3.8-flash`), 3.1 Pro (`gemini-3.1-pro-preview`), 3.5 Flash Lite (`gemini-3.5-flash-lite`), or the previous generation 2.5 Flash (`gemini-2.5-flash`), 2.5 Flash Lite (`gemini-2.5-flash-lite`), 2.5 Pro (`gemini-2.5-pro`) |
 | `claudeApiKey` | | Anthropic Claude API key |

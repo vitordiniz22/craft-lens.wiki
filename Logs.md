@@ -62,7 +62,7 @@ Every row that has structured diagnostics stores them in the `context` JSON colu
 | Key | Meaning |
 |-----|---------|
 | `errorType` | Coarse failure category (see taxonomy below) |
-| `model` | AI model that handled the request, e.g. `gpt-5.6-luna` |
+| `model` | AI model that handled the request, e.g. `gpt-6-luna` |
 | `attemptNumber` | Retry counter, 1 for the initial attempt |
 | `payloadSizeBytes` | Size of the encoded image payload sent to the provider |
 | `providerErrorCode` | Structured `error.code` from the provider's response envelope |
