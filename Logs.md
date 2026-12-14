@@ -32,7 +32,7 @@ Each row that has detail data exposes a **Details** button. Expanding a row reve
 3. The request and response payloads as pretty-printed JSON.
 4. The complete `context` JSON blob, including any keys not surfaced in Diagnostics.
 
-A **Retry** button appears next to retryable rows (failed `AnalyzeAssetJob` and `BulkAnalyzeAssetsJob` entries). It re-pushes the original job onto the queue with the same parameters. **Delete All** wipes every row in the table.
+**Delete All** clears every entry, after asking you to confirm.
 
 If an asset has been deleted since the row was written, the Asset column falls back to the filename stored on the row so the entry stays identifiable.
 

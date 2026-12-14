@@ -48,7 +48,7 @@ All API key fields support Craft's environment variable syntax (`$ENV_VAR`).
 ],
 ```
 
-Volume UIDs are available in **Settings** &rarr; **Assets** or in `project.yaml`.
+The easiest way to fill this list is to tick volumes under **Volumes to Process** in **Lens &rarr; Settings**; Lens saves their UIDs for you. To find a UID by hand, look in `config/project/volumes/`: each volume's file name ends with its UID.
 
 ## Image Assessment
 

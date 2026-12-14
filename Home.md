@@ -23,3 +23,4 @@ Image Assessment (local sharpness, exposure, contrast, compression, and color pr
 
 - [Cost & Pricing](Cost-and-Pricing). Per-image costs by provider and model.
 - [Privacy & Data](Privacy-and-Data). What data is sent, stored, and how providers handle it.
+- [Logs](Logs). Turning on detailed logs and reading them when something goes wrong.

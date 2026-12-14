@@ -49,15 +49,17 @@ Lens registers 18 custom condition rules that you can use in element sources, cu
 
 | Rule | Type | Edition |
 |------|------|---------|
-| **Tags (any of)** | Multi-select, matches assets tagged with any of the selected tags | Pro only |
-| **Tags (all of)** | Multi-select, matches assets tagged with every selected tag | Pro only |
+| **Tags (any of)** | Pick from your most-used tags or type any other tag; matches assets tagged with any of them | Pro only |
+| **Tags (all of)** | Pick from your most-used tags or type any other tag; matches assets tagged with every one | Pro only |
 
 ### Duplicates (Pro)
 
 | Rule | Type | Edition |
 |------|------|---------|
 | **Has Duplicates** | Lightswitch | Pro only |
-| **Similar To** | Asset picker, matches images visually similar to the selected one | Pro only |
+| **Similar To** | Asset picker, matches images in the same duplicate group as the selected one | Pro only |
+
+Both rules need the Imagick extension. Without it they are skipped.
 
 ## Using Condition Rules
 
@@ -65,8 +67,8 @@ Lens registers 18 custom condition rules that you can use in element sources, cu
 
 Condition rules are available when creating custom asset sources in the control panel:
 
-1. Go to **Settings** &rarr; **Assets**
-2. Click **New custom source**
+1. Go to **Assets**
+2. Click the gear icon at the bottom of the sources sidebar (**Customize sources**) and choose **New custom source**
 3. Add a Lens condition rule from the condition builder
 4. Save
 
@@ -76,7 +78,7 @@ For programmatic filtering, use the [Asset Query Extensions](Asset-Query-Extensi
 
 ## Pre-built Asset Sources
 
-When at least one volume is enabled for Lens, the asset index sidebar gains a Lens section with these sources:
+When at least one volume is enabled for Lens, the asset index sidebar gains these sources, marked with the Lens icon:
 
 - All Images (scoped to Lens-enabled volumes)
 - Not Analyzed

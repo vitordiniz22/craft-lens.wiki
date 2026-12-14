@@ -56,7 +56,7 @@ Lists all volumes with their handles and names.
 php craft lens/stats/scan-duplicates
 ```
 
-Runs a full duplicate scan across all analyzed assets using perceptual hashing. Reports new duplicate pairs found and total unresolved duplicates. Requires the Pro edition and Imagick.
+Runs a full duplicate scan across all analyzed assets using perceptual hashing. Reports new duplicate pairs found and total unresolved duplicates. Requires the Pro edition. It compares hashes Lens has already stored, and new hashes are only made on servers with Imagick.
 
 ## Maintenance
 

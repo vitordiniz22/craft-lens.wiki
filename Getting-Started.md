@@ -1,3 +1,11 @@
+## Requirements
+
+- Craft CMS 5.0 or later
+- PHP 8.2 or later
+- MySQL 8.0+, MariaDB 10.6+, or PostgreSQL 14+
+- An API key from OpenAI, Google (Gemini), or Anthropic (Claude)
+- The Imagick PHP extension is recommended. See [Imagick and Image Assessment](#imagick-and-image-assessment-optional).
+
 ## Installation
 
 ### From the Craft Plugin Store
@@ -122,7 +130,7 @@ Volumes are stored by UID, so deleting and recreating a volume produces a new UI
 
 ## Adding the analysis panel
 
-Without the analysis panel in the asset field layout, analyses still run in the background, but their results are not visible on the asset edit page. An inline "Lens Analysis Available" notice appears on assets inside volumes that don't yet have the panel.
+Without the analysis panel in the asset field layout, analyses still run in the background, but their results are not visible on the asset edit page. An inline "Lens Analysis Available" notice appears on assets inside enabled volumes that don't yet have the panel.
 
 ### Adding the element
 
@@ -234,9 +242,9 @@ A single successful analysis confirms the provider key, enabled volume, and fiel
 
 1. Go to **Assets** in Craft.
 2. Upload an image into an enabled volume, or open an existing one. With **Auto-Process on Upload** on (the default), uploading to an enabled volume immediately queues an analysis.
-3. Open the asset's edit page. While the job is queued or running, the Lens panel shows a "queued" or "processing" state and refreshes itself automatically; once the job finishes, the populated panel appears in place (see [Panel contents](#panel-contents)).
+3. Open the asset's edit page. While the job is waiting or running, the Lens panel shows it as pending or processing and refreshes itself automatically; once the job finishes, the populated panel appears in place (see [Panel contents](#panel-contents)).
 
-If the panel stays in the "queued" state indefinitely, the Craft queue isn't being drained. See [Troubleshooting setup](#troubleshooting-setup).
+If the panel stays pending indefinitely, the Craft queue isn't being drained. See [Troubleshooting setup](#troubleshooting-setup).
 
 ### Bulk processing (Pro only)
 
@@ -290,7 +298,7 @@ You can re-run analysis on an asset whenever you want a fresh result: after swit
 
 - **Single asset**: open the asset edit page and click **Re-analyze** in the Lens Analysis panel header. The button is only visible when the analysis is idle (not pending, processing, or failed). The asset re-enters the queue with `pending` status.
 - **Bulk**: run `php craft lens/process --reprocess` to re-analyze every already-analyzed image across enabled volumes, or `php craft lens/process/volume <handle> --reprocess` to scope the run to one volume.
-- **Automatic on file replace**: if someone replaces the source file of an already-analyzed asset, Lens detects the content change and re-queues analysis automatically.
+- **Automatic on file replace**: if someone replaces the source file of an already-analyzed asset in an enabled volume, Lens detects the content change and re-queues analysis automatically. This needs **Auto-Process on Upload** to be on.
 
 Reprocessing replaces AI-generated output with fresh results. Anything you've manually set or edited is preserved: user-added tags and any field you've touched on the analysis panel (including per-site translations). Only untouched AI values are overwritten.
 
@@ -302,12 +310,14 @@ Lens uses Craft's standard plugin-access permission: `accessPlugin-lens`. Craft 
 
 Assign the permission at **Settings → Users → User Groups → [group] → Permissions** for a whole group, or at **Users → [user] → Permissions** for an individual user. The common setup is to grant Lens access to the editor group so content managers can use it without also granting admin rights.
 
+The permission also opens **Lens → Settings**, so anyone who has it can change the AI provider, API keys, and enabled volumes. Grant it only to people you trust with those settings.
+
 ---
 
 ## Troubleshooting setup
 
 **The Lens Analysis panel does not appear on the asset edit page.**
-Lens only renders on image assets (`kind = image`) for users with the `accessPlugin-lens` permission. Check both first. If the Lens Analysis UI element is on the volume's field layout, it renders as a full panel; if it isn't, a fallback "Lens AI" card is injected into the asset sidebar automatically. If neither shows up: confirm the asset is an image and the user's group has "Access Lens" granted; if you added the element via the field layout designer, save the volume settings page (designer changes are staged until save); for `project.yaml`-driven deploys, run `php craft project-config/apply` on the target environment.
+Lens only renders on image assets (`kind = image`) for users with the `accessPlugin-lens` permission. Check both first. Lens also only renders on volumes enabled in **Lens → Settings**. If the Lens Analysis UI element is on the volume's field layout, it renders as a full panel; if it isn't, a fallback "Lens AI" card is added to the asset sidebar automatically. If neither shows up: confirm the asset is an image and the user's group has "Access Lens" granted; if you added the element via the field layout designer, save the volume settings page (designer changes are staged until save); for `project.yaml`-driven deploys, run `php craft project-config/apply` on the target environment.
 
 **"Invalid or expired [provider] API key" errors when an asset is processed.**
 Run `php craft lens/validate` to test the configured credentials directly against the provider. It reports whether the key is missing, invalid, rate-limited, or the service is down. If the key is invalid, re-copy it from the provider dashboard (some providers only show the secret once). If it is reported as "not configured", the API key field in **Lens → Settings** is empty, or it references an environment variable (for example `$OPENAI_API_KEY`) that is not set in your `.env`. "Too many requests" or "Access denied" point to quota or permission issues on the provider account, not a bad key.
@@ -356,6 +366,7 @@ The checklist re-evaluates on every page load (nothing is cached across requests
 ## Next steps
 
 - [Configuration](Configuration). Every setting, with examples.
+- [Custom Instructions](Configuration#custom-instructions). Describe your site and style guide so generated text fits it.
 - [Console Commands](Console-Commands). Process and reprocess from the CLI.
 - [Templating](Templating). Use AI metadata in Twig templates.
 - [Editions](Editions). Lite versus Pro feature matrix.

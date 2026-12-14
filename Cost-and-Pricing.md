@@ -4,6 +4,8 @@ Lens uses your own AI provider API keys. You pay the AI provider directly for ea
 
 Cost is billed strictly per token. Each analysis consumes some input tokens (mostly driven by the image's resolution, plus a fixed prompt; each provider has its own image-to-token encoding) and some output tokens (length of the AI response). The per-image estimates below assume typical inputs; your actual costs will shift with image dimensions and response length. Check your provider's pricing page for current rates.
 
+A few things lower or raise the cost of each image. Lens shrinks large images before sending them, which keeps input tokens down. Lite analyses cost a little less than Pro ones, because Lite does not ask for descriptions, tags, or text in the image. Custom Instructions are added to every request, so long ones raise the cost slightly.
+
 | Provider | Model | Input (per 1M tokens) | Output (per 1M tokens) | Approximate Cost Per Image |
 |----------|-------|-----------------------|------------------------|----------------------------|
 | OpenAI | GPT-6.1 Sol | $2.00 | $10.00 | ~$0.01-0.03 |
@@ -48,11 +50,13 @@ Lens tracks input and output tokens for every analysis. You can see:
 - **Total spent, processed count, average per asset, and tokens used** on the dashboard's Usage & Costs strip, with a Monthly Trend table below when enough history exists (Pro only)
 - **Cost projection** before starting bulk processing: estimated total, per-image, and model (Pro only)
 
+The totals cover each image's latest analysis. Re-analyzing an image replaces its earlier cost, and failed or cancelled requests are not counted, so use your provider's billing page for exact spend.
+
 ## Cost Optimization Tips
 
 - Start with a cheaper model (GPT-6 Luna, Gemini 3.5 Flash Lite, Claude Haiku 4.5) to test results before committing to a more expensive one
 - Multisite translations are generated in a single AI request, so additional languages don't multiply costs
-- Edit AI suggestions directly in the analysis panel instead of re-analyzing. Inline edits don't consume tokens; only clicking **Re-analyze** (or running `lens/process --reprocess`) spends more
+- Edit AI suggestions directly in the analysis panel instead of re-analyzing. Inline edits don't use tokens. Anything that runs an analysis does: uploads and file replacements (with Auto-Process on Upload on), **Re-analyze**, bulk processing, the **Analyze with Lens** action, and retrying failed analyses
 
 ## Related
 

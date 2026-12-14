@@ -12,7 +12,7 @@ Lite includes everything you need to run AI analysis and wire the results into C
 - Multisite translations: per-site alt text and titles generated in a single AI request, deduplicated by base language.
 - Dashboard with coverage, health, and setup guidance.
 - **11 condition rules** for element sources (see [Condition Rules](Condition-Rules) for the full list).
-- **8 pre-built asset sources** under the Lens section in the asset index: Not Analyzed, Failed Analyses, Missing Alt Text, NSFW Flagged, Missing Focal Point, Contains People, Has Watermark, Has Brand Logo. Plus the scoped "All Images" view.
+- **8 pre-built asset sources** in the asset index sidebar: Not Analyzed, Failed Analyses, Missing Alt Text, NSFW Flagged, Missing Focal Point, Contains People, Has Watermark, Has Brand Logo. Plus the scoped "All Images" view.
 - **24 asset query methods** for Twig templates (see [Asset Query Extensions](Asset-Query-Extensions)).
 - Console commands (every command except `lens/stats/scan-duplicates`, which is Pro).
 
@@ -33,7 +33,7 @@ Pro adds scale and discovery features for managing large asset libraries.
 - **8 additional asset query methods**: `lensStatus`, `lensTag`, `lensTagsAll`, `lensStockProvider`, `lensHasDuplicates`, `lensSimilarTo`, `lensTextSearch`, `lensHasTextInImage`.
 - **Usage & Costs section** on the dashboard: total spend, per-asset average, token usage, provider breakdown, and monthly trends. The cost of each analysis also shows in the analysis panel header.
 - **Lens Tags** and **Lens Duplicates** columns for the asset index table.
-- **`Has Duplicates`** source listed in the asset index's Lens sidebar when Imagick is installed, showing images with unresolved duplicate pairs.
+- **`Has Duplicates`** source listed in the asset index sidebar when Imagick is installed, showing images with unresolved duplicate pairs.
 - **`lens/stats/scan-duplicates`** console command for a full perceptual-hash scan across the library.
 
 ## Purchase

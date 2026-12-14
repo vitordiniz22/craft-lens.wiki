@@ -5,7 +5,7 @@ Lens exposes a `lens` Twig global with helpers for reading AI-generated metadata
 ```twig
 {% set analysis = lens.getAnalysis(asset.id) %}
 
-{% if analysis %}
+{% if analysis and analysis.status == lens.status.completed %}
     {# Alt text with fallback #}
     <img src="{{ asset.url }}"
          alt="{{ analysis.altText ?? asset.title }}">
@@ -36,6 +36,12 @@ Lens exposes a `lens` Twig global with helpers for reading AI-generated metadata
 ## Analysis Record Properties
 
 The analysis record returned by `lens.getAnalysis()` has the following properties. Fields like `altText` always hold the effective value: the user's edit if there is one, otherwise the AI's output. The original AI value is preserved on a sibling `*Ai` property (for example `altTextAi`). See [Editable Fields & AI Originals](#editable-fields--ai-originals) below.
+
+A few things to know when using these values:
+
+- **Decimal numbers** (scores, confidences, focal points, cost) come back as text such as `"0.4700"`, and yes/no values as `1` or `0`. Both work as expected in Twig comparisons, math, and `if` checks.
+- **`processedAt`** is a date-time text in UTC, such as `2026-09-04 11:18:36`.
+- **On multi-site installs**, these values are for the primary site. For the current site's alt text and title, use Craft's own `asset.alt` and `asset.title`, which Lens can fill in per site.
 
 ### Text
 
@@ -88,8 +94,8 @@ The analysis record returned by `lens.getAnalysis()` has the following propertie
 | `shadowClipRatio` | `float\|null` | Fraction of pixels crushed to pure black (0.0-1.0). High values indicate lost detail in the shadows. |
 | `highlightClipRatio` | `float\|null` | Fraction of pixels blown out to pure white (0.0-1.0). High values indicate lost detail in the highlights. |
 | `noiseScore` | `float\|null` | Contrast score (0.0-1.0). Higher values mean a wider tonal range; lower values mean a flatter image. |
-| `compressionQuality` | `int\|null` | JPEG and TIFF-JPEG quality setting (0-100). `null` for formats where this is not meaningful. |
-| `colorProfile` | `string\|null` | Name of the embedded ICC color profile (for example `sRGB`). |
+| `compressionQuality` | `int\|null` | JPEG quality setting (0-100). Lossless formats such as PNG report `100`. `null` when the quality can't be read, for example for lossy WebP. |
+| `colorProfile` | `string\|null` | The image's color profile: `srgb`, `adobe-rgb`, `prophoto`, `display-p3`, `cmyk`, or `grayscale`. `null` when it can't be determined. |
 
 ### Focal Point
 
@@ -117,7 +123,7 @@ The analysis record returned by `lens.getAnalysis()` has the following propertie
 | `inputTokens` | `int\|null` | Prompt tokens billed for this analysis. |
 | `outputTokens` | `int\|null` | Response tokens billed for this analysis. |
 | `actualCost` | `float\|null` | Cost of the analysis in USD, based on the provider's token pricing. |
-| `processedAt` | `DateTime\|null` | Timestamp of when the analysis finished. |
+| `processedAt` | `string\|null` | When the analysis finished, in UTC. |
 | `perceptualHash` | `string\|null` | Perceptual hash used for near-duplicate detection across visually similar images. |
 | `fileContentHash` | `string\|null` | SHA-256 hash of the source file. Lens compares it on each run and skips re-analysis when the file has not changed. |
 
@@ -127,7 +133,7 @@ The analysis record provides these helper methods:
 
 | Method | Returns | Description |
 |--------|---------|-------------|
-| `isStockWatermark()` | `bool` | `true` when the image was detected as a stock photo (`watermarkType === 'stock'`). Useful for filtering out licensed imagery. |
+| `isStockWatermark()` | `bool` | `true` when the image has a watermark and it was detected as a stock photo. Useful for filtering out licensed imagery. |
 | `getStockProvider()` | `string\|null` | When the image is a stock photo, returns the provider's name (for example `Shutterstock`, `Getty Images`). Returns `null` otherwise. |
 | `isFieldEdited(fieldName)` | `bool` | `true` when an editor has changed the given field from the AI's original value. Pass one of the editable field names listed above. |
 
@@ -167,9 +173,9 @@ For each one, reading the property (for example `altText`) gives the effective v
 
 | Name | Parameter | Returns | Description |
 |------|-----------|---------|-------------|
-| `lens.getAnalysis()` | `int $assetId` | `AssetAnalysisRecord\|null` | Fetches the full analysis record for the given asset, or `null` if the asset has not been analyzed. |
+| `lens.getAnalysis()` | `int $assetId` | `AssetAnalysisRecord\|null` | Fetches the analysis record for the given asset, or `null` if Lens has never processed it. A record also exists while an analysis is pending or processing, and after one fails, so check `status` before using its values. |
 | `lens.getTagsForAnalysis()` | `int $analysisId` | `array` | All tags for the given analysis. Each entry exposes `tag` (string), `confidence` (float), and `isAi` (bool; `false` for tags added by an editor). Tags are Pro only. |
-| `lens.getDuplicateCount()` | `int $assetId` | `int` | Number of unresolved near-duplicate pairs that include this asset. Returns 0 when there are none. |
+| `lens.getDuplicateCount()` | `int $assetId` | `int` | Number of unresolved near-duplicate pairs that include this asset. Returns 0 when there are none, and always 0 when Imagick is not installed. |
 | `lens.isAutoGeneratedTitle()` | `Asset $asset` | `bool` | Returns `true` when the asset's title is still the one Craft auto-generated from the filename, and no one has renamed it. |
 
 ```twig
@@ -212,10 +218,10 @@ Lens labels `completed` as **"Analyzed"** in the Control Panel. Use `lens.status
 | Method | Parameter | Returns | Description |
 |--------|-----------|---------|-------------|
 | `lens.hasCriticalIssues()` | | `bool` | `true` when Lens has unresolved problems that prevent it from working, such as a missing API key. |
-| `lens.getCriticalIssues()` | | `array` | The list of critical issues. Each entry has `key`, `message`, `actionLabel`, `actionUrl`, and `isResolved`. |
+| `lens.getCriticalIssues()` | | `array` | The list of critical issues. Each entry has `key`, `severity`, `message`, `actionLabel`, `actionUrl`, `docsUrl`, and `isResolved`. |
 | `lens.getSetupStatus()` | | `array` | Full setup checklist, including non-critical items. |
-| `lens.isFeatureAvailable()` | `string $feature` | `bool` | `true` when the given feature is both configured and available on the current edition. See feature keys below. |
-| `lens.getFeatureRequirements()` | `string $feature` | `array` | What is needed to unlock a feature. Each entry has `key`, `message`, `actionLabel`, `actionUrl`, and `isResolved`. |
+| `lens.isFeatureAvailable()` | `string $feature` | `bool` | `true` when the setup the feature needs is done. It does not check the edition or Imagick; use the [Edition Checks](#edition-checks) and [Environment Checks](#environment-checks) for that. See feature keys below. |
+| `lens.getFeatureRequirements()` | `string $feature` | `array` | The setup steps still missing for a feature, in the same shape as `getCriticalIssues()`. An empty list means the feature is ready. |
 
 `isFeatureAvailable()` and `getFeatureRequirements()` understand these feature keys:
 
@@ -230,8 +236,8 @@ Any other key is treated as always-available, so stick to the list above for mea
     <div class="alert">Lens requires configuration</div>
 {% endif %}
 
-{# Check feature availability before rendering UI #}
-{% if lens.isFeatureAvailable('duplicates') %}
+{# Check that duplicate detection can run before rendering UI #}
+{% if lens.isPro and lens.hasDuplicateSupport %}
     {# Show duplicate detection UI #}
 {% endif %}
 ```
@@ -257,6 +263,7 @@ These return `true` when Lens can use the required feature on the current host.
 |----------|---------|-------------|
 | `lens.hasQualitySupport` | `bool` | Image Assessment is enabled and Imagick is loaded, so sharpness / exposure / contrast metrics and the `lensBlurry` / `lensTooDark` / `lensTooBright` / `lensLowContrast` filters work. |
 | `lens.hasDuplicateSupport` | `bool` | Imagick is loaded, so perceptual hashing and `lensSimilarTo` / `lensHasDuplicates` can work. Duplicate UI still requires Pro. |
+| `lens.isLoggingEnabled` | `bool` | Database logging is turned on with `LENS_LOGS=true`. See [Logs](Logs). |
 
 ### Counts and Labels
 
@@ -268,7 +275,7 @@ These return `true` when Lens can use the required feature on the current host.
 
 Drop the **Lens Analysis** element into any asset volume's field layout to show the full AI analysis inside Craft's asset editor. Notes:
 
-- Renders only on image assets, and only for users with the `accessPlugin-lens` permission.
+- Renders only on image assets, and only for users with the `accessPlugin-lens` permission. If the volume isn't enabled for Lens, the panel shows a notice instead.
 - Organized into up to six sections: Description, Taxonomy (Pro), Focal Point, optional Image Assessment, Flags & Detection, and Extracted Text (Pro). Image Assessment appears only when enabled and Imagick is available.
 - On secondary multisite pages, only the Description section is rendered; the other sections stay on the primary site.
 - Every editable field can be changed inline, with one click to revert to the AI's original value.
