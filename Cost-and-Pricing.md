@@ -45,7 +45,7 @@ Lens tracks input and output tokens for every analysis. You can see:
 
 - **Provider and model** in the analysis panel header, alongside the analyzed-at timestamp
 - **Per-asset cost** in the same header (Pro only)
-- **Total spent, processed count, average per asset, and tokens used** on the dashboard's Usage & Costs strip, with a Monthly Trend table below when enough history exists
+- **Total spent, processed count, average per asset, and tokens used** on the dashboard's Usage & Costs strip, with a Monthly Trend table below when enough history exists (Pro only)
 - **Cost projection** before starting bulk processing: estimated total, per-image, and model (Pro only)
 
 ## Cost Optimization Tips
