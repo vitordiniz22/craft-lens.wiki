@@ -23,7 +23,7 @@ Once the plugin is installed, open **Lens → Dashboard**. The setup banner list
 2. [Enabling asset volumes](#enabling-asset-volumes). Tell Lens which volumes to analyze.
 3. [Adding the analysis panel](#adding-the-analysis-panel). Show AI results on asset edit pages.
 4. [Imagick and Image Assessment](#imagick-and-image-assessment-optional). Optionally enable local quality checks and Imagick-powered duplicate hashing.
-5. [Enabling semantic search](#enabling-semantic-search) (Pro only). Upgrade the asset picker's search.
+5. [Enabling semantic search](#enabling-semantic-search) (Pro only). Let asset search find images by what they show.
 6. [Analyzing your first image](#analyzing-your-first-image). Confirm the pipeline end to end.
 
 ### Lite vs Pro at a glance
@@ -199,7 +199,7 @@ If normalization cannot run, Lens sends the original image only when the selecte
 
 > Pro only. This step does not appear in Lite.
 
-Native asset picker search matches filenames. With semantic search enabled, the same picker queries AI-generated descriptions, tags, alt text, and OCR content.
+Craft's own asset search matches filenames, titles, and other searchable fields. With semantic search enabled, Lens also matches the AI-generated descriptions, tags, alt text, and OCR content.
 
 ### Turning it on
 
@@ -210,7 +210,7 @@ Native asset picker search matches filenames. With semantic search enabled, the 
 
 ### Behavior
 
-The asset selector modal (opened from a relation field) routes queries through Lens's BM25 search index instead of Craft's native filename search.
+Lens adds its matches to Craft's own search results instead of replacing them, and every filter on the search still applies. This works in the Assets section, in every asset picker (where a small Lens badge appears next to the search box), and in asset queries with a search term in your templates.
 
 For the technical details see [Configuration → Semantic Asset Search](Configuration#semantic-asset-search).
 
